@@ -147,6 +147,33 @@ No runtime environment variables are required. If a deployment platform offers
 environment variables by default, this project does not need them for normal
 operation.
 
+### Vercel
+
+Recommended Vercel setup:
+
+- Import repository: `Reinathanajah/IkastaraSemarang`
+- Production branch: `main`
+- Framework Preset: `Next.js`
+- Root Directory: `.`
+- Install Command: `npm ci`
+- Build Command: `npm run build`
+- Output Directory: leave empty/default
+- Node.js Version: `24.x`
+- Environment Variables: none
+
+The repository includes `vercel.json` so the framework, install command, and
+build command are explicit. `package.json` pins the deploy runtime to Node
+`24.x`.
+
+After deployment, verify:
+
+```text
+/                  -> 200
+/tentang           -> 200
+/api/public/events -> 404
+/api/admin/events  -> 404
+```
+
 ## Maintenance Rules
 
 - Keep image assets under `public/assets`.
