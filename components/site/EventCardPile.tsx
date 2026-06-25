@@ -1,0 +1,254 @@
+"use client";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
+
+const cards = [
+  { img: "/assets/images/events/dragon1.png", title: "Bukber Ikastara Semarang 2025" },
+  { img: "/assets/images/events/dragon2.png", title: "Bukber Rumah Bonita", countdown: "3 days" },
+  { img: "/assets/images/events/dragon3.png", title: "Coming Soon!" },
+];
+
+function TypewriterText({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
+  const [displayed, setDisplayed] = useState("");
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const startTimeout = setTimeout(() => setStarted(true), delay);
+    return () => clearTimeout(startTimeout);
+  }, [delay, text]);
+
+  useEffect(() => {
+    if (!started) return;
+    
+    let i = 0;
+    const interval = setInterval(() => {
+      setDisplayed(text.slice(0, i + 1));
+      i++;
+      if (i >= text.length) clearInterval(interval);
+    }, 60);
+    return () => clearInterval(interval);
+  }, [text, started]);
+
+  return (
+    <span className={className}>
+      {displayed}
+      {(!started || displayed.length < text.length) && (
+        <span className="animate-pulse border-r-[3px] border-neutral-400 ml-1 inline-block h-[0.8em] align-baseline"></span>
+      )}
+    </span>
+  );
+}
+
+const evImages = [
+  "/assets/images/events/ev1.jpg", 
+  "/assets/images/events/ev2.jpg", 
+  "/assets/images/events/ev3.jpg", 
+  "/assets/images/events/ev4.jpg", 
+  "/assets/images/events/ev5.jpg"
+];
+
+export function EventCardPile() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [currentEvIndex, setCurrentEvIndex] = useState(0);
+  const [timeLeft, setTimeLeft] = useState("3d 00:00:00");
+
+  useEffect(() => {
+    // Dummy target date: 3 days from mount time
+    const targetDate = new Date().getTime() + 3 * 24 * 60 * 60 * 1000;
+    
+    const interval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance < 0) {
+        setTimeLeft("EXPIRED");
+        clearInterval(interval);
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      setTimeLeft(`${days}d ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  const nextCard = () => setActiveIndex((prev) => (prev + 1) % cards.length);
+  const prevCard = () => setActiveIndex((prev) => (prev - 1 + cards.length) % cards.length);
+
+  // Auto-swipe for modal carousel
+  useEffect(() => {
+    if (!isModalOpen) return;
+    const interval = setInterval(() => {
+      setCurrentEvIndex(prev => (prev + 1) % evImages.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, [isModalOpen]);
+
+  // Freeze background when modal is open
+  useEffect(() => {
+    if (isModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isModalOpen]);
+
+  const getCardStyle = (slot: number) => {
+    switch(slot) {
+      case 0: return "w-[90%] h-[240px] sm:h-[300px] shadow-[0_40px_60px_-20px_rgba(0,0,0,0.3)] transform -rotate-2 z-30 opacity-100 cursor-pointer";
+      case 1: return "w-[85%] h-[225px] sm:h-[285px] shadow-[0_30px_50px_-20px_rgba(0,0,0,0.2)] transform rotate-3 -translate-y-2 translate-x-2 z-20 opacity-90";
+      case 2: return "w-[80%] h-[210px] sm:h-[270px] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.15)] transform -rotate-6 translate-y-6 translate-x-4 z-10 opacity-70";
+      default: return "";
+    }
+  };
+
+  return (
+    <>
+    <div className="relative w-full max-w-[675px] flex flex-col items-center justify-center mb-10 md:mb-20">
+      
+      {/* Slider Container */}
+      <div className="relative w-full h-[375px] sm:h-[450px] flex items-center justify-center">
+        
+        {/* Left Arrow */}
+        <button 
+          onClick={prevCard}
+          className="absolute left-[-30px] sm:left-[-20px] md:left-[-10px] lg:left-[-30px] z-40 p-2 text-black hover:opacity-50 transition-opacity"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+
+        <div className="relative w-[80%] sm:w-[90%] h-full flex items-center justify-center">
+          {cards.map((card, i) => {
+            const slot = (i - activeIndex + cards.length) % cards.length;
+            return (
+              <div 
+                key={i}
+                onClick={() => {
+                  if (slot === 0 && i === 0) {
+                    setIsModalOpen(true);
+                  }
+                }}
+                className={`absolute bg-white rounded-2xl overflow-hidden flex flex-col items-center justify-center p-6 sm:p-10 transition-all duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${getCardStyle(slot)} ${slot === 0 ? 'group/card hover:scale-105' : ''}`}
+              >
+                 {slot === 0 && (
+                   <div 
+                     className="absolute top-4 left-6 text-red-600 font-bold -rotate-[15deg] leading-none pointer-events-none z-50 text-xl sm:text-2xl uppercase tracking-widest drop-shadow-sm"
+                     style={{ fontFamily: 'Arial, sans-serif' }}
+                   >
+                     TAP<br/>ME!
+                   </div>
+                 )}
+                 <img 
+                   src={card.img} 
+                   alt={`Dragon Emblem ${i+1}`} 
+                   className={`w-full h-full object-contain pointer-events-none transition-opacity duration-300 ${slot === 0 && i === 1 ? 'group-hover/card:opacity-0' : ''}`} 
+                   style={{ transform: i === 0 ? 'scale(1.35)' : 'none' }} 
+                 />
+                 {slot === 0 && i === 1 && (
+                   <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" style={{ fontFamily: '"Arial Black", Arial, sans-serif' }}>
+                     <span className="text-2xl sm:text-3xl md:text-4xl text-black tracking-tight text-center px-4 leading-tight mb-4">REGISTER NOW!</span>
+                     <div className="flex gap-6 absolute bottom-[-60px] group-hover/card:bottom-6 md:group-hover/card:bottom-10 transition-all duration-500 ease-out delay-100 items-center">
+                       <div className="relative w-10 h-10 md:w-12 md:h-12 group/wa cursor-pointer hover:scale-110 transition-transform">
+                         <img src="/assets/images/events/waev.png" alt="WhatsApp" className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 group-hover/wa:opacity-0" />
+                         <img src="/assets/images/events/waev2.png" alt="WhatsApp Hover" className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 opacity-0 group-hover/wa:opacity-100" />
+                       </div>
+                       <div className="relative w-[50px] h-[50px] md:w-[60px] md:h-[60px] group/ig cursor-pointer hover:scale-110 transition-transform">
+                         <img src="/assets/images/events/igev.png" alt="Instagram" className="absolute inset-0 w-full h-full object-contain rounded-xl transition-opacity duration-300 group-hover/ig:opacity-0" />
+                         <img src="/assets/images/events/igev2.png" alt="Instagram Hover" className="absolute inset-0 w-full h-full object-contain rounded-xl transition-opacity duration-300 opacity-0 group-hover/ig:opacity-100" />
+                       </div>
+                     </div>
+                   </div>
+                 )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Right Arrow */}
+        <button 
+          onClick={nextCard}
+          className="absolute right-[-30px] sm:right-[-20px] md:right-[-10px] lg:right-[-30px] z-40 p-2 text-black hover:opacity-50 transition-opacity"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      {/* Dynamic Title */}
+      <div 
+        className="mt-6 text-center text-neutral-400 -translate-y-[45%]"
+        style={{ fontFamily: 'Arial, sans-serif', fontWeight: 'bold' }}
+      >
+        <span className="text-xs sm:text-sm md:text-lg min-h-[30px] flex items-center justify-center flex-wrap gap-x-2">
+          <TypewriterText key={activeIndex} text={cards[activeIndex].title} delay={100} />
+          {cards[activeIndex].countdown && (
+            <span className="text-red-500 font-bold animate-pulse">{timeLeft}</span>
+          )}
+        </span>
+      </div>
+      
+    </div>
+
+    {/* Pop-out Modal - Rendered via Portal to escape stacking context */}
+    {isModalOpen && typeof document !== "undefined" && createPortal(
+      <div className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/50 backdrop-blur-md" style={{ animation: 'fade-in-overlay 3s ease-out forwards' }}>
+        <style>{`
+          @keyframes fade-in-overlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+          }
+          @keyframes pop-in-whirl {
+            from { opacity: 0; transform: scale(0.5) rotate(-180deg); }
+            to { opacity: 1; transform: scale(1) rotate(0deg); }
+          }
+          @keyframes gentle-fade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+          }
+        `}</style>
+        {/* Close button (Top Right) */}
+        <button 
+          onClick={() => setIsModalOpen(false)}
+          className="absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-white/80 hover:text-black bg-white/10 hover:bg-white rounded-full p-2 transition-all duration-300"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+
+        {/* Carousel Container */}
+        <div className="relative w-full max-w-lg aspect-video rounded-2xl overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)]" style={{ animation: 'pop-in-whirl 1s cubic-bezier(0.25, 1, 0.5, 1) forwards' }}>
+          <div 
+            className="flex w-full h-full transition-transform duration-700 ease-in-out"
+            style={{ transform: `translateX(-${currentEvIndex * 100}%)` }}
+          >
+            {evImages.map(src => (
+              <img 
+                key={src} 
+                src={src} 
+                className="w-full h-full object-cover flex-shrink-0" 
+                alt="Event Highlight" 
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Arial White Yapping (Gentle Fade in) */}
+        <div className="mt-6 text-center max-w-lg px-4 text-white min-h-[60px]" style={{ fontFamily: 'Arial, sans-serif', animation: 'gentle-fade 1.5s ease-out 1s forwards', opacity: 0 }}>
+          <p className="text-xs md:text-sm leading-relaxed drop-shadow-md text-white/90">
+            Bukber Ikastara Semarang 2025 was a joyous evening of nostalgia and endless laughter. A true testament to our unbreakable bond.
+          </p>
+        </div>
+
+      </div>,
+      document.body
+    )}
+    </>
+  );
+}

@@ -1,0 +1,106 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import { GoldenDust } from "@/components/site/GoldenDust";
+
+function TypewriterText({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
+  const [displayed, setDisplayed] = useState("");
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    const startTimeout = setTimeout(() => setStarted(true), delay);
+    return () => clearTimeout(startTimeout);
+  }, [delay]);
+
+  useEffect(() => {
+    if (!started) return;
+    
+    let i = 0;
+    const interval = setInterval(() => {
+      setDisplayed(text.slice(0, i + 1));
+      i++;
+      if (i >= text.length) clearInterval(interval);
+    }, 60);
+    return () => clearInterval(interval);
+  }, [text, started]);
+
+  return (
+    <span className={className}>
+      {displayed}
+      {(!started || displayed.length < text.length) && (
+        <span className="animate-pulse border-r-[3px] border-white ml-1 inline-block h-[0.8em] align-baseline"></span>
+      )}
+    </span>
+  );
+}
+
+export function AditSection() {
+  const [isAdit1, setIsAdit1] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsAdit1((prev) => !prev);
+    }, 2500);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <section className="relative w-full h-[600px] sm:h-[800px] bg-[#0A1128] overflow-hidden flex items-center justify-center">
+      <GoldenDust />
+
+      {/* Top Title */}
+      <div className="absolute top-12 md:top-20 z-30 w-full flex justify-center pointer-events-none">
+        <h1 
+          className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-wider drop-shadow-2xl" 
+          style={{ fontFamily: '"Times New Roman", Times, serif' }}
+        >
+          Ketua Ikastara
+        </h1>
+      </div>
+
+      {/* Middle Ikastara Image */}
+      <img 
+        src="/assets/images/local/ikastara.png" 
+        alt="Ikastara Background Logo" 
+        className="absolute z-0 w-40 md:w-[250px] pointer-events-none -translate-y-[98%]"
+      />
+
+      {/* Upper Layer Adit Image kept intact with bottom, moved down 25% */}
+      <div className="absolute bottom-0 z-20 w-full flex justify-center pointer-events-none translate-y-[25%]">
+        <img 
+          src={isAdit1 ? "/assets/images/local/adit.png" : "/assets/images/local/adit2.png"} 
+          alt="Adit" 
+          className="h-[400px] sm:h-[550px] md:h-[650px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300"
+        />
+      </div>
+
+      {/* Text overlay Container - Left (Name) and Right (Quote) */}
+      <div className="absolute bottom-8 md:bottom-24 z-30 w-full max-w-6xl px-5 mx-auto flex flex-col md:flex-row justify-between items-end md:items-center pointer-events-none gap-8 md:gap-0">
+        
+        {/* Left Side: Name and Year */}
+        <div 
+          className="flex flex-col items-center md:items-end text-white text-center md:text-right w-full md:w-80"
+          style={{ fontFamily: '"Times New Roman", Times, serif', textShadow: '0 4px 12px rgba(0,0,0,0.8)' }}
+        >
+          <h2 className="text-3xl sm:text-4xl font-bold mb-2 min-h-[80px] md:min-h-0">
+            <TypewriterText text="Aditya Sarief Darmasetiawan" delay={200} />
+          </h2>
+          <p className="text-lg sm:text-xl font-semibold text-white/90 tracking-[0.15em] mt-1">
+            2026 - 2029
+          </p>
+        </div>
+
+        {/* Right Side: Italic Quote */}
+        <div 
+          className="flex flex-col items-center md:items-start text-white text-justify w-full md:w-80"
+          style={{ fontFamily: '"Times New Roman", Times, serif', textShadow: '0 4px 12px rgba(0,0,0,0.8)' }}
+        >
+          <p className="text-lg sm:text-xl italic font-normal text-white/95 leading-relaxed">
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation."
+          </p>
+        </div>
+
+      </div>
+    </section>
+  );
+}

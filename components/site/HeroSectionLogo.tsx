@@ -1,0 +1,28 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+export function HeroSectionLogo() {
+  const [entered, setEntered] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setEntered(true), 4500);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return (
+    <div
+      className={`pointer-events-none absolute left-1/2 top-[42%] z-10 hidden -translate-x-1/2 -translate-y-1/2 transition-opacity duration-[4500ms] ease-out lg:block ${
+        entered ? "opacity-100" : "opacity-0"
+      }`}
+      aria-hidden="true"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/assets/images/local/loading.png"
+        alt=""
+        className="h-auto w-[22rem] max-w-[30vw] object-contain"
+      />
+    </div>
+  );
+}
