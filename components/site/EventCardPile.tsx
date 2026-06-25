@@ -3,9 +3,9 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 
 const cards = [
-  { img: "/assets/images/events/dragon1.png", title: "Bukber Ikastara Semarang 2025" },
-  { img: "/assets/images/events/dragon2.png", title: "Bukber Rumah Bonita", countdown: "3 days" },
-  { img: "/assets/images/events/dragon3.png", title: "Coming Soon!" },
+  { img: "/assets/images/events/dragon1.webp", title: "Bukber Ikastara Semarang 2025" },
+  { img: "/assets/images/events/dragon2.webp", title: "Bukber Rumah Bonita", countdown: "3 days" },
+  { img: "/assets/images/events/dragon3.webp", title: "Coming Soon!" },
 ];
 
 function TypewriterText({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
@@ -40,11 +40,11 @@ function TypewriterText({ text, delay = 0, className = "" }: { text: string; del
 }
 
 const evImages = [
-  "/assets/images/events/ev1.jpg", 
-  "/assets/images/events/ev2.jpg", 
-  "/assets/images/events/ev3.jpg", 
-  "/assets/images/events/ev4.jpg", 
-  "/assets/images/events/ev5.jpg"
+  "/assets/images/events/ev1.webp",
+  "/assets/images/events/ev2.webp",
+  "/assets/images/events/ev3.webp",
+  "/assets/images/events/ev4.webp",
+  "/assets/images/events/ev5.webp"
 ];
 
 export function EventCardPile() {
@@ -150,6 +150,8 @@ export function EventCardPile() {
                  <img 
                    src={card.img} 
                    alt={`Dragon Emblem ${i+1}`} 
+                   loading="lazy"
+                   decoding="async"
                    className={`w-full h-full object-contain pointer-events-none transition-opacity duration-300 ${slot === 0 && i === 1 ? 'group-hover/card:opacity-0' : ''}`} 
                    style={{ transform: i === 0 ? 'scale(1.35)' : 'none' }} 
                  />
@@ -158,12 +160,12 @@ export function EventCardPile() {
                      <span className="text-2xl sm:text-3xl md:text-4xl text-black tracking-tight text-center px-4 leading-tight mb-4">REGISTER NOW!</span>
                      <div className="flex gap-6 absolute bottom-[-60px] group-hover/card:bottom-6 md:group-hover/card:bottom-10 transition-all duration-500 ease-out delay-100 items-center">
                        <div className="relative w-10 h-10 md:w-12 md:h-12 group/wa cursor-pointer hover:scale-110 transition-transform">
-                         <img src="/assets/images/events/waev.png" alt="WhatsApp" className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 group-hover/wa:opacity-0" />
-                         <img src="/assets/images/events/waev2.png" alt="WhatsApp Hover" className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 opacity-0 group-hover/wa:opacity-100" />
+                         <img src="/assets/images/events/waev.webp" alt="WhatsApp" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 group-hover/wa:opacity-0" />
+                         <img src="/assets/images/events/waev2.webp" alt="WhatsApp Hover" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 opacity-0 group-hover/wa:opacity-100" />
                        </div>
                        <div className="relative w-[50px] h-[50px] md:w-[60px] md:h-[60px] group/ig cursor-pointer hover:scale-110 transition-transform">
-                         <img src="/assets/images/events/igev.png" alt="Instagram" className="absolute inset-0 w-full h-full object-contain rounded-xl transition-opacity duration-300 group-hover/ig:opacity-0" />
-                         <img src="/assets/images/events/igev2.png" alt="Instagram Hover" className="absolute inset-0 w-full h-full object-contain rounded-xl transition-opacity duration-300 opacity-0 group-hover/ig:opacity-100" />
+                         <img src="/assets/images/events/igev.webp" alt="Instagram" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain rounded-xl transition-opacity duration-300 group-hover/ig:opacity-0" />
+                         <img src="/assets/images/events/igev2.webp" alt="Instagram Hover" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain rounded-xl transition-opacity duration-300 opacity-0 group-hover/ig:opacity-100" />
                        </div>
                      </div>
                    </div>
@@ -232,6 +234,8 @@ export function EventCardPile() {
               <img 
                 key={src} 
                 src={src} 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover flex-shrink-0" 
                 alt="Event Highlight" 
               />

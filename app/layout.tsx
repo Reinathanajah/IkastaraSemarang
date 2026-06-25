@@ -20,6 +20,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
+      <head>
+        <link rel="preload" as="image" href="/assets/images/local/bg-homepage-1-lite.webp" fetchPriority="high" />
+      </head>
       <body>
         <SiteHeader />
         {children}

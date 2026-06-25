@@ -45,7 +45,7 @@ export function AditSection() {
   }, []);
 
   return (
-    <section className="relative w-full h-[600px] sm:h-[800px] bg-[#0A1128] overflow-hidden flex items-center justify-center">
+    <section className="defer-render relative w-full h-[600px] sm:h-[800px] bg-[#0A1128] overflow-hidden flex items-center justify-center">
       <GoldenDust />
 
       {/* Top Title */}
@@ -59,17 +59,21 @@ export function AditSection() {
       </div>
 
       {/* Middle Ikastara Image */}
-      <img 
-        src="/assets/images/local/ikastara.png" 
-        alt="Ikastara Background Logo" 
+      <img
+        src="/assets/images/local/ikastara.webp"
+        alt="Ikastara Background Logo"
+        loading="lazy"
+        decoding="async"
         className="absolute z-0 w-40 md:w-[250px] pointer-events-none -translate-y-[98%]"
       />
 
       {/* Upper Layer Adit Image kept intact with bottom, moved down 25% */}
       <div className="absolute bottom-0 z-20 w-full flex justify-center pointer-events-none translate-y-[25%]">
-        <img 
-          src={isAdit1 ? "/assets/images/local/adit.png" : "/assets/images/local/adit2.png"} 
-          alt="Adit" 
+        <img
+          src={isAdit1 ? "/assets/images/local/adit.webp" : "/assets/images/local/adit2.webp"}
+          alt="Adit"
+          loading="lazy"
+          decoding="async"
           className="h-[400px] sm:h-[550px] md:h-[650px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300"
         />
       </div>

@@ -70,8 +70,9 @@ export default function TentangPage() {
             
             {/* Glasslayer Image (Middle, half size) */}
             <img 
-              src="/assets/images/events/glasslayer.png"
+              src="/assets/images/events/glasslayer.webp"
               alt="Glass Layer"
+              decoding="async"
               className={`relative transition-opacity duration-[3000ms] ease-in-out w-[50%] max-w-[500px] object-contain ${showImage ? 'opacity-100' : 'opacity-0'}`}
             />
 
@@ -89,13 +90,15 @@ export default function TentangPage() {
       {/* Three Massive Sections */}
       
       {/* Big Section 1 */}
-      <section className="relative z-20 bg-white pt-32 pb-0 min-h-[120vh] flex flex-col overflow-hidden">
+      <section className="defer-render relative z-20 bg-white pt-32 pb-0 min-h-[120vh] flex flex-col overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <div className="absolute bottom-0 right-0 w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] bg-gradient-to-tl from-blue-400/50 to-yellow-400/50 blur-[80px] rounded-full -translate-x-1/8 -translate-y-1/8"></div>
           <div className="absolute bottom-0 right-0 w-[65vw] max-w-[650px] flex justify-center items-center z-10">
-            <img 
-              src="/assets/images/about/minibg1.png" 
-              alt="Mini Background 1" 
+            <img
+              src="/assets/images/about/minibg1-lite.webp"
+              alt="Mini Background 1"
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-contain object-right-bottom [mask-image:linear-gradient(to_left,black_60%,transparent_100%)]" 
             />
           </div>
@@ -104,8 +107,8 @@ export default function TentangPage() {
           <div className="flex flex-col gap-16 items-center justify-center pb-32 relative">
             <div className="absolute top-[35%] -right-[20%] w-[600px] h-[600px] bg-cyan-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <div className="absolute top-[60%] -left-[20%] w-[700px] h-[700px] bg-orange-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
-            <img src="/assets/images/about/1.jpeg" alt="About 1" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
-            <img src="/assets/images/about/2.jpeg" alt="About 2" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
+            <img src="/assets/images/about/1.webp" alt="About 1" loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
+            <img src="/assets/images/about/2.webp" alt="About 2" loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
           </div>
           <div className="flex flex-col justify-center pb-32 lg:pb-0 lg:-translate-y-[34%]">
             <h2 className="font-serif italic text-4xl lg:text-5xl text-neutral-900 mb-8">
@@ -120,13 +123,15 @@ export default function TentangPage() {
       </section>
 
       {/* Big Section 2 */}
-      <section className="relative z-20 bg-white pt-32 pb-0 min-h-[120vh] flex flex-col overflow-hidden">
+      <section className="defer-render relative z-20 bg-white pt-32 pb-0 min-h-[120vh] flex flex-col overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <div className="absolute bottom-0 left-0 w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] bg-gradient-to-tr from-violet-400/50 to-green-400/50 blur-[80px] rounded-full translate-x-1/8 -translate-y-1/8"></div>
           <div className="absolute bottom-0 left-0 w-[75vw] max-w-[750px] flex justify-center items-center z-10">
-            <img 
-              src="/assets/images/about/minibg2.png" 
-              alt="Mini Background 2" 
+            <img
+              src="/assets/images/about/minibg2.webp"
+              alt="Mini Background 2"
+              loading="lazy"
+              decoding="async"
               className="w-full h-auto object-contain object-left-bottom [mask-image:linear-gradient(to_right,black_40%,transparent_85%)]" 
             />
           </div>
@@ -141,15 +146,15 @@ export default function TentangPage() {
           <div className="flex flex-col gap-16 items-center justify-center pb-32 relative">
             <div className="absolute top-[30%] -left-[25%] w-[700px] h-[700px] bg-purple-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <div className="absolute top-[55%] -right-[15%] w-[550px] h-[550px] bg-emerald-300/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
-            <img src="/assets/images/about/3.jpeg" alt="About 3" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
-            <img src="/assets/images/about/4.jpeg" alt="About 4" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
+            <img src="/assets/images/about/3.webp" alt="About 3" loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
+            <img src="/assets/images/about/4.webp" alt="About 4" loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
           </div>
         </div>
         <div className="absolute bottom-0 left-0 w-full h-[35vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
       </section>
 
       {/* Big Section 3 */}
-      <section className="relative z-20 bg-white pt-16 pb-32 min-h-[120vh] flex flex-col items-center justify-start overflow-hidden">
+      <section className="defer-render relative z-20 bg-white pt-16 pb-32 min-h-[120vh] flex flex-col items-center justify-start overflow-hidden">
         {/* Background Question Marks */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
           <span className="absolute top-16 left-[5%] md:left-[15%] text-yellow-400 font-bold text-[6rem] md:text-[10rem] rotate-[12deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
@@ -163,7 +168,7 @@ export default function TentangPage() {
         </h2>
         
         <div className="relative z-10 w-full max-w-4xl px-5 sm:px-8 lg:px-12 mx-auto flex justify-center mb-2">
-          <img src="/assets/images/about/5.jpeg" alt="About 5" className="w-[54%] h-auto rounded-xl shadow-lg object-cover transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl hover:-translate-y-2" />
+          <img src="/assets/images/about/5.webp" alt="About 5" loading="lazy" decoding="async" className="w-[54%] h-auto rounded-xl shadow-lg object-cover transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl hover:-translate-y-2" />
         </div>
 
         <div className="relative z-10 w-full">

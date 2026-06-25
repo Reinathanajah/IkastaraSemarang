@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useMemo } from "react";
 
 interface StarDustProps {
   count?: number;
@@ -8,48 +8,16 @@ interface StarDustProps {
 }
 
 export function StarDust({ count = 40, className = "absolute inset-0 overflow-hidden pointer-events-none z-10" }: StarDustProps) {
-  const [particles, setParticles] = useState<{ id: string; left: string; top: string; size: string; duration: string; ttl: number; createdAt: number }[]>([]);
-
-  useEffect(() => {
-    // Initial batch
-    const now = Date.now();
-    const initialDust = Array.from({ length: count }).map(() => ({
-      id: Math.random().toString(36).substr(2, 9),
+  const particles = useMemo(() => (
+    Array.from({ length: count }).map(() => ({
+      id: Math.random().toString(36).slice(2, 11),
       left: `${Math.random() * 100}%`,
       top: `${Math.random() * 100}%`,
-      size: `${Math.random() * 8 + 8}px`, // 8 to 16px
-      duration: `${Math.random() * 3 + 4}s`, // 4 to 7s
-      ttl: Math.random() * 4000 + 4000, // 4 to 8s life
-      createdAt: now,
-    }));
-    setParticles(initialDust);
-
-    const intervalId = setInterval(() => {
-      setParticles(current => {
-        const currentTime = Date.now();
-        // Keep particles that haven't exceeded their TTL
-        const alive = current.filter(p => currentTime - p.createdAt < p.ttl);
-        
-        // Spawn new ones to replace dead ones
-        const needed = count - alive.length;
-        if (needed > 0) {
-          const newParticles = Array.from({ length: needed }).map(() => ({
-            id: Math.random().toString(36).substr(2, 9),
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            size: `${Math.random() * 8 + 8}px`,
-            duration: `${Math.random() * 3 + 4}s`,
-            ttl: Math.random() * 4000 + 4000,
-            createdAt: currentTime,
-          }));
-          return [...alive, ...newParticles];
-        }
-        return alive;
-      });
-    }, 500);
-
-    return () => clearInterval(intervalId);
-  }, [count]);
+      size: `${Math.random() * 8 + 8}px`,
+      duration: `${Math.random() * 3 + 4}s`,
+      delay: `${Math.random() * -7}s`
+    }))
+  ), [count]);
 
   return (
     <div className={className}>
@@ -63,6 +31,7 @@ export function StarDust({ count = 40, className = "absolute inset-0 overflow-hi
             width: p.size,
             height: p.size,
             animation: `dust ${p.duration} ease-in-out infinite both`,
+            animationDelay: p.delay,
             filter: 'drop-shadow(0 0 4px #FFC107) drop-shadow(0 0 10px #FF9800)'
           }}
         >

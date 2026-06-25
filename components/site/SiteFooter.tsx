@@ -26,9 +26,11 @@ export function SiteFooter() {
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:px-12">
         <div>
           <div className="flex items-center gap-4">
-            <img 
-              src="/assets/images/local/favicon.png" 
-              alt="Logo" 
+            <img
+              src="/assets/images/local/favicon.webp"
+              alt="Logo"
+              loading="lazy"
+              decoding="async"
               className="h-[3.6rem] w-[3.6rem] object-contain"
             />
             <div className="flex flex-col">

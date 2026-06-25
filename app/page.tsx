@@ -9,45 +9,48 @@ import { HeatmapCalendar } from "@/components/site/HeatmapCalendar";
 import { MonthlyCashBackground } from "@/components/site/MonthlyCashBackground";
 import { EventCardPile } from "@/components/site/EventCardPile";
 
+const heroBackground = "/assets/images/local/bg-homepage-1-lite.webp";
+
 const collageRow1 = [
-  "/assets/images/pengurus/bonita1.png",
-  "/assets/images/pengurus/dinda1.png",
-  "/assets/images/pengurus/melati1.png",
-  "/assets/images/pengurus/bonita2.png",
-  "/assets/images/pengurus/dinda2.png",
-  "/assets/images/pengurus/melati2.png",
-  "/assets/images/pengurus/bonita3.png",
-  "/assets/images/pengurus/dinda3.png",
+  "/assets/images/pengurus/bonita1.webp",
+  "/assets/images/pengurus/dinda1.webp",
+  "/assets/images/pengurus/melati1.webp",
+  "/assets/images/pengurus/bonita2.webp",
+  "/assets/images/pengurus/dinda2.webp",
+  "/assets/images/pengurus/melati2.webp",
+  "/assets/images/pengurus/bonita3.webp",
+  "/assets/images/pengurus/dinda3.webp",
 ];
 const collageRow2 = [
-  "/assets/images/pengurus/dinda3.png",
-  "/assets/images/pengurus/bonita3.png",
-  "/assets/images/pengurus/melati2.png",
-  "/assets/images/pengurus/dinda2.png",
-  "/assets/images/pengurus/bonita2.png",
-  "/assets/images/pengurus/melati1.png",
-  "/assets/images/pengurus/dinda1.png",
-  "/assets/images/pengurus/bonita1.png",
+  "/assets/images/pengurus/dinda3.webp",
+  "/assets/images/pengurus/bonita3.webp",
+  "/assets/images/pengurus/melati2.webp",
+  "/assets/images/pengurus/dinda2.webp",
+  "/assets/images/pengurus/bonita2.webp",
+  "/assets/images/pengurus/melati1.webp",
+  "/assets/images/pengurus/dinda1.webp",
+  "/assets/images/pengurus/bonita1.webp",
 ];
 const collageRow3 = [
-  "/assets/images/pengurus/melati1.png",
-  "/assets/images/pengurus/bonita2.png",
-  "/assets/images/pengurus/dinda3.png",
-  "/assets/images/pengurus/bonita1.png",
-  "/assets/images/pengurus/melati2.png",
-  "/assets/images/pengurus/dinda2.png",
-  "/assets/images/pengurus/bonita3.png",
-  "/assets/images/pengurus/dinda1.png",
+  "/assets/images/pengurus/melati1.webp",
+  "/assets/images/pengurus/bonita2.webp",
+  "/assets/images/pengurus/dinda3.webp",
+  "/assets/images/pengurus/bonita1.webp",
+  "/assets/images/pengurus/melati2.webp",
+  "/assets/images/pengurus/dinda2.webp",
+  "/assets/images/pengurus/bonita3.webp",
+  "/assets/images/pengurus/dinda1.webp",
 ];
+const collageRepeats = 4;
 
 export default function HomePage() {
   return (
     <main className="pt-20">
-      <HomeIntro />
-      <section
-        className="swipe-right-enter relative isolate min-h-[calc(100vh-5rem)] overflow-hidden bg-white bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/assets/images/local/bg-homepage-1.webp')" }}
-      >
+        <HomeIntro />
+        <section
+          className="swipe-right-enter relative isolate min-h-[calc(100vh-5rem)] overflow-hidden bg-white bg-cover bg-center bg-no-repeat"
+          style={{ backgroundImage: `url('${heroBackground}')` }}
+        >
         <div className="absolute inset-0 -z-10 bg-white/60" aria-hidden="true" />
         <HeroSectionLogo />
         <div className="absolute left-1/2 top-[2.5%] z-10 w-full max-w-6xl -translate-x-1/2 px-5">
@@ -67,30 +70,31 @@ export default function HomePage() {
           <a href="/tentang" className="relative z-10 block transition duration-300 hover:scale-[1.02]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/images/local/aboutus_direct.png"
+              src="/assets/images/local/aboutus_direct.webp"
               alt="Tentang Kami"
+              decoding="async"
               className="h-[35vh] min-h-52 max-h-[440px] w-auto object-contain object-bottom relative z-10"
             />
           </a>
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-black text-white min-h-[60vh]">
+      <section className="defer-render relative overflow-hidden bg-black text-white min-h-[60vh]">
         {/* Background Image Layer */}
         <div className="absolute inset-0 flex flex-col opacity-[65%] grayscale">
           <div className="flex h-1/3 w-max animate-marquee items-center">
-            {Array(8).fill(collageRow1).flat().map((src, i) => (
-              <img key={`r1-${i}`} src={src as string} alt="" className="h-full aspect-square object-cover" />
+            {Array(collageRepeats).fill(collageRow1).flat().map((src, i) => (
+              <img key={`r1-${i}`} src={src as string} alt="" loading="lazy" decoding="async" className="h-full aspect-square object-cover" />
             ))}
           </div>
           <div className="flex h-1/3 w-max animate-marquee items-center" style={{ animationDirection: "reverse" }}>
-            {Array(8).fill(collageRow2).flat().map((src, i) => (
-              <img key={`r2-${i}`} src={src as string} alt="" className="h-full aspect-square object-cover" />
+            {Array(collageRepeats).fill(collageRow2).flat().map((src, i) => (
+              <img key={`r2-${i}`} src={src as string} alt="" loading="lazy" decoding="async" className="h-full aspect-square object-cover" />
             ))}
           </div>
           <div className="flex h-1/3 w-max animate-marquee items-center">
-            {Array(8).fill(collageRow3).flat().map((src, i) => (
-              <img key={`r3-${i}`} src={src as string} alt="" className="h-full aspect-square object-cover" />
+            {Array(collageRepeats).fill(collageRow3).flat().map((src, i) => (
+              <img key={`r3-${i}`} src={src as string} alt="" loading="lazy" decoding="async" className="h-full aspect-square object-cover" />
             ))}
           </div>
         </div>
@@ -103,7 +107,7 @@ export default function HomePage() {
       <AditSection />
 
       {/* New White Section */}
-      <section className="relative w-full bg-white border-y border-neutral-100 flex flex-col items-center pt-20 overflow-hidden">
+      <section className="defer-render relative w-full bg-white border-y border-neutral-100 flex flex-col items-center pt-20 overflow-hidden">
         
         <h1 
           className="relative z-10 text-4xl sm:text-5xl md:text-6xl font-bold text-black mb-12 text-center" 
@@ -116,15 +120,19 @@ export default function HomePage() {
           {/* Left half side: Image and Logo */}
           <div className="w-full md:w-1/2 flex justify-center md:justify-start items-end relative mt-32 md:mt-0">
             <div className="absolute z-30 w-48 sm:w-64 md:w-80 bottom-full mb-[-40px] md:mb-[-60px] animate-float-subtle pointer-events-none drop-shadow-lg">
-              <img 
-                src="/assets/images/events/ikastaraev.png" 
-                alt="Ikastara Event Logo" 
+              <img
+                src="/assets/images/events/ikastaraev.webp"
+                alt="Ikastara Event Logo"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain -rotate-[12.5deg]"
               />
             </div>
-            <img 
-              src="/assets/images/events/bonitaev.png" 
-              alt="Bonita" 
+            <img
+              src="/assets/images/events/bonitaev.webp"
+              alt="Bonita"
+              loading="lazy"
+              decoding="async"
               className="h-[250px] sm:h-[350px] md:h-[450px] object-contain object-bottom drop-shadow-2xl relative z-20"
             />
           </div>
@@ -132,15 +140,19 @@ export default function HomePage() {
           {/* Right half side: Image and Cards */}
           <div className="w-full md:w-1/2 flex justify-center md:justify-end items-end relative">
             <div className="absolute z-30 bottom-[140px] sm:bottom-[194px] md:bottom-[234px] w-40 sm:w-60 md:w-[280px] -translate-x-[240%] animate-float-subtle pointer-events-none drop-shadow-lg" style={{ animationDelay: '1.5s' }}>
-              <img 
-                src="/assets/images/events/mauev.png" 
-                alt="Mau Event Logo" 
+              <img
+                src="/assets/images/events/mauev.webp"
+                alt="Mau Event Logo"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain rotate-[15.5deg]"
               />
             </div>
-            <img 
-              src="/assets/images/events/dindaev.png" 
-              alt="Dinda" 
+            <img
+              src="/assets/images/events/dindaev.webp"
+              alt="Dinda"
+              loading="lazy"
+              decoding="async"
               className="h-[148px] sm:h-[200px] md:h-[240px] object-contain object-bottom drop-shadow-2xl -translate-x-[185%] absolute bottom-0 z-20"
             />
             
@@ -153,7 +165,7 @@ export default function HomePage() {
       </section>
 
       {/* Monthly Cash Section */}
-      <section className="w-full aspect-[5/3] bg-[#1a234a] relative overflow-hidden flex flex-col items-center justify-start pt-16 sm:pt-24 md:pt-32">
+      <section className="defer-render w-full aspect-[5/3] bg-[#1a234a] relative overflow-hidden flex flex-col items-center justify-start pt-16 sm:pt-24 md:pt-32">
         <MonthlyCashBackground />
         {/* Glow Effects */}
         <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
@@ -182,25 +194,31 @@ export default function HomePage() {
             
             {/* Floating Rupiah 2 (Top Left of Bonita) */}
             <div className="absolute z-30 bottom-[280px] sm:bottom-[400px] md:bottom-[500px] right-[180px] sm:right-[260px] md:right-[340px] w-16 sm:w-20 md:w-28 animate-float-subtle pointer-events-none drop-shadow-[0_10px_20px_rgba(255,215,0,0.4)]" style={{ animationDelay: '2.5s' }}>
-              <img 
-                src="/assets/images/kas/rupiah2.png" 
-                alt="Rupiah Coin" 
+              <img
+                src="/assets/images/kas/rupiah2.webp"
+                alt="Rupiah Coin"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain -rotate-12"
               />
             </div>
 
             {/* Floating Rupiah 3 (Top Right of Bonita) */}
             <div className="absolute z-30 bottom-[300px] sm:bottom-[430px] md:bottom-[540px] right-[20px] sm:right-[40px] md:right-[60px] translate-x-[20%] w-20 sm:w-28 md:w-36 animate-float-subtle pointer-events-none drop-shadow-[0_10px_20px_rgba(255,215,0,0.4)]" style={{ animationDelay: '1.8s' }}>
-              <img 
-                src="/assets/images/kas/rupiah3.png" 
-                alt="Rupiah Coin" 
+              <img
+                src="/assets/images/kas/rupiah3.webp"
+                alt="Rupiah Coin"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-contain rotate-12"
               />
             </div>
 
-            <img 
-              src="/assets/images/kas/bonitakas.png" 
-              alt="Bonita Kas" 
+            <img
+              src="/assets/images/kas/bonitakas.webp"
+              alt="Bonita Kas"
+              loading="lazy"
+              decoding="async"
               className="h-[325px] sm:h-[455px] md:h-[585px] object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-20"
             />
           </div>

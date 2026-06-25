@@ -30,8 +30,8 @@ export function HomeIntro() {
     window.sessionStorage.setItem(INTRO_STATE_KEY, "1");
 
     const revealTimer = window.setTimeout(() => setPhase("reveal"), 110);
-    const exitTimer = window.setTimeout(() => setPhase("exit"), 2200);
-    const hideTimer = window.setTimeout(() => setVisible(false), 3100);
+    const exitTimer = window.setTimeout(() => setPhase("exit"), 1100);
+    const hideTimer = window.setTimeout(() => setVisible(false), 1650);
 
     return () => {
       window.clearTimeout(revealTimer);
@@ -52,10 +52,11 @@ export function HomeIntro() {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/assets/images/local/loading.png"
+        src="/assets/images/local/loading.webp"
         alt="Ikastara Semarang"
         data-state={phase}
-        className="h-auto w-[22rem] max-w-[30vw] object-contain transition-[opacity,filter,transform] duration-[2400ms] ease-out"
+        decoding="async"
+        className="h-auto w-[22rem] max-w-[30vw] object-contain transition-[opacity,filter,transform] duration-[1200ms] ease-out"
         style={{
           opacity: phase === "start" ? 0 : 1,
           filter: phase === "start" ? "saturate(0.25)" : "saturate(1)",

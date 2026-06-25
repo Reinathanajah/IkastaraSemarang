@@ -61,19 +61,23 @@ a {
 
 .swipe-right-enter {
   animation: swipe-right-enter 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: opacity, transform;
 }
 
 @keyframes swipe-right-enter {
   0% {
-    clip-path: inset(0 100% 0 0);
     opacity: 0.35;
-    transform: translateX(-28px);
+    transform: translate3d(-28px, 0, 0);
   }
   100% {
-    clip-path: inset(0 0 0 0);
     opacity: 1;
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
   }
+}
+
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: 900px;
 }
 
 .floating-about {
@@ -95,6 +99,7 @@ a {
 
 .animate-marquee {
   animation: marquee 120s linear infinite;
+  will-change: transform;
 }
 
 @keyframes marquee {
@@ -146,6 +151,22 @@ a {
 }
 .animate-float-subtle {
   animation: float-subtle 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
 }
 
 @keyframes fade-in-overlay {
@@ -155,12 +176,12 @@ a {
 
 @keyframes header-intro {
   0% { opacity: 0; transform: translateY(-100%); }
-  60% { opacity: 0; transform: translateY(-100%); }
+  35% { opacity: 0; transform: translateY(-100%); }
   100% { opacity: 1; transform: translateY(0); }
 }
 
 .animate-header-intro {
-  animation: header-intro 3.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: header-intro 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 .animate-overlay {
   animation: fade-in-overlay 3s ease-out forwards;

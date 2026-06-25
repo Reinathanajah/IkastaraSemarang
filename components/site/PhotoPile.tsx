@@ -29,21 +29,21 @@ function TypewriterName({ text }: { text: string }) {
 const PENGURUS = [
   {
     id: "bonita",
-    src: "/assets/images/pengurus/bonita1.png",
+    src: "/assets/images/pengurus/bonita1.webp",
     role: "Ketua",
     name: "Bonita Bernadeth Manurung",
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
   },
   {
     id: "melati",
-    src: "/assets/images/pengurus/melati1.png",
+    src: "/assets/images/pengurus/melati1.webp",
     role: "Sekretaris",
     name: "Melati Citra",
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
   },
   {
     id: "dinda",
-    src: "/assets/images/pengurus/dinda1.png",
+    src: "/assets/images/pengurus/dinda1.webp",
     role: "Bendahara",
     name: "Dinda Aisha",
     description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
@@ -113,6 +113,8 @@ export function PhotoPile() {
               key={actualCard.id}
               src={actualCard.src}
               alt={actualCard.name}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full rounded-xl object-cover shadow-2xl transition-all duration-700 ease-in-out"
               style={{ 
                 transform,

@@ -31,11 +31,16 @@ const CreativeText = () => {
   ];
 
   return (
-    <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center pointer-events-none">
-      <span className="flex items-baseline gap-1 sm:gap-2 text-lg sm:text-2xl text-neutral-800 tracking-wider">
+    <div className="pointer-events-none absolute left-20 right-16 top-1/2 flex -translate-y-1/2 items-center justify-center overflow-hidden sm:left-24 sm:right-24 lg:left-1/2 lg:right-auto lg:-translate-x-1/2">
+      <span className="flex min-w-0 items-baseline justify-center gap-[0.08rem] whitespace-nowrap text-[0.68rem] text-neutral-800 tracking-wider sm:gap-1 sm:text-lg lg:gap-2 lg:text-2xl">
         {text.split('').map((char, index) => (
-          <span key={index} style={{ ...styles[index], display: 'inline-block' }}>
-            {char === ' ' ? '\u00A0\u00A0\u00A0' : char}
+          <span
+            key={index}
+            aria-hidden={char === ' ' ? true : undefined}
+            className={char === ' ' ? 'inline-block w-2 sm:w-5 lg:w-8' : undefined}
+            style={{ ...styles[index], display: 'inline-block' }}
+          >
+            {char === ' ' ? '' : char}
           </span>
         ))}
       </span>
@@ -66,10 +71,11 @@ export function SiteHeader() {
     <header className={`fixed inset-x-0 top-0 z-50 border-b border-black/5 bg-white/95 shadow-[0_4px_18px_rgba(0,0,0,0.08)] backdrop-blur ${animate ? 'animate-header-intro' : ''}`}>
       {/* Absolute logo on the very left of the screen */}
       <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center z-10">
-        <img 
-          src="/assets/images/local/favicon.png" 
-          alt="Ikastara Logo" 
-          className="w-[68px] h-[68px] object-contain drop-shadow-sm" 
+        <img
+          src="/assets/images/local/favicon.webp"
+          alt="Ikastara Logo"
+          decoding="async"
+          className="h-12 w-12 object-contain drop-shadow-sm sm:h-[68px] sm:w-[68px]"
         />
       </div>
 
@@ -94,7 +100,11 @@ export function SiteHeader() {
         <details className="group relative lg:hidden">
           <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded border border-neutral-200 text-[#211957] transition hover:bg-[#f5f4fb]">
             <span className="sr-only">Buka navigasi</span>
-            <span className="block h-0.5 w-5 bg-current shadow-[0_7px_0_current,0_-7px_0_current]" />
+            <span aria-hidden="true" className="flex flex-col gap-1.5">
+              <span className="block h-0.5 w-5 bg-current" />
+              <span className="block h-0.5 w-5 bg-current" />
+              <span className="block h-0.5 w-5 bg-current" />
+            </span>
           </summary>
           <div className="absolute right-0 mt-3 w-64 rounded-md border border-neutral-200 bg-white p-3 shadow-xl">
             {visibleNavItems.map((item) => (
