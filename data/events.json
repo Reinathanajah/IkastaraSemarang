@@ -1,0 +1,25 @@
+{
+  "cards": [
+    {
+      "img": "/assets/images/events/dragon1.webp",
+      "title": "Bukber Semarang Raya 2025",
+      "description": "Bukber Semarang Raya 2025 menjadi ruang temu alumni untuk berbagi kabar, mempererat silaturahmi, dan merayakan kebersamaan keluarga Ikastara Semarang Raya.",
+      "carouselImages": [
+        "/assets/images/events/ev2.webp",
+        "/assets/images/events/ev3.webp",
+        "/assets/images/events/ev4.webp",
+        "/assets/images/events/ev5.webp"
+      ]
+    },
+    {
+      "img": "/assets/images/events/dragon2.webp",
+      "title": "Musyawarah Besar",
+      "countdown": "true",
+      "eventDate": "2026-08-15T00:00:00.000Z",
+      "registrationStart": "2026-06-01T00:00:00.000Z",
+      "registrationEnd": "2026-07-30T00:00:00.000Z",
+      "description": "Musyawarah Besar menjadi forum bersama untuk menyelaraskan arah organisasi, membahas program kerja, dan menetapkan keputusan penting bagi Ikastara Semarang Raya.",
+      "formUrl": "https://bit.ly/BukberIkastaraSemarang26"
+    }
+  ]
+}

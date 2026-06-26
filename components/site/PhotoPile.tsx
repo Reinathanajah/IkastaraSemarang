@@ -26,27 +26,33 @@ function TypewriterName({ text }: { text: string }) {
   );
 }
 
-const PENGURUS = [
+const PENGURUS: {
+  id: string;
+  src: string;
+  role: string;
+  name: string;
+  description: React.ReactNode;
+}[] = [
   {
     id: "bonita",
     src: "/assets/images/pengurus/bonita1.webp",
     role: "Ketua",
     name: "Bonita Bernadeth Manurung",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    description: <><b>Bonita Bernadeth Manurung</b> atau akrab disapa <b>Bonita</b>, merupakan mahasiswa <i>Ilmu Pemerintahan Universitas Diponegoro (UNDIP)</i> angkatan <b>TN 32</b> yang berasal dari <b>Bengkulu</b>. Dengan semangat belajar dan kepemimpinan, Bonita aktif berkontribusi dalam berbagai kegiatan organisasi serta pengembangan diri.</>
   },
   {
     id: "melati",
     src: "/assets/images/pengurus/melati1.webp",
     role: "Sekretaris",
     name: "Melati Citra",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    description: <><b>Melati Citra Sakinatunisa</b>, atau akrab disapa <b>Melati</b>, merupakan mahasiswa <i>Fakultas Kedokteran Universitas Diponegoro (FK UNDIP)</i> angkatan <b>TN 31</b> yang berasal dari <b>Rembang</b>. Saat ini, Melati mengemban amanah sebagai <b>Sekretaris IKASTARA Semarang</b>, dengan komitmen untuk menjaga administrasi organisasi agar berjalan secara <i>rapi, sistematis, dan efektif</i>.</>
   },
   {
     id: "dinda",
     src: "/assets/images/pengurus/dinda1.webp",
     role: "Bendahara",
     name: "Dinda Aisha",
-    description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+    description: <><b>Dinda Aisha Khairani</b>, atau akrab disapa <b>Dinda</b>, merupakan mahasiswa <i>Akuntansi Universitas Diponegoro (UNDIP)</i> angkatan <b>TN 32</b> yang berasal dari <b>Tegal</b>. Saat ini, Dinda mengemban amanah sebagai <b>Bendahara IKASTARA Semarang</b>. Dengan ketelitian, rasa tanggung jawab, dan dedikasi yang tinggi, ia berkomitmen mengelola keuangan organisasi secara <i>transparan, akuntabel, dan profesional</i>.</>
   }
 ];
 
@@ -142,7 +148,7 @@ export function PhotoPile() {
               <TypewriterName text={topCard.name} />
             </h2>
             <p className="text-justify leading-relaxed text-white/95 text-lg">
-              Menjabat sebagai <strong className="font-bold">{topCard.role}</strong>, {topCard.description}
+              {topCard.description}
             </p>
           </div>
         </div>

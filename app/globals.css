@@ -175,13 +175,12 @@ a {
 }
 
 @keyframes header-intro {
-  0% { opacity: 0; transform: translateY(-100%); }
-  35% { opacity: 0; transform: translateY(-100%); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% { opacity: 0; transform: translate3d(0, 0, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .animate-header-intro {
-  animation: header-intro 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: header-intro 700ms ease-out forwards;
 }
 .animate-overlay {
   animation: fade-in-overlay 3s ease-out forwards;
@@ -202,4 +201,40 @@ a {
 .animate-gentle-fade {
   opacity: 0;
   animation: gentle-fade 1.5s ease-out 3s forwards;
+}
+
+.admin-login-shell {
+  border-radius: 28px;
+}
+
+.admin-black-blob {
+  animation: admin-blob 9s ease-in-out infinite;
+  background: #000;
+  border-radius: 46% 54% 51% 49% / 41% 44% 56% 59%;
+  box-shadow:
+    inset 18px 18px 48px rgb(255 255 255 / 0.18),
+    inset -24px -22px 60px rgb(255 255 255 / 0.08),
+    0 28px 70px rgb(0 0 0 / 0.28);
+  height: 15rem;
+  opacity: 0.94;
+  position: absolute;
+  right: -4.5rem;
+  top: -5rem;
+  width: 15rem;
+}
+
+@keyframes admin-blob {
+  0%,
+  100% {
+    border-radius: 46% 54% 51% 49% / 41% 44% 56% 59%;
+    transform: rotate(0deg) scale(1);
+  }
+  35% {
+    border-radius: 61% 39% 43% 57% / 58% 37% 63% 42%;
+    transform: rotate(18deg) scale(1.06);
+  }
+  70% {
+    border-radius: 38% 62% 58% 42% / 43% 58% 42% 57%;
+    transform: rotate(-10deg) scale(0.96);
+  }
 }

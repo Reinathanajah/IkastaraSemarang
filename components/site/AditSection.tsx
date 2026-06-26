@@ -72,6 +72,8 @@ export function AditSection() {
         <img
           src={isAdit1 ? "/assets/images/local/adit.webp" : "/assets/images/local/adit2.webp"}
           alt="Adit"
+          width={1084}
+          height={992}
           loading="lazy"
           decoding="async"
           className="h-[400px] sm:h-[550px] md:h-[650px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300"
@@ -94,13 +96,13 @@ export function AditSection() {
           </p>
         </div>
 
-        {/* Right Side: Italic Quote */}
+        {/* Right Side: Description */}
         <div 
           className="flex flex-col items-center md:items-start text-white text-justify w-full md:w-80"
           style={{ fontFamily: '"Times New Roman", Times, serif', textShadow: '0 4px 12px rgba(0,0,0,0.8)' }}
         >
-          <p className="text-lg sm:text-xl italic font-normal text-white/95 leading-relaxed">
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation."
+          <p className="text-lg sm:text-xl font-normal text-white/95 leading-relaxed">
+            Lulusan <b>SMA Taruna Nusantara Angkatan 13</b> yang menamatkan perkuliahan di jurusan <i>Elektro ITB</i>. Lebih dari satu dekade, berkarya di <b>pemerintahan, BUMN, dan sektor strategis nasional</b>, dengan fokus pada <i>transformasi, kebijakan, dan pembangunan berkelanjutan</i>.
           </p>
         </div>
 

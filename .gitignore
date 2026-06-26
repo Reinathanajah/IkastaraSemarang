@@ -39,6 +39,9 @@ next-dev-*.log
 .vercel/
 .netlify/
 
+# Runtime uploads from the local admin dashboard
+public/uploads/
+
 # Editor and OS metadata
 .vscode/
 .idea/

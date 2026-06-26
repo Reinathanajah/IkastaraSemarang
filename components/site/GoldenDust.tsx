@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 
 interface GoldenDustProps {
   count?: number;
@@ -8,16 +8,20 @@ interface GoldenDustProps {
 }
 
 export function GoldenDust({ count = 40, className = "absolute inset-0 overflow-hidden pointer-events-none z-10" }: GoldenDustProps) {
-  const particles = useMemo(() => (
-    Array.from({ length: count }).map(() => ({
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
+  const particles = useMemo(() => {
+    if (!mounted) return [];
+    return Array.from({ length: count }).map(() => ({
       id: Math.random().toString(36).slice(2, 11),
       left: `${Math.random() * 100}%`,
       top: `${Math.random() * 100}%`,
       size: `${Math.random() * 3 + 2}px`,
       duration: `${Math.random() * 3 + 4}s`,
       delay: `${Math.random() * -7}s`
-    }))
-  ), [count]);
+    }));
+  }, [count, mounted]);
 
   return (
     <div className={className}>

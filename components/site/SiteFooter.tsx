@@ -1,3 +1,7 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+
 const IKASTARA_STYLES = [
   { fontFamily: 'Georgia, serif', fontWeight: 'bold', fontStyle: 'italic' }, // I
   { fontFamily: 'Arial, sans-serif', fontWeight: 'normal', fontStyle: 'normal' }, // K
@@ -21,6 +25,12 @@ const SEMARANG_STYLES = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+
+  if (pathname?.startsWith("/zigizega")) {
+    return null;
+  }
+
   return (
     <footer className="border-t border-neutral-100 bg-white">
       <div className="mx-auto grid max-w-7xl gap-8 px-5 py-10 sm:px-8 lg:grid-cols-[1fr_1.4fr] lg:px-12">
@@ -58,7 +68,7 @@ export function SiteFooter() {
         <address className="not-italic lg:text-right">
           <p className="text-lg font-semibold text-neutral-800">Semarang, Jawa Tengah</p>
           <p className="mt-2 text-sm text-neutral-600">
-            Email: sekretariat@ikastarasemarang.id
+            Email: ikastarasemarangraya@gmail.com
           </p>
         </address>
       </div>

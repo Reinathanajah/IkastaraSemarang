@@ -106,3 +106,50 @@ describe("infographic performance posture", () => {
     expect(oversizedOptimizedImages).toEqual([]);
   });
 });
+
+describe("hidden dashboard posture", () => {
+  it("keeps the admin route file-backed and out of app/api", () => {
+    expect(existsSync(path.join(root, "app", "zigizega", "page.tsx"))).toBe(true);
+    expect(existsSync(path.join(root, "app", "api"))).toBe(false);
+    expect(existsSync(path.join(root, "data", "events.json"))).toBe(true);
+    expect(existsSync(path.join(root, "data", "cashflow.json"))).toBe(true);
+  });
+
+  it("does not commit the admin password literal into source files", () => {
+    const adminPassword = ["bonita", "tidak", "bernadeth", "tapi", "manurung"].join("");
+    const sourceFiles = walkFiles(root)
+      .filter((file) => !file.includes(`${path.sep}.git${path.sep}`))
+      .filter((file) => !file.includes(`${path.sep}node_modules${path.sep}`))
+      .filter((file) => !file.includes(`${path.sep}.next${path.sep}`))
+      .filter((file) => !file.endsWith(`${path.sep}.env`))
+      .filter((file) => /\.(tsx|ts|json|md|js|css)$/.test(file));
+
+    const leakedFiles = sourceFiles
+      .filter((file) => readFileSync(file, "utf8").includes(adminPassword))
+      .map((file) => path.relative(root, file).replace(/\\/g, "/"));
+
+    expect(leakedFiles).toEqual([]);
+  });
+
+  it("ships valid editable dashboard data", () => {
+    const events = JSON.parse(readProjectFile("data", "events.json")) as {
+      cards?: Array<{
+        img?: unknown;
+        title?: unknown;
+        carouselImages?: unknown;
+      }>;
+    };
+    const cashflow = JSON.parse(readProjectFile("data", "cashflow.json")) as {
+      startingBalance?: unknown;
+      transactions?: Record<string, unknown>;
+    };
+
+    expect(Array.isArray(events.cards)).toBe(true);
+    expect(events.cards?.every((card) => typeof card.title === "string")).toBe(true);
+    expect(events.cards?.every((card) => typeof card.img === "string")).toBe(true);
+    expect(events.cards?.every((card) => card.carouselImages === undefined || Array.isArray(card.carouselImages))).toBe(true);
+    expect(events.cards?.some((card) => card.title === "Coming Soon!")).toBe(false);
+    expect(typeof cashflow.startingBalance).toBe("number");
+    expect(typeof cashflow.transactions).toBe("object");
+  });
+});

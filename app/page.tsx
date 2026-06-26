@@ -8,6 +8,7 @@ import { StarDust } from "@/components/site/StarDust";
 import { HeatmapCalendar } from "@/components/site/HeatmapCalendar";
 import { MonthlyCashBackground } from "@/components/site/MonthlyCashBackground";
 import { EventCardPile } from "@/components/site/EventCardPile";
+import { readCashflowData, readEventsData } from "@/lib/dashboard-data";
 
 const heroBackground = "/assets/images/local/bg-homepage-1-lite.webp";
 
@@ -15,35 +16,37 @@ const collageRow1 = [
   "/assets/images/pengurus/bonita1.webp",
   "/assets/images/pengurus/dinda1.webp",
   "/assets/images/pengurus/melati1.webp",
-  "/assets/images/pengurus/bonita2.webp",
-  "/assets/images/pengurus/dinda2.webp",
-  "/assets/images/pengurus/melati2.webp",
-  "/assets/images/pengurus/bonita3.webp",
-  "/assets/images/pengurus/dinda3.webp",
+  "/assets/images/pengurus/bonita1.webp",
+  "/assets/images/pengurus/dinda1.webp",
+  "/assets/images/pengurus/melati1.webp",
+  "/assets/images/pengurus/bonita1.webp",
+  "/assets/images/pengurus/dinda1.webp",
 ];
 const collageRow2 = [
-  "/assets/images/pengurus/dinda3.webp",
-  "/assets/images/pengurus/bonita3.webp",
-  "/assets/images/pengurus/melati2.webp",
-  "/assets/images/pengurus/dinda2.webp",
-  "/assets/images/pengurus/bonita2.webp",
+  "/assets/images/pengurus/dinda1.webp",
+  "/assets/images/pengurus/melati1.webp",
+  "/assets/images/pengurus/bonita1.webp",
+  "/assets/images/pengurus/dinda1.webp",
+  "/assets/images/pengurus/bonita1.webp",
   "/assets/images/pengurus/melati1.webp",
   "/assets/images/pengurus/dinda1.webp",
   "/assets/images/pengurus/bonita1.webp",
 ];
 const collageRow3 = [
   "/assets/images/pengurus/melati1.webp",
-  "/assets/images/pengurus/bonita2.webp",
-  "/assets/images/pengurus/dinda3.webp",
   "/assets/images/pengurus/bonita1.webp",
-  "/assets/images/pengurus/melati2.webp",
-  "/assets/images/pengurus/dinda2.webp",
-  "/assets/images/pengurus/bonita3.webp",
+  "/assets/images/pengurus/dinda1.webp",
+  "/assets/images/pengurus/bonita1.webp",
+  "/assets/images/pengurus/melati1.webp",
+  "/assets/images/pengurus/dinda1.webp",
+  "/assets/images/pengurus/bonita1.webp",
   "/assets/images/pengurus/dinda1.webp",
 ];
 const collageRepeats = 4;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [eventsData, cashflowData] = await Promise.all([readEventsData(), readCashflowData()]);
+
   return (
     <main className="pt-20">
         <HomeIntro />
@@ -158,7 +161,7 @@ export default function HomePage() {
             
             {/* 3D Depth Card Pile */}
             <div className="z-10 w-full flex justify-end pr-5 md:pr-10">
-              <EventCardPile />
+              <EventCardPile cards={eventsData.cards} />
             </div>
           </div>
         </div>
@@ -184,7 +187,12 @@ export default function HomePage() {
           {/* Left half side (Heatmap Calendar) */}
           <div className="w-full md:w-1/2 flex justify-center md:justify-start items-center relative h-full">
             <div className="translate-x-[20%] translate-y-[0%] w-full flex md:justify-start justify-center z-30">
-              <HeatmapCalendar />
+              <HeatmapCalendar
+                year={cashflowData.year}
+                month={cashflowData.month}
+                startingBalance={cashflowData.startingBalance}
+                transactions={cashflowData.transactions}
+              />
             </div>
           </div>
 
@@ -192,27 +200,6 @@ export default function HomePage() {
           <div className="w-full md:w-1/2 flex justify-center md:justify-end items-end relative h-full">
             <StarDust count={15} className="absolute -inset-10 pointer-events-none z-10" />
             
-            {/* Floating Rupiah 2 (Top Left of Bonita) */}
-            <div className="absolute z-30 bottom-[280px] sm:bottom-[400px] md:bottom-[500px] right-[180px] sm:right-[260px] md:right-[340px] w-16 sm:w-20 md:w-28 animate-float-subtle pointer-events-none drop-shadow-[0_10px_20px_rgba(255,215,0,0.4)]" style={{ animationDelay: '2.5s' }}>
-              <img
-                src="/assets/images/kas/rupiah2.webp"
-                alt="Rupiah Coin"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-contain -rotate-12"
-              />
-            </div>
-
-            {/* Floating Rupiah 3 (Top Right of Bonita) */}
-            <div className="absolute z-30 bottom-[300px] sm:bottom-[430px] md:bottom-[540px] right-[20px] sm:right-[40px] md:right-[60px] translate-x-[20%] w-20 sm:w-28 md:w-36 animate-float-subtle pointer-events-none drop-shadow-[0_10px_20px_rgba(255,215,0,0.4)]" style={{ animationDelay: '1.8s' }}>
-              <img
-                src="/assets/images/kas/rupiah3.webp"
-                alt="Rupiah Coin"
-                loading="lazy"
-                decoding="async"
-                className="w-full h-full object-contain rotate-12"
-              />
-            </div>
 
             <img
               src="/assets/images/kas/bonitakas.webp"

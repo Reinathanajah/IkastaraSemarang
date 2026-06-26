@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useState } from "react";
 import TestimonialCarousel from "./TestimonialCarousel";
@@ -11,7 +11,8 @@ export default function TentangPage() {
   const [typedText, setTypedText] = useState("");
   const [showImage, setShowImage] = useState(false);
   const [showMarquee, setShowMarquee] = useState(false);
-  
+  const [hoveredIcon, setHoveredIcon] = useState<number | null>(null);
+
   const fullText = "About Us";
 
   useEffect(() => {
@@ -39,11 +40,11 @@ export default function TentangPage() {
     <main className="bg-white">
       {/* Hero Section */}
       <section className="min-h-screen relative overflow-hidden flex flex-col items-center pt-24">
-        
+
         <SemarangMarquee show={showMarquee} />
-        
+
         {/* Blur overlay for the central column to smoothly blur marquee */}
-        <div 
+        <div
           className={`absolute inset-0 pointer-events-none z-[5] backdrop-blur-[6px] transition-opacity duration-[3000ms] ease-in-out ${showImage ? 'opacity-100' : 'opacity-0'}`}
           style={{
             maskImage: 'radial-gradient(ellipse at center, black 15%, transparent 45%)',
@@ -52,26 +53,28 @@ export default function TentangPage() {
         />
 
         {/* Title (Top Middle) */}
-        <h1 
+        <h1
           className="text-black font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-wide min-h-[1.2em] flex items-center z-20 relative"
           style={{ fontFamily: '"Times New Roman", Times, serif' }}
         >
           {typedText}
           {!showImage && <span className="animate-pulse font-light ml-1 text-neutral-400">|</span>}
         </h1>
-        
+
         {/* Center Image & Text Container */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 pt-20">
           <div className="relative flex flex-col items-center justify-center w-full">
             {/* Tiny 80% transparent gray cloud */}
-            <div 
+            <div
               className={`absolute w-[50%] max-w-[500px] h-[40%] bg-black rounded-full blur-[60px] transition-opacity duration-[3000ms] ease-in-out ${showImage ? 'opacity-20' : 'opacity-0'}`}
             />
-            
+
             {/* Glasslayer Image (Middle, half size) */}
-            <img 
-              src="/assets/images/events/glasslayer.webp"
-              alt="Glass Layer"
+            <img
+              src="/assets/images/about/layerglass.webp"
+              alt="Layer Glass"
+              width={1258}
+              height={598}
               decoding="async"
               className={`relative transition-opacity duration-[3000ms] ease-in-out w-[50%] max-w-[500px] object-contain ${showImage ? 'opacity-100' : 'opacity-0'}`}
             />
@@ -88,7 +91,7 @@ export default function TentangPage() {
       </section>
 
       {/* Three Massive Sections */}
-      
+
       {/* Big Section 1 */}
       <section className="defer-render relative z-20 bg-white pt-32 pb-0 min-h-[120vh] flex flex-col overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
@@ -97,9 +100,11 @@ export default function TentangPage() {
             <img
               src="/assets/images/about/minibg1-lite.webp"
               alt="Mini Background 1"
+              width={900}
+              height={673}
               loading="lazy"
               decoding="async"
-              className="w-full h-auto object-contain object-right-bottom [mask-image:linear-gradient(to_left,black_60%,transparent_100%)]" 
+              className="w-full h-auto object-contain object-right-bottom [mask-image:linear-gradient(to_left,black_60%,transparent_100%)]"
             />
           </div>
         </div>
@@ -107,8 +112,8 @@ export default function TentangPage() {
           <div className="flex flex-col gap-16 items-center justify-center pb-32 relative">
             <div className="absolute top-[35%] -right-[20%] w-[600px] h-[600px] bg-cyan-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <div className="absolute top-[60%] -left-[20%] w-[700px] h-[700px] bg-orange-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
-            <img src="/assets/images/about/1.webp" alt="About 1" loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
-            <img src="/assets/images/about/2.webp" alt="About 2" loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
+            <img src="/assets/images/about/1.webp" alt="About 1" width={1200} height={900} loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
+            <img src="/assets/images/about/2.webp" alt="About 2" width={1200} height={900} loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
           </div>
           <div className="flex flex-col justify-center pb-32 lg:pb-0 lg:-translate-y-[34%]">
             <h2 className="font-serif italic text-4xl lg:text-5xl text-neutral-900 mb-8">
@@ -119,7 +124,7 @@ export default function TentangPage() {
             </p>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full h-[35vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-full h-[15vh] md:h-[35vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
       </section>
 
       {/* Big Section 2 */}
@@ -130,9 +135,11 @@ export default function TentangPage() {
             <img
               src="/assets/images/about/minibg2.webp"
               alt="Mini Background 2"
+              width={1200}
+              height={707}
               loading="lazy"
               decoding="async"
-              className="w-full h-auto object-contain object-left-bottom [mask-image:linear-gradient(to_right,black_40%,transparent_85%)]" 
+              className="w-full h-auto object-contain object-left-bottom [mask-image:linear-gradient(to_right,black_40%,transparent_85%)]"
             />
           </div>
         </div>
@@ -146,29 +153,184 @@ export default function TentangPage() {
           <div className="flex flex-col gap-16 items-center justify-center pb-32 relative">
             <div className="absolute top-[30%] -left-[25%] w-[700px] h-[700px] bg-purple-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <div className="absolute top-[55%] -right-[15%] w-[550px] h-[550px] bg-emerald-300/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
-            <img src="/assets/images/about/3.webp" alt="About 3" loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
-            <img src="/assets/images/about/4.webp" alt="About 4" loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
+            <img src="/assets/images/about/3.webp" alt="About 3" width={1200} height={900} loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
+            <img src="/assets/images/about/4.webp" alt="About 4" width={1200} height={900} loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full h-[35vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-full h-[15vh] md:h-[35vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
+      </section>
+
+      {/* Icon Definition Section */}
+      <section className="defer-render relative z-20 bg-white pt-16 pb-32 min-h-[127vh] flex flex-col items-center justify-start overflow-hidden">
+
+        {/* minibg3 Natural Container */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+          {/* Navy / Dongker Blue Blur Blob */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] bg-gradient-to-t from-slate-900/40 via-blue-800/30 to-sky-300/40 blur-[100px] rounded-full translate-y-1/4"></div>
+
+          {/* Image Container with Natural Fade */}
+          <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[80vw] max-w-[800px] flex justify-center items-end z-10 translate-y-[20%]">
+            <img
+              src="/assets/images/about/minibg3.webp"
+              alt="Mini Background 3"
+              width={1100}
+              height={733}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-auto object-contain object-bottom [mask-image:radial-gradient(ellipse_at_bottom,black_30%,transparent_80%)] opacity-90"
+            />
+          </div>
+        </div>
+
+        {/* Seamless White Bottom Fade to blend with next section */}
+        <div className="absolute bottom-0 left-0 w-full h-[15vh] md:h-[25vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
+
+        <style>{`
+          @keyframes staticFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+          }
+          .animate-static-float {
+            animation: staticFloat 4s ease-in-out infinite;
+          }
+        `}</style>
+        <h2 className="relative z-10 font-serif italic text-4xl lg:text-5xl text-neutral-900 mb-12 text-center">
+          <span className="font-bold not-italic">Icon</span> Definition
+        </h2>
+
+        <div className="relative z-10 w-full max-w-[90rem] px-5 sm:px-8 lg:px-12 mx-auto flex-grow flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-8 -translate-y-[5vh]">
+
+          {/* Mobile Text (Visible only on small screens) */}
+          <div className="flex lg:hidden flex-col gap-8 w-full max-w-2xl mb-8">
+            <div className={`transition-opacity duration-300 ${hoveredIcon === 1 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
+              <h3 className="font-serif font-bold text-xl mb-2 text-blue-900 tracking-wide">Biru Tua (Dominan)</h3>
+              <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>keteguhan, loyalitas, dan intelektualitas</strong>. Mencerminkan alumni SMA Taruna Nusantara yang <em>disiplin</em> dan <em>berpikir strategis</em>. Biru identik dengan <strong>kepercayaan dan profesionalisme</strong>.</p>
+            </div>
+            <div className={`transition-opacity duration-300 ${hoveredIcon === 2 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
+              <h3 className="font-serif font-bold text-xl mb-2 text-gray-500 tracking-wide">Putih</h3>
+              <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>ketulusan, kejujuran, dan integritas</strong> sebagai fondasi utama. Putih merepresentasikan <em>niat yang bersih</em> dalam menjaga silaturahmi, pengabdian, serta kontribusi kepada masyarakat.</p>
+            </div>
+            <div className={`transition-opacity duration-300 ${hoveredIcon === 3 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
+              <h3 className="font-serif font-bold text-xl mb-2 text-blue-500 tracking-wide">Gradasi Biru</h3>
+              <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Menunjukkan <strong>dinamika dan perkembangan</strong>. Alumni terus <em>tumbuh</em> dengan berbagai pengalaman namun tetap kokoh dalam <strong>satu kesatuan nilai</strong>.</p>
+            </div>
+            <div className={`transition-opacity duration-300 ${hoveredIcon === 4 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
+              <h3 className="font-serif font-bold text-xl mb-2 text-blue-800 tracking-wide">Resemblance</h3>
+              <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Perpaduan yang mewujudkan figur Ikastara yang <strong>kuat dalam prinsip</strong>, <em>jernih dalam berpikir</em>, dan <strong>tulus dalam bertindak</strong>, menjadikannya <em>terpercaya dan berpengaruh</em>.</p>
+            </div>
+          </div>
+
+          {/* Desktop Left Text */}
+          <div className="hidden lg:flex flex-col gap-24 w-1/4 z-20">
+            <div className={`relative group transition-opacity duration-300 ${hoveredIcon === 1 ? 'opacity-100 scale-105' : 'opacity-0 scale-95'}`}>
+              <h3 className="font-serif font-bold text-2xl mb-4 text-blue-900 tracking-wide">Biru Tua (Dominan)</h3>
+              <p className="text-[1.05rem] text-gray-800 leading-relaxed text-justify font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>keteguhan, loyalitas, dan intelektualitas</strong>. Mencerminkan alumni SMA Taruna Nusantara yang <em>disiplin</em> dan <em>berpikir strategis</em>. Biru identik dengan <strong>kepercayaan dan profesionalisme</strong>.</p>
+            </div>
+            <div className={`relative group transition-opacity duration-300 ${hoveredIcon === 2 ? 'opacity-100 scale-105' : 'opacity-0 scale-95'}`}>
+              <h3 className="font-serif font-bold text-2xl mb-4 text-gray-500 tracking-wide">Putih</h3>
+              <p className="text-[1.05rem] text-gray-800 leading-relaxed text-justify font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>ketulusan, kejujuran, dan integritas</strong> sebagai fondasi utama. Putih merepresentasikan <em>niat yang bersih</em> dalam menjaga silaturahmi, pengabdian, serta kontribusi kepada masyarakat.</p>
+            </div>
+          </div>
+
+          {/* Center Logo with Dots */}
+          <div className="relative w-full lg:w-1/2 flex justify-center items-center">
+            <div className="relative">
+              {/* Instruction Text */}
+              <div className="hidden lg:block absolute top-[12%] left-[7%] -rotate-[20deg] font-[Arial,sans-serif] text-[#313b45] text-lg z-40 pointer-events-none animate-static-float">
+                Arahkan kursor ke <strong>lingkaran<span className="text-[22px] font-bold">!!</span></strong>
+              </div>
+
+              <img
+                src="/assets/images/local/loading.webp"
+                alt="Icon Definition Loading"
+                width={900}
+                height={695}
+                loading="lazy"
+                decoding="async"
+                className="w-[32rem] sm:w-[40rem] md:w-[48rem] lg:w-[40rem] xl:w-[48rem] h-auto object-contain drop-shadow-lg transition-transform duration-700"
+              />
+
+              {/* Dot 1: Biru Tua (Dominan) */}
+              <div
+                className="absolute top-[55%] right-[26%] w-6 h-6 sm:w-8 sm:h-8 bg-blue-900/60 rounded-full border-2 border-white/80 animate-pulse shadow-[0_0_15px_rgba(30,58,138,0.5)] cursor-pointer hover:bg-blue-900/90 hover:scale-125 transition-all z-30"
+                onMouseEnter={() => setHoveredIcon(1)}
+                onMouseLeave={() => setHoveredIcon(null)}
+              ></div>
+
+              {/* Dot 2: Putih */}
+              <div
+                className="absolute bottom-[35%] left-[30%] w-6 h-6 sm:w-8 sm:h-8 bg-white/70 rounded-full border-2 border-gray-300/80 animate-pulse shadow-[0_0_15px_rgba(255,255,255,0.8)] cursor-pointer hover:bg-white/100 hover:scale-125 transition-all z-30"
+                style={{ animationDelay: '0.5s' }}
+                onMouseEnter={() => setHoveredIcon(2)}
+                onMouseLeave={() => setHoveredIcon(null)}
+              ></div>
+
+              {/* Dot 3: Gradasi Biru */}
+              <div
+                className="absolute top-[30%] left-[48%] w-6 h-6 sm:w-8 sm:h-8 bg-blue-500/60 rounded-full border-2 border-white/80 animate-pulse shadow-[0_0_15px_rgba(59,130,246,0.5)] cursor-pointer hover:bg-blue-500/90 hover:scale-125 transition-all z-30"
+                style={{ animationDelay: '1s' }}
+                onMouseEnter={() => setHoveredIcon(3)}
+                onMouseLeave={() => setHoveredIcon(null)}
+              ></div>
+
+              {/* Dot 4: Perpaduan (Resemblance) */}
+              <div
+                className="absolute bottom-[22%] left-[50%] -translate-x-1/2 w-6 h-6 sm:w-8 sm:h-8 bg-gradient-to-br from-blue-900/60 to-white/60 rounded-full border-2 border-blue-300/80 animate-pulse shadow-[0_0_15px_rgba(147,197,253,0.5)] cursor-pointer hover:scale-125 transition-all z-30"
+                style={{ animationDelay: '1.5s' }}
+                onMouseEnter={() => setHoveredIcon(4)}
+                onMouseLeave={() => setHoveredIcon(null)}
+              ></div>
+            </div>
+          </div>
+
+          {/* Desktop Right Text */}
+          <div className="hidden lg:flex flex-col gap-24 w-1/4 z-20">
+            <div className={`relative group transition-opacity duration-300 ${hoveredIcon === 3 ? 'opacity-100 scale-105' : 'opacity-0 scale-95'}`}>
+              <h3 className="font-serif font-bold text-2xl mb-4 text-blue-500 tracking-wide">Gradasi Biru</h3>
+              <p className="text-[1.05rem] text-gray-800 leading-relaxed text-justify font-['Times_New_Roman',_Times,_serif]">Menunjukkan <strong>dinamika dan perkembangan</strong>. Alumni terus <em>tumbuh</em> dengan berbagai pengalaman namun tetap kokoh dalam <strong>satu kesatuan nilai</strong>.</p>
+            </div>
+            <div className={`relative group transition-opacity duration-300 ${hoveredIcon === 4 ? 'opacity-100 scale-105' : 'opacity-0 scale-95'}`}>
+              <h3 className="font-serif font-bold text-2xl mb-4 text-blue-800 tracking-wide">Resemblance</h3>
+              <p className="text-[1.05rem] text-gray-800 leading-relaxed text-justify font-['Times_New_Roman',_Times,_serif]">Perpaduan yang mewujudkan figur Ikastara yang <strong>kuat dalam prinsip</strong>, <em>jernih dalam berpikir</em>, dan <strong>tulus dalam bertindak</strong>, menjadikannya <em>terpercaya dan berpengaruh</em>.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Big Section 3 */}
-      <section className="defer-render relative z-20 bg-white pt-16 pb-32 min-h-[120vh] flex flex-col items-center justify-start overflow-hidden">
+      <section className="defer-render relative z-20 bg-white pt-16 pb-32 min-h-[96vh] flex flex-col items-center justify-start overflow-hidden">
         {/* Background Question Marks */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
-          <span className="absolute top-16 left-[5%] md:left-[15%] text-yellow-400 font-bold text-[6rem] md:text-[10rem] rotate-[12deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
-          <span className="absolute top-[35%] right-[2%] md:right-[10%] text-blue-500 font-bold text-[6rem] md:text-[10rem] -rotate-[18deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
-          <span className="absolute bottom-[40%] left-[2%] md:left-[8%] text-orange-500 font-bold text-[6rem] md:text-[10rem] rotate-[22deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
-          <span className="absolute bottom-12 right-[10%] md:right-[20%] text-neutral-900 font-bold text-[6rem] md:text-[10rem] -rotate-[10deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(150,150,150,0.5), 6px 6px 0px rgba(150,150,150,0.3), 10px 10px 20px rgba(0,0,0,0.4)' }}>?</span>
+          <span className="absolute top-16 left-[5%] md:left-[15%] text-black font-bold text-[6rem] md:text-[10rem] rotate-[12deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
+          <span className="absolute top-[35%] right-[2%] md:right-[10%] text-purple-600 font-bold text-[6rem] md:text-[10rem] -rotate-[18deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
+          <span className="absolute bottom-[40%] left-[2%] md:left-[8%] text-yellow-400 font-bold text-[6rem] md:text-[10rem] rotate-[22deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
+          <span className="absolute bottom-12 right-[10%] md:right-[20%] text-green-500 font-bold text-[6rem] md:text-[10rem] -rotate-[10deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(150,150,150,0.5), 6px 6px 0px rgba(150,150,150,0.3), 10px 10px 20px rgba(0,0,0,0.4)' }}>?</span>
         </div>
 
         <h2 className="relative z-10 font-serif italic text-4xl lg:text-5xl text-neutral-900 mb-16 text-center">
           Frequently Asked <span className="font-bold not-italic">Questions</span>
         </h2>
-        
+
         <div className="relative z-10 w-full max-w-4xl px-5 sm:px-8 lg:px-12 mx-auto flex justify-center mb-2">
-          <img src="/assets/images/about/5.webp" alt="About 5" loading="lazy" decoding="async" className="w-[54%] h-auto rounded-xl shadow-lg object-cover transition-all duration-500 hover:scale-[1.03] hover:shadow-2xl hover:-translate-y-2" />
+          <div className="relative group w-[54%] cursor-pointer">
+            {/* Stack Tile 1 (Bottom) */}
+            <div className="absolute inset-0 bg-white rounded-xl shadow-lg border border-gray-200 transform -rotate-[5deg] translate-x-[-4%] translate-y-[3%] transition-all duration-500 group-hover:-rotate-[12deg] group-hover:translate-x-[-10%] group-hover:translate-y-[6%] group-hover:shadow-2xl z-0"></div>
+            {/* Stack Tile 2 (Middle) */}
+            <div className="absolute inset-0 bg-white rounded-xl shadow-lg border border-gray-200 transform rotate-[4deg] translate-x-[4%] translate-y-[3%] transition-all duration-500 group-hover:rotate-[10deg] group-hover:translate-x-[8%] group-hover:translate-y-[8%] group-hover:shadow-2xl z-10"></div>
+            {/* Stack Tile 3 (Top) */}
+            <div className="absolute inset-0 bg-white rounded-xl shadow-lg border border-gray-200 transform -rotate-[2deg] translate-x-[1%] translate-y-[-2%] transition-all duration-500 group-hover:-rotate-[5deg] group-hover:translate-x-[3%] group-hover:translate-y-[-5%] group-hover:shadow-2xl z-20"></div>
+
+            {/* Main Image */}
+            <img
+              src="/assets/images/about/5.webp"
+              alt="About 5"
+              width={1200}
+              height={900}
+              loading="lazy"
+              decoding="async"
+              className="relative w-full h-auto rounded-xl shadow-xl border border-gray-100 object-cover transition-all duration-500 group-hover:scale-[1.05] group-hover:-translate-y-3 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.5)] z-30"
+            />
+          </div>
         </div>
 
         <div className="relative z-10 w-full">

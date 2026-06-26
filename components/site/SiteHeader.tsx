@@ -52,7 +52,11 @@ export function SiteHeader() {
   const [animate, setAnimate] = useState(false);
   const pathname = usePathname();
 
+  const isAdminRoute = pathname?.startsWith("/zigizega");
+
   useEffect(() => {
+    if (isAdminRoute) return;
+
     const currentState = window.sessionStorage.getItem("ikastara-semarang-home-intro-state");
     const navEntry = window.performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const isReload = navEntry?.type === "reload";
@@ -60,7 +64,11 @@ export function SiteHeader() {
     if (currentState !== "1" || isReload) {
       setAnimate(true);
     }
-  }, []);
+  }, [isAdminRoute]);
+
+  if (isAdminRoute) {
+    return null;
+  }
 
   const visibleNavItems = navItems.filter(item => {
     if (item.isBack && pathname !== '/tentang') return false;

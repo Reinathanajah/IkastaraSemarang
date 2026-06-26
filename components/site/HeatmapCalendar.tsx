@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import type { CashflowTransaction } from "@/lib/types";
 
 const MONTHS = [
   "January", "February", "March", "April", "May", "June", 
@@ -9,27 +10,35 @@ const MONTHS = [
 
 const DAYS = ["S", "M", "T", "W", "T", "F", "S"];
 
-const JUNE_TRANSACTIONS: Record<number, { amount: number, desc: string }> = {
-  3: { amount: -50000, desc: "Pembayaran biaya kebersihan sekretariat" },
-  7: { amount: 150000, desc: "Penerimaan iuran kas bulanan dari anggota" },
-  12: { amount: -25000, desc: "Pembelian perlengkapan ATK" },
-  15: { amount: -100000, desc: "Biaya konsumsi rapat rutin bulanan" },
-  22: { amount: 300000, desc: "Sumbangan donatur untuk kas Ikastara" },
-  28: { amount: -75000, desc: "Pengeluaran operasional mendadak" },
+type HeatmapCalendarProps = {
+  year: number;
+  month: number;
+  startingBalance: number;
+  transactions: Record<string, CashflowTransaction>;
 };
 
 const formatCurrency = (val: number) => {
   return `Rp ${val.toLocaleString('id-ID')},00-`;
 };
 
-export function HeatmapCalendar() {
-  const [currentDate, setCurrentDate] = useState(new Date(2026, 5, 1)); // Start at June 2026
+const cashflowDateKey = (year: number, month: number, day: number) => {
+  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+};
+
+export function HeatmapCalendar({
+  year: targetYear,
+  month: targetMonth,
+  startingBalance,
+  transactions
+}: HeatmapCalendarProps) {
+  const targetMonthIndex = Math.max(0, Math.min(11, targetMonth - 1));
+  const [currentDate, setCurrentDate] = useState(new Date(targetYear, targetMonthIndex, 1));
   
   // Animation state
   const [selectedDateStr, setSelectedDateStr] = useState<string | null>(null);
   const [selectedDayDesc, setSelectedDayDesc] = useState<string>("");
-  const [targetBalance, setTargetBalance] = useState(500000); // Default June balance
-  const [displayBalance, setDisplayBalance] = useState(500000);
+  const [targetBalance, setTargetBalance] = useState(startingBalance);
+  const [displayBalance, setDisplayBalance] = useState(startingBalance);
   const [colorState, setColorState] = useState<'white' | 'green' | 'red'>('white');
   
   const animationRef = useRef<number | null>(null);
@@ -64,17 +73,19 @@ export function HeatmapCalendar() {
     }
     setSelectedDateStr(`${MONTHS[month]} ${day}, ${year}`);
     
-    if (year === 2026 && month === 5) { // June 2026
-      let balance = 500000;
+    if (year === targetYear && month === targetMonthIndex) {
+      let balance = startingBalance;
       for (let i = 1; i <= day; i++) {
-        if (JUNE_TRANSACTIONS[i]) {
-          balance += JUNE_TRANSACTIONS[i].amount;
+        const transaction = transactions[cashflowDateKey(year, month + 1, i)] || transactions[String(i)];
+        if (transaction) {
+          balance += transaction.amount;
         }
       }
       setTargetBalance(balance);
       
-      if (JUNE_TRANSACTIONS[day]) {
-        setSelectedDayDesc(JUNE_TRANSACTIONS[day].desc + ".");
+      const selectedTransaction = transactions[cashflowDateKey(year, month + 1, day)] || transactions[String(day)];
+      if (selectedTransaction) {
+        setSelectedDayDesc(selectedTransaction.desc + ".");
       } else {
         setSelectedDayDesc("nothing happen.");
       }
@@ -125,14 +136,14 @@ export function HeatmapCalendar() {
 
   // Update default balance when switching months without clicking a day
   useEffect(() => {
-    if (year === 2026 && month === 5) {
-      setTargetBalance(500000);
+    if (year === targetYear && month === targetMonthIndex) {
+      setTargetBalance(startingBalance);
     } else {
       setTargetBalance(0);
     }
     setSelectedDateStr(null);
     setSelectedDayDesc("");
-  }, [month, year]);
+  }, [month, year, startingBalance, targetMonthIndex, targetYear]);
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -199,8 +210,8 @@ export function HeatmapCalendar() {
           {gridCells.map((cell, idx) => {
             let bgColorClass = "bg-neutral-400/40"; // Default grey
             
-            if (cell !== null && year === 2026 && month === 5) { // June 2026 mock data
-              const transaction = JUNE_TRANSACTIONS[cell];
+            if (cell !== null && year === targetYear && month === targetMonthIndex) {
+              const transaction = transactions[cashflowDateKey(year, month + 1, cell)] || transactions[String(cell)];
               if (transaction) {
                 if (transaction.amount > 0) bgColorClass = "bg-green-500/80 shadow-[0_0_10px_rgba(34,197,94,0.5)]";
                 else if (transaction.amount < 0) bgColorClass = "bg-red-500/80 shadow-[0_0_10px_rgba(239,68,68,0.5)]";
