@@ -23,7 +23,7 @@ export function MonthlyCashBackground() {
           loading="lazy"
           decoding="async"
           style={{ transform: `rotate(${item.angle}deg)` }}
-          className={`absolute ${item.pos} w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain drop-shadow-md opacity-70`}
+          className={`absolute ${item.pos} w-11 h-11 md:w-20 md:h-20 lg:w-24 lg:h-24 object-contain drop-shadow-md opacity-70`}
         />
       ))}
     </div>

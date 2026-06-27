@@ -18,7 +18,7 @@ export function TextPatternBackground() {
         const isItalic = Math.random() > 0.5;
         const isUnderline = Math.random() > 0.5;
         
-        let className = "font-['Times_New_Roman',Times,serif] text-xl md:text-2xl text-black/10 select-none whitespace-nowrap absolute ";
+        let className = "font-['Times_New_Roman',Times,serif] text-xs sm:text-sm md:text-2xl text-black/10 select-none whitespace-nowrap absolute ";
         if (isBold) className += "font-bold ";
         if (isItalic) className += "italic ";
         if (isUnderline) className += "underline underline-offset-4 ";

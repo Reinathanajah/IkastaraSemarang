@@ -51,7 +51,7 @@ export default async function HomePage() {
     <main className="pt-20">
         <HomeIntro />
         <section
-          className="swipe-right-enter relative isolate min-h-[calc(100vh-5rem)] overflow-hidden bg-white bg-cover bg-center bg-no-repeat"
+          className="swipe-right-enter relative isolate min-h-[600px] lg:min-h-[calc(100vh-5rem)] overflow-hidden bg-white bg-cover bg-center bg-no-repeat"
           style={{ backgroundImage: `url('${heroBackground}')` }}
         >
         <div className="absolute inset-0 -z-10 bg-white/60" aria-hidden="true" />
@@ -136,7 +136,7 @@ export default async function HomePage() {
               alt="Bonita"
               loading="lazy"
               decoding="async"
-              className="h-[250px] sm:h-[350px] md:h-[450px] object-contain object-bottom drop-shadow-2xl relative z-20"
+              className="h-[250px] sm:h-[350px] md:h-[450px] object-contain object-bottom drop-shadow-2xl relative z-20 [mask-image:linear-gradient(to_bottom,black_75%,transparent_100%)] md:[mask-image:none]"
             />
           </div>
 
@@ -168,7 +168,7 @@ export default async function HomePage() {
       </section>
 
       {/* Monthly Cash Section */}
-      <section className="defer-render w-full aspect-[5/3] bg-[#1a234a] relative overflow-hidden flex flex-col items-center justify-start pt-16 sm:pt-24 md:pt-32">
+      <section className="defer-render w-full min-h-[620px] sm:min-h-[720px] md:min-h-[760px] lg:min-h-0 lg:aspect-[5/3] bg-[#1a234a] relative overflow-hidden flex flex-col items-center justify-start pt-14 sm:pt-24 md:pt-32">
         <MonthlyCashBackground />
         {/* Glow Effects */}
         <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
@@ -183,10 +183,10 @@ export default async function HomePage() {
         </h2>
 
         {/* Content Container */}
-        <div className="relative z-10 w-full max-w-7xl px-5 mx-auto flex flex-col md:flex-row items-end flex-grow">
+        <div className="relative z-10 w-full max-w-7xl px-3 sm:px-5 mx-auto flex flex-row items-end justify-between flex-grow pb-10 md:pb-0 h-[460px] sm:h-[520px] md:h-auto">
           {/* Left half side (Heatmap Calendar) */}
-          <div className="w-full md:w-1/2 flex justify-center md:justify-start items-center relative h-full">
-            <div className="translate-x-[20%] translate-y-[0%] w-full flex md:justify-start justify-center z-30">
+          <div className="w-[56%] md:w-1/2 flex justify-start items-center relative h-full">
+            <div className="translate-x-[2%] md:translate-x-[20%] w-full max-w-[18rem] sm:max-w-md flex justify-start z-30">
               <HeatmapCalendar
                 year={cashflowData.year}
                 month={cashflowData.month}
@@ -197,16 +197,15 @@ export default async function HomePage() {
           </div>
 
           {/* Right half side: Image and Floating Elements */}
-          <div className="w-full md:w-1/2 flex justify-center md:justify-end items-end relative h-full">
+          <div className="w-[44%] md:w-1/2 flex justify-end items-end relative h-full">
             <StarDust count={15} className="absolute -inset-10 pointer-events-none z-10" />
             
-
             <img
-              src="/assets/images/kas/bonitakas.webp"
-              alt="Bonita Kas"
+              src="/assets/images/kas/rpkas.webp"
+              alt="RP Kas"
               loading="lazy"
               decoding="async"
-              className="h-[325px] sm:h-[455px] md:h-[585px] object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-20"
+              className="h-[230px] sm:h-[455px] md:h-[585px] object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-20 translate-x-[12%] md:translate-x-0"
             />
           </div>
         </div>

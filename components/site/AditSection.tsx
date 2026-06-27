@@ -50,8 +50,8 @@ export function AditSection() {
 
       {/* Top Title */}
       <div className="absolute top-12 md:top-20 z-30 w-full flex justify-center pointer-events-none">
-        <h1 
-          className="text-4xl sm:text-5xl md:text-6xl font-bold text-white tracking-wider drop-shadow-2xl" 
+        <h1
+          className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-wider drop-shadow-2xl"
           style={{ fontFamily: '"Times New Roman", Times, serif' }}
         >
           Ketua Ikastara
@@ -64,7 +64,7 @@ export function AditSection() {
         alt="Ikastara Background Logo"
         loading="lazy"
         decoding="async"
-        className="absolute z-0 w-40 md:w-[250px] pointer-events-none -translate-y-[98%]"
+        className="absolute z-0 w-40 md:w-[250px] pointer-events-none -translate-y-[80%] md:-translate-y-[98%]"
       />
 
       {/* Upper Layer Adit Image kept intact with bottom, moved down 25% */}
@@ -81,17 +81,17 @@ export function AditSection() {
       </div>
 
       {/* Text overlay Container - Left (Name) and Right (Quote) */}
-      <div className="absolute bottom-8 md:bottom-24 z-30 w-full max-w-6xl px-5 mx-auto flex flex-col md:flex-row justify-between items-end md:items-center pointer-events-none gap-8 md:gap-0">
+      <div className="absolute bottom-4 md:bottom-24 z-30 w-full max-w-6xl px-5 mx-auto flex flex-col md:flex-row justify-between items-end md:items-center pointer-events-none gap-4 md:gap-0">
         
         {/* Left Side: Name and Year */}
         <div 
           className="flex flex-col items-center md:items-end text-white text-center md:text-right w-full md:w-80"
           style={{ fontFamily: '"Times New Roman", Times, serif', textShadow: '0 4px 12px rgba(0,0,0,0.8)' }}
         >
-          <h2 className="text-3xl sm:text-4xl font-bold mb-2 min-h-[80px] md:min-h-0">
+          <h2 className="text-2xl sm:text-4xl font-bold mb-2 min-h-[80px] md:min-h-0">
             <TypewriterText text="Aditya Sarief Darmasetiawan" delay={200} />
           </h2>
-          <p className="text-lg sm:text-xl font-semibold text-white/90 tracking-[0.15em] mt-1">
+          <p className="text-sm sm:text-xl font-semibold text-white/90 tracking-[0.15em] mt-1">
             2026 - 2029
           </p>
         </div>
@@ -101,7 +101,7 @@ export function AditSection() {
           className="flex flex-col items-center md:items-start text-white text-justify w-full md:w-80"
           style={{ fontFamily: '"Times New Roman", Times, serif', textShadow: '0 4px 12px rgba(0,0,0,0.8)' }}
         >
-          <p className="text-lg sm:text-xl font-normal text-white/95 leading-relaxed">
+          <p className="text-sm sm:text-xl font-normal text-white/95 leading-relaxed">
             Lulusan <b>SMA Taruna Nusantara Angkatan 13</b> yang menamatkan perkuliahan di jurusan <i>Elektro ITB</i>. Lebih dari satu dekade, berkarya di <b>pemerintahan, BUMN, dan sektor strategis nasional</b>, dengan fokus pada <i>transformasi, kebijakan, dan pembangunan berkelanjutan</i>.
           </p>
         </div>

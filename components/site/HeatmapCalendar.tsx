@@ -149,14 +149,14 @@ export function HeatmapCalendar({
     <div className="w-full flex flex-col items-center">
       
       {/* Top Section (Line, Select Date, Balance) */}
-      <div className="w-full max-w-md mb-8 flex flex-col items-center justify-center min-h-[70px]">
+      <div className="w-full max-w-md mb-4 sm:mb-8 flex flex-col items-center justify-center min-h-[58px] sm:min-h-[70px]">
         {selectedDateStr && (
-          <div className="text-white/80 text-sm font-medium mb-1">
+          <div className="text-white/80 text-xs sm:text-sm font-medium mb-1">
             {selectedDateStr}
           </div>
         )}
         <div 
-          className={`text-3xl sm:text-4xl tracking-tight tabular-nums transition-colors duration-150 drop-shadow-lg ${
+          className={`text-xl sm:text-4xl tracking-tight tabular-nums transition-colors duration-150 drop-shadow-lg ${
             !selectedDateStr ? 'text-white/80 font-medium' :
             colorState === 'green' ? 'text-green-400 font-bold' : 
             colorState === 'red' ? 'text-red-400 font-bold' : 
@@ -170,26 +170,26 @@ export function HeatmapCalendar({
       </div>
 
       {/* Calendar Box */}
-      <div className="w-full max-w-md h-fit bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 sm:p-10 flex flex-col shadow-2xl relative z-30">
+      <div className="w-full max-w-md h-fit bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl sm:rounded-3xl p-3 sm:p-10 flex flex-col shadow-2xl relative z-30">
         
         {/* Header */}
-        <div className="flex items-center justify-between mb-8 text-white">
+        <div className="flex items-center justify-between mb-4 sm:mb-8 text-white">
           <button 
             onClick={prevMonth} 
-            className="text-2xl font-light hover:text-yellow-400 transition"
+            className="text-xl sm:text-2xl font-light hover:text-yellow-400 transition"
             aria-label="Previous Month"
           >
             &lt;
           </button>
           <div 
-            className="text-xl sm:text-2xl tracking-wide"
+            className="text-sm sm:text-2xl tracking-wide"
             style={{ fontFamily: 'Arial, sans-serif', fontWeight: 'bold' }}
           >
             {MONTHS[month]} {year}
           </div>
           <button 
             onClick={nextMonth} 
-            className="text-2xl font-light hover:text-yellow-400 transition"
+            className="text-xl sm:text-2xl font-light hover:text-yellow-400 transition"
             aria-label="Next Month"
           >
             &gt;
@@ -197,7 +197,7 @@ export function HeatmapCalendar({
         </div>
 
         {/* Days of week header */}
-        <div className="grid grid-cols-7 gap-3 mb-6">
+        <div className="grid grid-cols-7 gap-1.5 sm:gap-3 mb-3 sm:mb-6">
           {DAYS.map((day, idx) => (
             <div key={idx} className="text-center text-xs font-semibold text-white/60">
               {day}
@@ -206,7 +206,7 @@ export function HeatmapCalendar({
         </div>
 
         {/* Calendar Grid */}
-        <div className="grid grid-cols-7 gap-3 sm:gap-4 flex-grow content-start">
+        <div className="grid grid-cols-7 gap-1.5 sm:gap-4 flex-grow content-start">
           {gridCells.map((cell, idx) => {
             let bgColorClass = "bg-neutral-400/40"; // Default grey
             
@@ -235,10 +235,10 @@ export function HeatmapCalendar({
       </div>
 
       {/* Transaction Description */}
-      <div className="w-full max-w-md mt-8 flex justify-center min-h-[40px]">
+      <div className="w-full max-w-md mt-4 sm:mt-8 flex justify-center min-h-[40px]">
         {selectedDayDesc && (
           <div 
-            className="text-center text-white/80 text-xl"
+            className="text-center text-white/80 text-sm sm:text-xl"
             style={{ fontFamily: 'Arial, sans-serif', fontStyle: 'italic', fontWeight: 'normal' }}
           >
             {selectedDayDesc}

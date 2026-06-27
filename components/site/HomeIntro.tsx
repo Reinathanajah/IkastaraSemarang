@@ -56,7 +56,7 @@ export function HomeIntro() {
         alt="Ikastara Semarang"
         data-state={phase}
         decoding="async"
-        className="h-auto w-[22rem] max-w-[30vw] object-contain transition-[opacity,filter,transform] duration-[1200ms] ease-out"
+        className="h-auto w-[22rem] max-w-[45%] md:max-w-[30vw] object-contain transition-[opacity,filter,transform] duration-[1200ms] ease-out"
         style={{
           opacity: phase === "start" ? 0 : 1,
           filter: phase === "start" ? "saturate(0.25)" : "saturate(1)",

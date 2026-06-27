@@ -1,8 +1,8 @@
-import { promises as fs } from "fs";
 import path from "path";
+import { readDurableJson, writeDurableJson } from "./durable-store";
 
-const dataDir = path.join(process.cwd(), "data");
 const dataFilePath = path.join(process.cwd(), "data", "activity.json");
+const activityBlobPath = "ikastara/data/activity.json";
 
 export type ActivityLog = {
   type: "cash" | "event";
@@ -13,17 +13,11 @@ export type ActivityLog = {
 };
 
 export async function readActivityData(): Promise<ActivityLog[]> {
-  try {
-    const file = await fs.readFile(dataFilePath, "utf8");
-    return JSON.parse(file) as ActivityLog[];
-  } catch (error) {
-    return [];
-  }
+  return readDurableJson(activityBlobPath, dataFilePath, []);
 }
 
 export async function writeActivityData(data: ActivityLog[]) {
-  await fs.mkdir(dataDir, { recursive: true });
-  await fs.writeFile(dataFilePath, JSON.stringify(data, null, 2), "utf8");
+  await writeDurableJson(activityBlobPath, dataFilePath, data);
 }
 
 export async function logActivity(entry: Omit<ActivityLog, "timestamp">) {
@@ -34,5 +28,9 @@ export async function logActivity(entry: Omit<ActivityLog, "timestamp">) {
   });
   // Keep last 1000 entries
   if (data.length > 1000) data.pop();
-  await writeActivityData(data);
+  try {
+    await writeActivityData(data);
+  } catch (error) {
+    console.warn("Activity log was not persisted:", error);
+  }
 }

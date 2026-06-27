@@ -14,35 +14,28 @@ type FAQ = {
 
 const faqs: FAQ[] = [
   {
-    question: [{ type: "text", content: "Kak, orangnya rame ga di Semarang?" }],
-    answer: "banget dong!"
+    question: [{ type: "text", content: "Siapa saja yang dapat bergabung dengan Ikastara Semarang?" }],
+    answer: "Seluruh alumni SMA Taruna Nusantara yang berdomisili atau berkegiatan di Semarang."
   },
   {
-    question: [{ type: "text", content: "Kak, apa bedanya Ikastara Semarang sama yang lain?" }],
-    answer: "Hmm... Apa ya?"
+    question: [{ type: "text", content: "Apa tujuan utama dari komunitas Ikastara Semarang?" }],
+    answer: "Menjaga silaturahmi, memperkuat persaudaraan, dan memberikan kontribusi positif."
   },
   {
     question: [
-      { type: "text", content: "Rujak uleg, kroso cepet kakean " },
-      { type: "italic", content: "cengkir" }
+      { type: "text", content: "Bagaimana cara " },
+      { type: "italic", content: "berpartisipasi" },
+      { type: "text", content: " dalam kegiatan Ikastara Semarang?" }
     ],
-    answer: "Cakepppp"
+    answer: "Melalui pendaftaran resmi pada setiap acara yang diselenggarakan pengurus."
   },
   {
-    question: [{ type: "text", content: "Siap salah bang, petunjuk?" }],
-    answer: "Mau gw tunjuk?"
+    question: [{ type: "text", content: "Apakah terdapat kewajiban finansial bagi setiap anggota?" }],
+    answer: "Tidak ada iuran wajib, partisipasi anggota bersifat sepenuhnya sukarela."
   },
   {
-    question: [{ type: "text", content: "Bang, Kak Selena mana?" }],
-    answer: "Sibuk kuliah."
-  },
-  {
-    question: [{ type: "text", content: "Jalan - jalan ke semarang?" }],
-    answer: "Cakepppp?"
-  },
-  {
-    question: [{ type: "text", content: "Gajah, gajah apa yang mungkur?" }],
-    answer: "ya"
+    question: [{ type: "text", content: "Di mana pusat informasi resmi kegiatan Ikastara Semarang?" }],
+    answer: "Seluruh informasi kegiatan dapat diakses langsung melalui situs web ini."
   }
 ];
 

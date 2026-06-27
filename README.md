@@ -1,11 +1,12 @@
 # Ikastara Semarang
 
 Static-first infographic website for Ikastara Semarang, built with the Next.js
-App Router and local visual assets.
+App Router, local visual assets, and a hidden admin dashboard for editable event
+and cashflow data.
 
-The project is intentionally a frontend-only public website. It does not ship
-public APIs, admin APIs, authentication, audit logging, Prisma, database access,
-or runtime secret requirements.
+The public website remains infographic-only and does not expose `/api/*` routes.
+The hidden `/zigizega` dashboard uses Next.js Server Actions plus Vercel Blob for
+durable production persistence.
 
 ## What This Site Contains
 
@@ -14,11 +15,15 @@ or runtime secret requirements.
 - Local image-driven infographic sections for people, events, and monthly cash visuals.
 - Client-side interactions for animations, carousels, modal previews, and simple UI state.
 - Route-wide security headers configured in `next.config.ts`.
+- Hidden password-protected dashboard at `/zigizega`.
+- Durable event, cashflow, activity, and upload storage through Vercel Blob.
 
 ## Routes
 
 - `/` - homepage with intro animation, people collage, event visual section, and monthly cash infographic.
 - `/tentang` - about page with animated hero, profile imagery, testimonials, FAQ, and marquee visuals.
+- `/zigizega` - hidden admin dashboard for event cards and monthly cash entries.
+- `/zigizega/activity` - hidden admin activity log.
 
 There are no `/api/*` routes in this project.
 
@@ -29,6 +34,7 @@ There are no `/api/*` routes in this project.
 - Tailwind CSS
 - TypeScript
 - Vitest
+- Vercel Blob for production dashboard persistence
 
 ## Project Structure
 
@@ -41,6 +47,7 @@ components/
   site/
 public/
   assets/
+data/
 tests/
   infographic-posture.test.ts
 next.config.ts
@@ -49,19 +56,23 @@ package.json
 
 ## Security Posture
 
-This project is designed as a static public infographic site:
+This project is designed as a static public infographic site with one hidden
+server-action dashboard:
 
 - No backend API handlers.
 - No database client or ORM.
-- No `.env` file required for development or production.
-- No server-side user input processing.
-- No external image or script sources.
+- Public pages do not expose edit surfaces.
+- Admin access is protected by an HTTP-only cookie set after password verification.
+- Dashboard mutations are server-side only.
+- Production persistence uses Vercel Blob instead of serverless filesystem writes.
+- External image loading is limited to Vercel Blob upload URLs.
 - No `dangerouslySetInnerHTML`, dynamic HTML writes, or dynamic code execution in application code.
 - Security headers are applied to every route.
 - Production CSP excludes `unsafe-eval`.
 - Development CSP allows `unsafe-eval` only because React/Next development tooling requires it for debugging.
 
-Regression tests guard against accidentally reintroducing API, database, or dynamic homepage behavior.
+Regression tests guard against accidentally reintroducing API/database surfaces,
+oversized assets, or broken dashboard posture.
 
 ## Getting Started
 
@@ -82,6 +93,16 @@ Open:
 ```text
 http://localhost:3000
 ```
+
+For local dashboard testing, create `.env` from `.env.example`:
+
+```bash
+ADMIN_PASSWORD=your-local-password
+BLOB_READ_WRITE_TOKEN=optional-for-local-blob-testing
+```
+
+Without `BLOB_READ_WRITE_TOKEN`, local development falls back to `data/*.json`
+and `public/uploads`. On Vercel, add Blob before relying on dashboard CRUD.
 
 ## Scripts
 
@@ -140,12 +161,8 @@ Expected build shape:
 
 ## Deployment Notes
 
-This app can be deployed as a normal Next.js application on platforms such as
-Vercel or any Node-compatible host.
-
-No runtime environment variables are required. If a deployment platform offers
-environment variables by default, this project does not need them for normal
-operation.
+This app can be deployed as a normal Next.js application on Vercel. Public pages
+can render without Blob, but production dashboard CRUD requires durable storage.
 
 ### Vercel
 
@@ -159,7 +176,25 @@ Recommended Vercel setup:
 - Build Command: `npm run build`
 - Output Directory: leave empty/default
 - Node.js Version: `24.x`
-- Environment Variables: none
+- Environment Variables:
+  - `ADMIN_PASSWORD`
+  - `BLOB_READ_WRITE_TOKEN`
+
+Create a Vercel Blob store from the project dashboard, connect it to this
+project, then redeploy so `BLOB_READ_WRITE_TOKEN` is available to the runtime.
+The dashboard stores JSON at:
+
+```text
+ikastara/data/events.json
+ikastara/data/cashflow.json
+ikastara/data/activity.json
+```
+
+Uploaded carousel images are stored under:
+
+```text
+ikastara/uploads/
+```
 
 The repository includes `vercel.json` so the framework, install command, and
 build command are explicit. `package.json` pins the deploy runtime to Node
@@ -170,6 +205,7 @@ After deployment, verify:
 ```text
 /                  -> 200
 /tentang           -> 200
+/zigizega          -> 200 login/dashboard
 /api/public/events -> 404
 /api/admin/events  -> 404
 ```
@@ -180,5 +216,6 @@ After deployment, verify:
 - Keep generated folders such as `.next`, `node_modules`, `coverage`, and local tool state ignored.
 - Do not add backend API routes unless the product scope changes.
 - Do not add database dependencies unless the product scope changes.
+- Keep dashboard persistence inside `lib/durable-store.ts`, not inside UI components.
 - If external links or media are added later, update the Content Security Policy in `next.config.ts`.
-- If public data ever becomes dynamic, add explicit validation, caching, and abuse controls first.
+- If public data ever needs richer queries or multiple admins, migrate from Blob JSON to a proper database with audit controls.

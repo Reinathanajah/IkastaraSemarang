@@ -47,6 +47,8 @@ export function EventCardPile({ cards }: EventCardPileProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentEvIndex, setCurrentEvIndex] = useState(0);
+  const [isMobileActionsOpen, setIsMobileActionsOpen] = useState(false);
+  const [isTouchLike, setIsTouchLike] = useState(false);
   const [timeLeft, setTimeLeft] = useState("3d 00:00:00");
   const safeCards = useMemo(() => [...cards, comingSoonCard], [cards]);
   const safeEvImages = safeCards[activeIndex]?.carouselImages && safeCards[activeIndex].carouselImages!.length > 0
@@ -80,8 +82,20 @@ export function EventCardPile({ cards }: EventCardPileProps) {
     return () => clearInterval(interval);
   }, [activeIndex, safeCards]);
 
-  const nextCard = () => setActiveIndex((prev) => (prev + 1) % safeCards.length);
-  const prevCard = () => setActiveIndex((prev) => (prev - 1 + safeCards.length) % safeCards.length);
+  const nextCard = () => { setActiveIndex((prev) => (prev + 1) % safeCards.length); setIsMobileActionsOpen(false); };
+  const prevCard = () => { setActiveIndex((prev) => (prev - 1 + safeCards.length) % safeCards.length); setIsMobileActionsOpen(false); };
+
+  useEffect(() => {
+    const media = window.matchMedia("(hover: none), (pointer: coarse)");
+    const updateTouchMode = () => setIsTouchLike(media.matches || window.innerWidth < 768);
+    updateTouchMode();
+    window.addEventListener("resize", updateTouchMode);
+    media.addEventListener("change", updateTouchMode);
+    return () => {
+      window.removeEventListener("resize", updateTouchMode);
+      media.removeEventListener("change", updateTouchMode);
+    };
+  }, []);
 
   // Auto-swipe for modal carousel
   useEffect(() => {
@@ -137,16 +151,22 @@ export function EventCardPile({ cards }: EventCardPileProps) {
         <div className="relative w-[80%] sm:w-[90%] h-full flex items-center justify-center">
           {safeCards.map((card, i) => {
             const slot = (i - activeIndex + safeCards.length) % safeCards.length;
+            const hasCarousel = Boolean(card.carouselImages && card.carouselImages.length > 0);
             return (
               <div
                 key={i}
+                data-event-card-slot={slot}
+                data-event-card-active={slot === 0 && i === activeIndex ? "true" : "false"}
                 onClick={() => {
                   if (slot === 0 && i === activeIndex) {
-                    if (card.carouselImages && card.carouselImages.length > 0) {
+                    if (hasCarousel && !isTouchLike) {
                       setIsModalOpen(true);
+                    } else {
+                      setIsMobileActionsOpen(!isMobileActionsOpen);
                     }
                   } else {
                     setActiveIndex(i);
+                    setIsMobileActionsOpen(false);
                   }
                 }}
                 className={`absolute bg-white rounded-2xl overflow-hidden flex flex-col items-center justify-center p-6 sm:p-10 transition-all duration-500 ease-[cubic-bezier(0.25,0.8,0.25,1)] ${getCardStyle(slot)} ${slot === 0 ? 'group/card hover:scale-105' : ''}`}
@@ -165,12 +185,17 @@ export function EventCardPile({ cards }: EventCardPileProps) {
                     alt={`Dragon Emblem ${i+1}`}
                     loading="lazy"
                     decoding="async"
-                    className={`w-full h-full object-contain pointer-events-none transition-opacity duration-300 ${slot === 0 && i === activeIndex && (!card.carouselImages || card.carouselImages.length === 0) ? 'group-hover/card:opacity-0' : ''}`}
+                    className={`w-full h-full object-contain pointer-events-none transition-opacity duration-300 ${
+                      slot === 0 && i === activeIndex
+                        ? hasCarousel
+                          ? isMobileActionsOpen ? 'opacity-0' : ''
+                          : isMobileActionsOpen ? 'opacity-0' : 'group-hover/card:opacity-0'
+                        : ''
+                    }`}
                     style={{ transform: i === 0 ? 'scale(1.35)' : 'none' }}
                   />
-                  {/* Hover State for events with NO carousel images */}
-                  {slot === 0 && i === activeIndex && (!card.carouselImages || card.carouselImages.length === 0) && (
-                    <div className="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover/card:opacity-100 transition-opacity duration-300" style={{ fontFamily: '"Arial Black", Arial, sans-serif' }}>
+                  {slot === 0 && i === activeIndex && (
+                    <div className={`absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-300 ${isMobileActionsOpen ? 'opacity-100' : hasCarousel ? 'opacity-0 pointer-events-none' : 'opacity-0 group-hover/card:opacity-100'}`} style={{ fontFamily: '"Arial Black", Arial, sans-serif' }}>
                       {(() => {
                         let isOpen = false;
                         if (card.registrationStart && card.registrationEnd) {
@@ -183,8 +208,21 @@ export function EventCardPile({ cards }: EventCardPileProps) {
 
                         return (
                           <>
-                            {!isOpen && (
+                            {!isOpen && !hasCarousel && (
                               <img src="/assets/images/local/favicon.webp" alt="Logo" className="w-16 h-16 sm:w-24 sm:h-24 mb-4 object-contain drop-shadow-lg" />
+                            )}
+
+                            {hasCarousel && !isOpen && (
+                              <button
+                                type="button"
+                                onClick={(event) => {
+                                  event.stopPropagation();
+                                  setIsModalOpen(true);
+                                }}
+                                className="text-xl sm:text-3xl text-black tracking-tight text-center px-4 leading-tight transition-transform hover:scale-105"
+                              >
+                                VIEW DETAILS
+                              </button>
                             )}
 
                             {isOpen && (
@@ -194,12 +232,13 @@ export function EventCardPile({ cards }: EventCardPileProps) {
                                   return (
                                     <>
                                       <span className="text-2xl sm:text-3xl md:text-4xl text-black tracking-tight text-center px-4 leading-tight mb-4">REGISTER NOW!</span>
-                              <div className="flex gap-4 md:gap-6 absolute bottom-[-60px] group-hover/card:bottom-6 md:group-hover/card:bottom-10 transition-all duration-500 ease-out delay-100 items-center">
+                              <div className={`flex gap-4 md:gap-6 absolute transition-all duration-500 ease-out delay-100 items-center ${isMobileActionsOpen ? 'bottom-6 md:bottom-10' : 'bottom-[-60px] group-hover/card:bottom-6 md:group-hover/card:bottom-10'}`}>
                                 {/* WA */}
                                 <a
                                   href={`https://wa.me/62895639002749?text=${encodedMsg}`}
                                   target="_blank"
                                   rel="noreferrer"
+                                  onClick={(event) => event.stopPropagation()}
                                   className="relative w-10 h-10 md:w-12 md:h-12 group/wa cursor-pointer hover:scale-110 transition-transform"
                                 >
                                   <img src="/assets/images/events/waev.webp" alt="WhatsApp" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 group-hover/wa:opacity-0" />
@@ -214,6 +253,7 @@ export function EventCardPile({ cards }: EventCardPileProps) {
                                   href="https://instagram.com/ikastarasemarangraya"
                                   target="_blank"
                                   rel="noreferrer"
+                                  onClick={(event) => event.stopPropagation()}
                                   className="relative w-[50px] h-[50px] md:w-[60px] md:h-[60px] group/ig cursor-pointer hover:scale-110 transition-transform"
                                 >
                                   <img src="/assets/images/events/igev.webp" alt="Instagram" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-contain rounded-xl transition-opacity duration-300 group-hover/ig:opacity-0" />
@@ -229,6 +269,7 @@ export function EventCardPile({ cards }: EventCardPileProps) {
                                     href={card.formUrl}
                                     target="_blank"
                                     rel="noreferrer"
+                                    onClick={(event) => event.stopPropagation()}
                                     className="relative w-10 h-10 md:w-12 md:h-12 group/arrow cursor-pointer hover:scale-110 transition-transform flex items-center justify-center text-black hover:text-red-600 drop-shadow-md"
                                   >
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
@@ -238,7 +279,25 @@ export function EventCardPile({ cards }: EventCardPileProps) {
                                     <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-1 bg-white text-black text-xs rounded shadow opacity-0 group-hover/arrow:opacity-100 transition-opacity whitespace-nowrap pointer-events-none" style={{ fontFamily: 'Arial, sans-serif' }}>
                                       Register here
                                     </div>
-                                  </a>
+                                    </a>
+                                )}
+                                {hasCarousel && (
+                                  <button
+                                    type="button"
+                                    onClick={(event) => {
+                                      event.stopPropagation();
+                                      setIsModalOpen(true);
+                                    }}
+                                    className="relative w-10 h-10 md:w-12 md:h-12 group/details cursor-pointer hover:scale-110 transition-transform flex items-center justify-center text-black hover:text-red-600 drop-shadow-md"
+                                    aria-label="View event details"
+                                  >
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-full h-full">
+                                      <path d="M12 5c5.25 0 9.27 4.41 10.58 6.08a1.47 1.47 0 0 1 0 1.84C21.27 14.59 17.25 19 12 19S2.73 14.59 1.42 12.92a1.47 1.47 0 0 1 0-1.84C2.73 9.41 6.75 5 12 5Zm0 3.25A3.75 3.75 0 1 0 12 15.75 3.75 3.75 0 0 0 12 8.25Zm0 1.8a1.95 1.95 0 1 1 0 3.9 1.95 1.95 0 0 1 0-3.9Z" />
+                                    </svg>
+                                    <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 px-3 py-1 bg-white text-black text-xs rounded shadow opacity-0 group-hover/details:opacity-100 transition-opacity whitespace-nowrap pointer-events-none" style={{ fontFamily: 'Arial, sans-serif' }}>
+                                      View details
+                                    </div>
+                                  </button>
                                 )}
                               </div>
                                     </>
@@ -342,6 +401,7 @@ export function EventCardPile({ cards }: EventCardPileProps) {
         {/* Close button (Top Right) */}
         <button
           onClick={() => setIsModalOpen(false)}
+          aria-label="Close event details"
           className="absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-white/80 hover:text-black bg-white/10 hover:bg-white rounded-full p-2 transition-all duration-300"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>

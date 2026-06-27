@@ -1,10 +1,12 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { CashflowData, EventsData, CashflowTransaction } from "./types";
+import { readDurableJson, writeDurableJson } from "./durable-store";
 
 const dataDir = path.join(process.cwd(), "data");
 const eventsFile = path.join(dataDir, "events.json");
 const cashflowFile = path.join(dataDir, "cashflow.json");
+const eventsBlobPath = "ikastara/data/events.json";
+const cashflowBlobPath = "ikastara/data/cashflow.json";
 
 const fallbackEvents: EventsData = {
   cards: [
@@ -37,19 +39,6 @@ const fallbackCashflow: CashflowData = {
   }
 };
 
-async function readJson<T>(file: string, fallback: T): Promise<T> {
-  try {
-    return JSON.parse(await readFile(file, "utf8")) as T;
-  } catch {
-    return fallback;
-  }
-}
-
-async function writeJson<T>(file: string, data: T) {
-  await mkdir(dataDir, { recursive: true });
-  await writeFile(file, `${JSON.stringify(data, null, 2)}\n`, "utf8");
-}
-
 function cleanOptionalString(value: unknown) {
   const normalized = String(value || "").trim();
   return normalized || undefined;
@@ -78,11 +67,30 @@ function cleanPublicImagePath(value: unknown) {
   return allowedRoot && safeShape && !hasTraversal ? normalized : undefined;
 }
 
+function cleanBlobImageUrl(value: unknown) {
+  const normalized = cleanOptionalString(value);
+  if (!normalized) return undefined;
+
+  try {
+    const url = new URL(normalized);
+    const safeBlobHost = url.protocol === "https:" && url.hostname.endsWith(".blob.vercel-storage.com");
+    const safePath = /^\/[A-Za-z0-9._~/-]+\.(?:avif|gif|jpe?g|png|webp)$/i.test(url.pathname);
+    const hasTraversal = url.pathname.includes("..") || url.pathname.includes("\\") || url.pathname.includes("//") || url.pathname.includes("%");
+    return safeBlobHost && safePath && !hasTraversal ? url.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function cleanImageSource(value: unknown) {
+  return cleanPublicImagePath(value) || cleanBlobImageUrl(value);
+}
+
 export function normalizeEventsData(data: EventsData): EventsData {
   return {
     cards: (data.cards || [])
       .map((card) => ({
-        img: cleanPublicImagePath(card.img) || "/assets/images/events/dragon3.webp",
+        img: cleanImageSource(card.img) || "/assets/images/events/dragon3.webp",
         title: String(card.title || "").trim(),
         countdown: cleanOptionalString(card.countdown),
         eventDate: cleanOptionalString(card.eventDate),
@@ -90,7 +98,7 @@ export function normalizeEventsData(data: EventsData): EventsData {
         registrationEnd: cleanOptionalString(card.registrationEnd),
         description: cleanOptionalString(card.description),
         carouselImages: card.carouselImages
-          ? card.carouselImages.map(cleanPublicImagePath).filter((src): src is string => Boolean(src))
+          ? card.carouselImages.map(cleanImageSource).filter((src): src is string => Boolean(src))
           : undefined,
         formUrl: cleanExternalUrl(card.formUrl)
       }))
@@ -149,17 +157,17 @@ export function normalizeCashflowKey(key: string, fallbackYear: number, fallback
 }
 
 export async function readEventsData() {
-  return normalizeEventsData(await readJson(eventsFile, fallbackEvents));
+  return normalizeEventsData(await readDurableJson(eventsBlobPath, eventsFile, fallbackEvents));
 }
 
 export async function writeEventsData(data: EventsData) {
-  await writeJson(eventsFile, normalizeEventsData(data));
+  await writeDurableJson(eventsBlobPath, eventsFile, normalizeEventsData(data));
 }
 
 export async function readCashflowData() {
-  return normalizeCashflowData(await readJson(cashflowFile, fallbackCashflow));
+  return normalizeCashflowData(await readDurableJson(cashflowBlobPath, cashflowFile, fallbackCashflow));
 }
 
 export async function writeCashflowData(data: CashflowData) {
-  await writeJson(cashflowFile, normalizeCashflowData(data));
+  await writeDurableJson(cashflowBlobPath, cashflowFile, normalizeCashflowData(data));
 }

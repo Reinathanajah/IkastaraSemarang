@@ -41,17 +41,17 @@ export function SiteFooter() {
               alt="Logo"
               loading="lazy"
               decoding="async"
-              className="h-[3.6rem] w-[3.6rem] object-contain"
+              className="h-12 w-12 object-contain drop-shadow-sm sm:h-[68px] sm:w-[68px]"
             />
             <div className="flex flex-col">
-              <span className="flex items-baseline gap-[0.2em] text-lg font-bold text-[#211957] tracking-wider">
+              <span className="flex items-baseline gap-[0.08rem] sm:gap-1 lg:gap-2 text-[0.68rem] sm:text-lg lg:text-2xl font-bold text-[#211957] tracking-wider">
                 {"IKASTARA".split('').map((char, index) => (
                   <span key={index} style={{ ...IKASTARA_STYLES[index], display: 'inline-block' }}>
                     {char}
                   </span>
                 ))}
               </span>
-              <span className="flex items-baseline gap-[0.2em] text-lg font-semibold text-neutral-500 tracking-[0.2em] mt-1 uppercase">
+              <span className="flex items-baseline gap-[0.08rem] sm:gap-1 lg:gap-2 text-[0.68rem] sm:text-lg lg:text-2xl font-semibold text-neutral-500 tracking-[0.2em] mt-1 uppercase">
                 {"SEMARANG".split('').map((char, index) => (
                   <span key={index} style={{ ...SEMARANG_STYLES[index], display: 'inline-block' }}>
                     {char}

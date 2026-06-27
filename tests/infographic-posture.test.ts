@@ -53,6 +53,7 @@ describe("infographic-only security posture", () => {
     expect(nextConfig).toContain("X-Frame-Options");
     expect(nextConfig).toContain("Permissions-Policy");
     expect(nextConfig).toContain("source: \"/:path*\"");
+    expect(nextConfig).toContain("https://*.blob.vercel-storage.com");
   });
 });
 
@@ -108,11 +109,25 @@ describe("infographic performance posture", () => {
 });
 
 describe("hidden dashboard posture", () => {
-  it("keeps the admin route file-backed and out of app/api", () => {
+  it("keeps the admin route server-action backed and out of app/api", () => {
+    const packageJson = JSON.parse(readProjectFile("package.json")) as {
+      dependencies?: Record<string, string>;
+    };
+    const durableStore = readProjectFile("lib", "durable-store.ts");
+    const dashboardData = readProjectFile("lib", "dashboard-data.ts");
+    const dashboardActions = readProjectFile("app", "actions", "dashboard.ts");
+
     expect(existsSync(path.join(root, "app", "zigizega", "page.tsx"))).toBe(true);
     expect(existsSync(path.join(root, "app", "api"))).toBe(false);
     expect(existsSync(path.join(root, "data", "events.json"))).toBe(true);
     expect(existsSync(path.join(root, "data", "cashflow.json"))).toBe(true);
+    expect(packageJson.dependencies).toHaveProperty("@vercel/blob");
+    expect(durableStore).toContain("readDurableJson");
+    expect(durableStore).toContain("writeDurableJson");
+    expect(dashboardData).toContain("ikastara/data/events.json");
+    expect(dashboardData).toContain("ikastara/data/cashflow.json");
+    expect(dashboardActions).toContain("putPublicBlob");
+    expect(dashboardActions).toContain("deleteBlobIfConfigured");
   });
 
   it("does not commit the admin password literal into source files", () => {

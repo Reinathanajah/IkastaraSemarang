@@ -1,9 +1,10 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import TestimonialCarousel from "./TestimonialCarousel";
 import FAQCarousel from "./FAQCarousel";
 import SemarangMarquee from "./SemarangMarquee";
+import AboutPhotoStack from "../../components/site/AboutPhotoStack";
 import { useRouter } from "next/navigation";
 
 export default function TentangPage() {
@@ -14,6 +15,9 @@ export default function TentangPage() {
   const [hoveredIcon, setHoveredIcon] = useState<number | null>(null);
 
   const fullText = "About Us";
+  const toggleIcon = (icon: number) => {
+    setHoveredIcon((current) => current === icon ? null : icon);
+  };
 
   useEffect(() => {
     let i = 0;
@@ -69,14 +73,13 @@ export default function TentangPage() {
               className={`absolute w-[50%] max-w-[500px] h-[40%] bg-black rounded-full blur-[60px] transition-opacity duration-[3000ms] ease-in-out ${showImage ? 'opacity-20' : 'opacity-0'}`}
             />
 
-            {/* Glasslayer Image (Middle, half size) */}
             <img
               src="/assets/images/about/layerglass.webp"
               alt="Layer Glass"
               width={1258}
               height={598}
               decoding="async"
-              className={`relative transition-opacity duration-[3000ms] ease-in-out w-[50%] max-w-[500px] object-contain ${showImage ? 'opacity-100' : 'opacity-0'}`}
+              className={`relative transition-opacity duration-[3000ms] ease-in-out w-[80%] md:w-[50%] max-w-[500px] object-contain ${showImage ? 'opacity-100' : 'opacity-0'}`}
             />
 
             {/* Vintage Quote */}
@@ -109,22 +112,28 @@ export default function TentangPage() {
           </div>
         </div>
         <div className="w-full max-w-7xl px-5 sm:px-8 lg:px-12 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 flex-grow relative z-10">
-          <div className="flex flex-col gap-16 items-center justify-center pb-32 relative">
+          <div className="flex flex-col items-center justify-center pb-32 relative">
             <div className="absolute top-[35%] -right-[20%] w-[600px] h-[600px] bg-cyan-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <div className="absolute top-[60%] -left-[20%] w-[700px] h-[700px] bg-orange-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
-            <img src="/assets/images/about/1.webp" alt="About 1" width={1200} height={900} loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
-            <img src="/assets/images/about/2.webp" alt="About 2" width={1200} height={900} loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
+            <AboutPhotoStack
+              image1="/assets/images/about/1.webp"
+              image2="/assets/images/about/2.webp"
+              alt1="About 1"
+              alt2="About 2"
+              rotation1="-rotate-6"
+              rotation2="rotate-6"
+            />
           </div>
           <div className="flex flex-col justify-center pb-32 lg:pb-0 lg:-translate-y-[34%]">
             <h2 className="font-serif italic text-4xl lg:text-5xl text-neutral-900 mb-8">
               Who Are <span className="font-bold">We</span>
             </h2>
-            <p className="text-justify text-neutral-700 text-lg leading-relaxed">
+            <p className="text-justify text-neutral-700 text-sm md:text-lg leading-relaxed">
               Ikastara Semarang adalah wadah berkumpulnya para alumni SMA Taruna Nusantara yang berdomisili atau sedang menempuh pendidikan di kota Semarang. Kami hadir sebagai keluarga kedua, tempat berbagi cerita, pengalaman, dan membangun relasi yang kuat. Lebih dari sekadar komunitas, Ikastara Semarang berkomitmen untuk saling mendukung dan memberikan kontribusi positif bagi anggota dan lingkungan sekitar, dengan menjunjung tinggi nilai-nilai persaudaraan dan kebersamaan yang telah tertanam sejak masa pendidikan.
             </p>
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full h-[15vh] md:h-[35vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-full h-[5vh] md:h-[35vh] bg-gradient-to-t from-white/50 md:from-white to-transparent z-30 pointer-events-none"></div>
       </section>
 
       {/* Big Section 2 */}
@@ -150,14 +159,20 @@ export default function TentangPage() {
             </h2>
             <TestimonialCarousel />
           </div>
-          <div className="flex flex-col gap-16 items-center justify-center pb-32 relative">
+          <div className="flex flex-col items-center justify-center pb-32 relative">
             <div className="absolute top-[30%] -left-[25%] w-[700px] h-[700px] bg-purple-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <div className="absolute top-[55%] -right-[15%] w-[550px] h-[550px] bg-emerald-300/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
-            <img src="/assets/images/about/3.webp" alt="About 3" width={1200} height={900} loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover -rotate-6 transition-transform hover:scale-105 hover:-rotate-3 relative z-10" />
-            <img src="/assets/images/about/4.webp" alt="About 4" width={1200} height={900} loading="lazy" decoding="async" className="w-[65%] h-auto rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.2)] object-cover rotate-6 transition-transform hover:scale-105 hover:rotate-3 relative z-10" />
+            <AboutPhotoStack
+              image1="/assets/images/about/3.webp"
+              image2="/assets/images/about/4.webp"
+              alt1="About 3"
+              alt2="About 4"
+              rotation1="-rotate-6"
+              rotation2="rotate-6"
+            />
           </div>
         </div>
-        <div className="absolute bottom-0 left-0 w-full h-[15vh] md:h-[35vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-full h-[5vh] md:h-[35vh] bg-gradient-to-t from-white/50 md:from-white to-transparent z-30 pointer-events-none"></div>
       </section>
 
       {/* Icon Definition Section */}
@@ -183,7 +198,7 @@ export default function TentangPage() {
         </div>
 
         {/* Seamless White Bottom Fade to blend with next section */}
-        <div className="absolute bottom-0 left-0 w-full h-[15vh] md:h-[25vh] bg-gradient-to-t from-white to-transparent z-30 pointer-events-none"></div>
+        <div className="absolute bottom-0 left-0 w-full h-[5vh] md:h-[25vh] bg-gradient-to-t from-white/50 md:from-white to-transparent z-30 pointer-events-none"></div>
 
         <style>{`
           @keyframes staticFloat {
@@ -201,7 +216,7 @@ export default function TentangPage() {
         <div className="relative z-10 w-full max-w-[90rem] px-5 sm:px-8 lg:px-12 mx-auto flex-grow flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-8 -translate-y-[5vh]">
 
           {/* Mobile Text (Visible only on small screens) */}
-          <div className="flex lg:hidden flex-col gap-8 w-full max-w-2xl mb-8">
+          <div className="flex lg:hidden flex-col gap-8 w-full max-w-2xl mb-8 order-last mt-12 z-20">
             <div className={`transition-opacity duration-300 ${hoveredIcon === 1 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
               <h3 className="font-serif font-bold text-xl mb-2 text-blue-900 tracking-wide">Biru Tua (Dominan)</h3>
               <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>keteguhan, loyalitas, dan intelektualitas</strong>. Mencerminkan alumni SMA Taruna Nusantara yang <em>disiplin</em> dan <em>berpikir strategis</em>. Biru identik dengan <strong>kepercayaan dan profesionalisme</strong>.</p>
@@ -239,6 +254,9 @@ export default function TentangPage() {
               <div className="hidden lg:block absolute top-[12%] left-[7%] -rotate-[20deg] font-[Arial,sans-serif] text-[#313b45] text-lg z-40 pointer-events-none animate-static-float">
                 Arahkan kursor ke <strong>lingkaran<span className="text-[22px] font-bold">!!</span></strong>
               </div>
+              <div className="block lg:hidden absolute top-[12%] left-[7%] -rotate-[20deg] font-[Arial,sans-serif] text-[#313b45] text-sm z-40 pointer-events-none animate-static-float">
+                Klik pada <strong>lingkaran<span className="text-[22px] font-bold">!</span></strong>
+              </div>
 
               <img
                 src="/assets/images/local/loading.webp"
@@ -255,6 +273,13 @@ export default function TentangPage() {
                 className="absolute top-[55%] right-[26%] w-6 h-6 sm:w-8 sm:h-8 bg-blue-900/60 rounded-full border-2 border-white/80 animate-pulse shadow-[0_0_15px_rgba(30,58,138,0.5)] cursor-pointer hover:bg-blue-900/90 hover:scale-125 transition-all z-30"
                 onMouseEnter={() => setHoveredIcon(1)}
                 onMouseLeave={() => setHoveredIcon(null)}
+                onClick={() => toggleIcon(1)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") toggleIcon(1);
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label="Tampilkan arti biru tua"
               ></div>
 
               {/* Dot 2: Putih */}
@@ -263,6 +288,13 @@ export default function TentangPage() {
                 style={{ animationDelay: '0.5s' }}
                 onMouseEnter={() => setHoveredIcon(2)}
                 onMouseLeave={() => setHoveredIcon(null)}
+                onClick={() => toggleIcon(2)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") toggleIcon(2);
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label="Tampilkan arti putih"
               ></div>
 
               {/* Dot 3: Gradasi Biru */}
@@ -271,6 +303,13 @@ export default function TentangPage() {
                 style={{ animationDelay: '1s' }}
                 onMouseEnter={() => setHoveredIcon(3)}
                 onMouseLeave={() => setHoveredIcon(null)}
+                onClick={() => toggleIcon(3)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") toggleIcon(3);
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label="Tampilkan arti gradasi biru"
               ></div>
 
               {/* Dot 4: Perpaduan (Resemblance) */}
@@ -279,6 +318,13 @@ export default function TentangPage() {
                 style={{ animationDelay: '1.5s' }}
                 onMouseEnter={() => setHoveredIcon(4)}
                 onMouseLeave={() => setHoveredIcon(null)}
+                onClick={() => toggleIcon(4)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") toggleIcon(4);
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label="Tampilkan arti perpaduan warna"
               ></div>
             </div>
           </div>
@@ -301,10 +347,10 @@ export default function TentangPage() {
       <section className="defer-render relative z-20 bg-white pt-16 pb-32 min-h-[96vh] flex flex-col items-center justify-start overflow-hidden">
         {/* Background Question Marks */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
-          <span className="absolute top-16 left-[5%] md:left-[15%] text-black font-bold text-[6rem] md:text-[10rem] rotate-[12deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
-          <span className="absolute top-[35%] right-[2%] md:right-[10%] text-purple-600 font-bold text-[6rem] md:text-[10rem] -rotate-[18deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
-          <span className="absolute bottom-[40%] left-[2%] md:left-[8%] text-yellow-400 font-bold text-[6rem] md:text-[10rem] rotate-[22deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(0,0,0,0.2), 6px 6px 0px rgba(0,0,0,0.1), 10px 10px 20px rgba(0,0,0,0.3)' }}>?</span>
-          <span className="absolute bottom-12 right-[10%] md:right-[20%] text-green-500 font-bold text-[6rem] md:text-[10rem] -rotate-[10deg] select-none" style={{ fontFamily: 'Arial, sans-serif', textShadow: '3px 3px 0px rgba(150,150,150,0.5), 6px 6px 0px rgba(150,150,150,0.3), 10px 10px 20px rgba(0,0,0,0.4)' }}>?</span>
+          <span className="absolute top-[10%] md:top-16 left-[10%] md:left-[15%] text-black font-black text-[5rem] md:text-[10rem] rotate-[12deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
+          <span className="absolute top-[30%] md:top-[35%] right-[12%] md:right-[10%] text-black font-black text-[5rem] md:text-[10rem] -rotate-[18deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
+          <span className="absolute bottom-[30%] md:bottom-[40%] left-[12%] md:left-[8%] text-black font-black text-[5rem] md:text-[10rem] rotate-[22deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
+          <span className="absolute bottom-[10%] md:bottom-12 right-[15%] md:right-[20%] text-black font-black text-[5rem] md:text-[10rem] -rotate-[10deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
         </div>
 
         <h2 className="relative z-10 font-serif italic text-4xl lg:text-5xl text-neutral-900 mb-16 text-center">

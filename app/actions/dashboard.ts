@@ -13,6 +13,7 @@ import {
   writeEventsData
 } from "@/lib/dashboard-data";
 import { logActivity } from "@/lib/activity-data";
+import { deleteBlobIfConfigured, putPublicBlob } from "@/lib/durable-store";
 
 const maxUploadSize = 4 * 1024 * 1024;
 const maxUploadFiles = 8;
@@ -60,6 +61,16 @@ async function saveFile(file: File): Promise<string | null> {
   if (!ext || ext !== allowedUploads.get(file.type)) return null;
 
   const filename = `${Date.now()}-${randomUUID()}${ext}`;
+  try {
+    const blobUrl = await putPublicBlob(`ikastara/uploads/${filename}`, buffer, file.type);
+    if (blobUrl) return blobUrl;
+  } catch (error) {
+    console.error("Blob upload failed:", error);
+    if (process.env.VERCEL) return null;
+  }
+
+  if (process.env.VERCEL) return null;
+
   const filePath = join(uploadsDir, filename);
   await mkdir(uploadsDir, { recursive: true });
   await writeFile(filePath, buffer);
@@ -67,6 +78,16 @@ async function saveFile(file: File): Promise<string | null> {
 }
 
 async function deleteUploadedFile(imageUrl: string) {
+  try {
+    const url = new URL(imageUrl);
+    if (url.protocol === "https:" && url.hostname.endsWith(".blob.vercel-storage.com")) {
+      await deleteBlobIfConfigured(imageUrl);
+      return;
+    }
+  } catch {
+    // Local upload paths are handled below.
+  }
+
   if (!imageUrl.startsWith("/uploads/")) return;
 
   const filePath = resolve(process.cwd(), "public", imageUrl.slice(1));
@@ -78,6 +99,14 @@ async function deleteUploadedFile(imageUrl: string) {
   } catch {
     // Missing files should not block data cleanup.
   }
+}
+
+function persistenceError(error: unknown) {
+  console.error("Dashboard persistence failed:", error);
+  return {
+    ok: false,
+    message: "Gagal menyimpan perubahan. Pastikan Vercel Blob sudah terhubung lalu redeploy."
+  };
 }
 
 function cleanExternalUrl(value: FormDataEntryValue | null) {
@@ -153,13 +182,17 @@ export async function addEventCard(formData: FormData) {
     carouselImages: carouselImages.length > 0 ? carouselImages : undefined,
     formUrl: formUrl || undefined
   });
-  await writeEventsData(data);
-  await logActivity({
-    type: "event",
-    entityName: title,
-    action: "ditambahkan",
-    details: description || "Event baru ditambahkan"
-  });
+  try {
+    await writeEventsData(data);
+    await logActivity({
+      type: "event",
+      entityName: title,
+      action: "ditambahkan",
+      details: description || "Event baru ditambahkan"
+    });
+  } catch (error) {
+    return persistenceError(error);
+  }
   refreshPublicPages();
 
   return {
@@ -209,13 +242,17 @@ export async function updateEventCard(formData: FormData) {
       carouselImages: mergedCarousel.length > 0 ? mergedCarousel : undefined,
       formUrl: formUrl || undefined
     };
-    await writeEventsData(data);
-    await logActivity({
-      type: "event",
-      entityName: title,
-      action: "diperbarui",
-      details: description || "Detail event diperbarui"
-    });
+    try {
+      await writeEventsData(data);
+      await logActivity({
+        type: "event",
+        entityName: title,
+        action: "diperbarui",
+        details: description || "Detail event diperbarui"
+      });
+    } catch (error) {
+      return persistenceError(error);
+    }
     refreshPublicPages();
     return { ok: true, message: "Event card diperbarui." };
   }
@@ -234,14 +271,21 @@ export async function deleteEventCard(formData: FormData) {
   const data = await readEventsData();
   if (index >= 0 && index < data.cards.length) {
     const cardTitle = data.cards[index].title;
-    data.cards.splice(index, 1);
-    await writeEventsData(data);
-    await logActivity({
-      type: "event",
-      entityName: cardTitle,
-      action: "dihapus",
-      details: "Event telah dihapus"
-    });
+    const [removedCard] = data.cards.splice(index, 1);
+    try {
+      await writeEventsData(data);
+      for (const imageUrl of removedCard.carouselImages || []) {
+        await deleteUploadedFile(imageUrl);
+      }
+      await logActivity({
+        type: "event",
+        entityName: cardTitle,
+        action: "dihapus",
+        details: "Event telah dihapus"
+      });
+    } catch (error) {
+      return persistenceError(error);
+    }
     refreshPublicPages();
     return { ok: true, message: "Event card dihapus." };
   }
@@ -263,16 +307,19 @@ export async function deleteEventImage(formData: FormData) {
       const imgIndex = card.carouselImages.indexOf(imageUrl);
       if (imgIndex > -1) {
         card.carouselImages.splice(imgIndex, 1);
-        
-        await deleteUploadedFile(imageUrl);
 
-        await writeEventsData(data);
-        await logActivity({
-          type: "event",
-          entityName: card.title,
-          action: "diperbarui",
-          details: "Menghapus gambar carousel"
-        });
+        try {
+          await writeEventsData(data);
+          await deleteUploadedFile(imageUrl);
+          await logActivity({
+            type: "event",
+            entityName: card.title,
+            action: "diperbarui",
+            details: "Menghapus gambar carousel"
+          });
+        } catch (error) {
+          return persistenceError(error);
+        }
         refreshPublicPages();
         return { ok: true, message: "Carousel image dihapus." };
       }
@@ -321,17 +368,21 @@ export async function upsertCashflowTransaction(formData: FormData) {
   }
   
   data.transactions[dateKey] = { amount, desc };
-  await writeCashflowData(data);
   
   const dateObj = new Date(year, month - 1, date);
   const formattedDate = dateObj.toLocaleString('en-US', { day: '2-digit', month: 'short' });
 
-  await logActivity({
-    type: "cash",
-    entityName: formattedDate,
-    action: oldDateKey ? "diperbarui" : "ditambahkan",
-    details: desc
-  });
+  try {
+    await writeCashflowData(data);
+    await logActivity({
+      type: "cash",
+      entityName: formattedDate,
+      action: oldDateKey ? "diperbarui" : "ditambahkan",
+      details: desc
+    });
+  } catch (error) {
+    return persistenceError(error);
+  }
 
   refreshPublicPages();
 
@@ -358,14 +409,18 @@ export async function deleteCashflowTransaction(formData: FormData) {
     const formattedDate = dateObj.toLocaleString('en-US', { day: '2-digit', month: 'short' });
 
     delete data.transactions[dateKey];
-    await writeCashflowData(data);
 
-    await logActivity({
-      type: "cash",
-      entityName: formattedDate,
-      action: "dihapus",
-      details: transaction.desc
-    });
+    try {
+      await writeCashflowData(data);
+      await logActivity({
+        type: "cash",
+        entityName: formattedDate,
+        action: "dihapus",
+        details: transaction.desc
+      });
+    } catch (error) {
+      return persistenceError(error);
+    }
 
     refreshPublicPages();
     return { ok: true, message: "Transaction dihapus." };
