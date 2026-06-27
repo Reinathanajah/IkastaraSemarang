@@ -12,17 +12,19 @@ export function HeroSectionLogo() {
 
   return (
     <div
-      className={`pointer-events-none absolute left-1/2 top-[35%] lg:top-[42%] z-10 -translate-x-1/2 -translate-y-1/2 transition-opacity duration-[1600ms] ease-out ${
+      className={`pointer-events-none absolute left-0 w-full flex justify-center top-[28%] lg:top-[15%] z-10 transition-opacity duration-[1600ms] ease-out ${
         entered ? "opacity-100" : "opacity-0"
       }`}
       aria-hidden="true"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/assets/images/local/loading.webp"
         alt=""
+        width={600}
+        height={600}
+        fetchPriority="high"
         decoding="async"
-        className="h-auto w-[22rem] max-w-[45%] md:max-w-[30vw] object-contain"
+        className="h-auto w-[55%] sm:w-[50%] md:w-[30vw] max-w-[28rem] object-contain"
       />
     </div>
   );

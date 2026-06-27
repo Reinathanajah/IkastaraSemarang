@@ -36,6 +36,7 @@ function TypewriterText({ text, delay = 0, className = "" }: { text: string; del
 
 export function AditSection() {
   const [isAdit1, setIsAdit1] = useState(true);
+  const [isRevealed, setIsRevealed] = useState(false);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -45,11 +46,54 @@ export function AditSection() {
   }, []);
 
   return (
-    <section className="defer-render relative w-full h-[600px] sm:h-[800px] bg-[#0A1128] overflow-hidden flex items-center justify-center">
+    <section 
+      className="defer-render relative w-full h-[600px] sm:h-[800px] bg-[#0A1128] overflow-hidden flex items-center justify-center cursor-pointer md:cursor-auto"
+      onClick={() => setIsRevealed(true)}
+    >
       <GoldenDust />
 
+      <style>{`
+        @keyframes gentleTap {
+          0%, 40%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+          20% { transform: translate(-50%, -52%) scale(0.96) rotate(-3deg); }
+        }
+        .animate-gentle-tap {
+          animation: gentleTap 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+      `}</style>
+
+      {/* Blur Overlay (Mobile Only) */}
+      <div 
+        className={`absolute inset-0 z-[35] bg-black/50 backdrop-blur-md md:hidden transition-opacity duration-700 pointer-events-none ${isRevealed ? 'opacity-100' : 'opacity-0'}`}
+      ></div>
+
+      {/* Close/Back Button (Mobile Only) */}
+      <button
+        className={`absolute top-6 right-6 z-[50] md:hidden text-white p-2 transition-opacity duration-500 ${isRevealed ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          setIsRevealed(false);
+        }}
+        aria-label="Tutup"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 drop-shadow-md" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      {/* Hand Tap Icon (Mobile Only) */}
+      <div 
+        className={`absolute top-[84%] left-[55%] z-[26] md:hidden transition-opacity duration-500 pointer-events-none ${isRevealed ? 'opacity-0' : 'opacity-100'}`}
+      >
+        <img 
+          src="/assets/images/local/tangan.webp" 
+          alt="Tap to reveal" 
+          className="w-20 h-auto animate-gentle-tap drop-shadow-[0_0_15px_rgba(255,255,255,0.4)] [mask-image:linear-gradient(to_bottom,black_85%,transparent_100%)]"
+        />
+      </div>
+
       {/* Top Title */}
-      <div className="absolute top-12 md:top-20 z-30 w-full flex justify-center pointer-events-none">
+      <div className="absolute top-12 md:top-20 z-20 w-full flex justify-center pointer-events-none">
         <h1
           className="text-3xl sm:text-5xl md:text-6xl font-bold text-white tracking-wider drop-shadow-2xl"
           style={{ fontFamily: '"Times New Roman", Times, serif' }}
@@ -81,7 +125,7 @@ export function AditSection() {
       </div>
 
       {/* Text overlay Container - Left (Name) and Right (Quote) */}
-      <div className="absolute bottom-4 md:bottom-24 z-30 w-full max-w-6xl px-5 mx-auto flex flex-col md:flex-row justify-between items-end md:items-center pointer-events-none gap-4 md:gap-0">
+      <div className={`absolute bottom-4 md:bottom-24 z-[40] w-full max-w-6xl px-5 mx-auto flex flex-col md:flex-row justify-between items-end md:items-center pointer-events-none gap-4 md:gap-0 transition-opacity duration-700 ${!isRevealed ? 'opacity-0 md:opacity-100' : 'opacity-100'}`}>
         
         {/* Left Side: Name and Year */}
         <div 

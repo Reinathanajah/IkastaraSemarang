@@ -43,7 +43,7 @@ export default function TentangPage() {
   return (
     <main className="bg-white">
       {/* Hero Section */}
-      <section className="min-h-screen relative overflow-hidden flex flex-col items-center pt-24">
+      <section className="min-h-[60vh] lg:min-h-screen relative overflow-hidden flex flex-col items-center pt-24 lg:pt-32">
 
         <SemarangMarquee show={showMarquee} />
 
@@ -66,7 +66,7 @@ export default function TentangPage() {
         </h1>
 
         {/* Center Image & Text Container */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 pt-20">
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 pt-20 lg:pt-0">
           <div className="relative flex flex-col items-center justify-center w-full">
             {/* Tiny 80% transparent gray cloud */}
             <div
@@ -96,7 +96,7 @@ export default function TentangPage() {
       {/* Three Massive Sections */}
 
       {/* Big Section 1 */}
-      <section className="defer-render relative z-20 bg-white pt-32 pb-0 min-h-[120vh] flex flex-col overflow-hidden">
+      <section className="defer-render relative z-20 bg-white pt-24 lg:pt-48 min-h-[85vh] lg:min-h-[120vh] flex flex-col overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <div className="absolute bottom-0 right-0 w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] bg-gradient-to-tl from-blue-400/50 to-yellow-400/50 blur-[80px] rounded-full -translate-x-1/8 -translate-y-1/8"></div>
           <div className="absolute bottom-0 right-0 w-[65vw] max-w-[650px] flex justify-center items-center z-10">
@@ -111,8 +111,8 @@ export default function TentangPage() {
             />
           </div>
         </div>
-        <div className="w-full max-w-7xl px-5 sm:px-8 lg:px-12 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 flex-grow relative z-10">
-          <div className="flex flex-col items-center justify-center pb-32 relative">
+        <div className="w-full max-w-7xl px-5 sm:px-8 lg:px-12 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 flex-grow relative z-10 pb-64 lg:pb-0 lg:-translate-y-[15%]">
+          <div className="flex flex-col items-center justify-center pb-10 lg:pb-32 relative order-2 lg:order-1">
             <div className="absolute top-[35%] -right-[20%] w-[600px] h-[600px] bg-cyan-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <div className="absolute top-[60%] -left-[20%] w-[700px] h-[700px] bg-orange-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <AboutPhotoStack
@@ -124,7 +124,7 @@ export default function TentangPage() {
               rotation2="rotate-6"
             />
           </div>
-          <div className="flex flex-col justify-center pb-32 lg:pb-0 lg:-translate-y-[34%]">
+          <div className="flex flex-col justify-center pb-16 lg:pb-0 lg:-translate-y-[34%] order-1 lg:order-2">
             <h2 className="font-serif italic text-4xl lg:text-5xl text-neutral-900 mb-8">
               Who Are <span className="font-bold">We</span>
             </h2>
@@ -137,7 +137,7 @@ export default function TentangPage() {
       </section>
 
       {/* Big Section 2 */}
-      <section className="defer-render relative z-20 bg-white pt-32 pb-0 min-h-[120vh] flex flex-col overflow-hidden">
+      <section className="defer-render relative z-20 bg-white pt-16 lg:pt-32 pb-0 min-h-[85vh] lg:min-h-[120vh] flex flex-col overflow-hidden">
         <div className="absolute inset-0 z-0 pointer-events-none">
           <div className="absolute bottom-0 left-0 w-[50vw] h-[50vw] max-w-[500px] max-h-[500px] bg-gradient-to-tr from-violet-400/50 to-green-400/50 blur-[80px] rounded-full translate-x-1/8 -translate-y-1/8"></div>
           <div className="absolute bottom-0 left-0 w-[75vw] max-w-[750px] flex justify-center items-center z-10">
@@ -152,14 +152,14 @@ export default function TentangPage() {
             />
           </div>
         </div>
-        <div className="w-full max-w-7xl px-5 sm:px-8 lg:px-12 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 flex-grow relative z-10">
-          <div className="flex flex-col justify-center pb-32 lg:pb-0 lg:-translate-y-[20.5%]">
+        <div className="w-full max-w-7xl px-5 sm:px-8 lg:px-12 mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 flex-grow relative z-10 pb-64 lg:pb-0">
+          <div className="flex flex-col justify-center pb-10 lg:pb-0 lg:-translate-y-[20.5%]">
             <h2 className="font-serif text-4xl lg:text-5xl text-neutral-900 mb-12 text-center lg:text-left">
               What They Say <span className="font-bold">About Us</span>
             </h2>
             <TestimonialCarousel />
           </div>
-          <div className="flex flex-col items-center justify-center pb-32 relative">
+          <div className="flex flex-col items-center justify-center pb-16 lg:pb-32 relative">
             <div className="absolute top-[30%] -left-[25%] w-[700px] h-[700px] bg-purple-400/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <div className="absolute top-[55%] -right-[15%] w-[550px] h-[550px] bg-emerald-300/30 blur-[150px] rounded-full pointer-events-none -z-10"></div>
             <AboutPhotoStack
@@ -176,7 +176,7 @@ export default function TentangPage() {
       </section>
 
       {/* Icon Definition Section */}
-      <section className="defer-render relative z-20 bg-white pt-16 pb-32 min-h-[127vh] flex flex-col items-center justify-start overflow-hidden">
+      <section className="defer-render relative z-20 bg-white pt-16 pb-32 min-h-[85vh] lg:min-h-[127vh] flex flex-col items-center justify-start overflow-hidden">
 
         {/* minibg3 Natural Container */}
         <div className="absolute inset-0 z-0 pointer-events-none">
@@ -216,23 +216,36 @@ export default function TentangPage() {
         <div className="relative z-10 w-full max-w-[90rem] px-5 sm:px-8 lg:px-12 mx-auto flex-grow flex flex-col lg:flex-row items-center justify-center gap-12 lg:gap-8 -translate-y-[5vh]">
 
           {/* Mobile Text (Visible only on small screens) */}
-          <div className="flex lg:hidden flex-col gap-8 w-full max-w-2xl mb-8 order-last mt-12 z-20">
-            <div className={`transition-opacity duration-300 ${hoveredIcon === 1 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
-              <h3 className="font-serif font-bold text-xl mb-2 text-blue-900 tracking-wide">Biru Tua (Dominan)</h3>
-              <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>keteguhan, loyalitas, dan intelektualitas</strong>. Mencerminkan alumni SMA Taruna Nusantara yang <em>disiplin</em> dan <em>berpikir strategis</em>. Biru identik dengan <strong>kepercayaan dan profesionalisme</strong>.</p>
-            </div>
-            <div className={`transition-opacity duration-300 ${hoveredIcon === 2 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
-              <h3 className="font-serif font-bold text-xl mb-2 text-gray-500 tracking-wide">Putih</h3>
-              <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>ketulusan, kejujuran, dan integritas</strong> sebagai fondasi utama. Putih merepresentasikan <em>niat yang bersih</em> dalam menjaga silaturahmi, pengabdian, serta kontribusi kepada masyarakat.</p>
-            </div>
-            <div className={`transition-opacity duration-300 ${hoveredIcon === 3 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
-              <h3 className="font-serif font-bold text-xl mb-2 text-blue-500 tracking-wide">Gradasi Biru</h3>
-              <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Menunjukkan <strong>dinamika dan perkembangan</strong>. Alumni terus <em>tumbuh</em> dengan berbagai pengalaman namun tetap kokoh dalam <strong>satu kesatuan nilai</strong>.</p>
-            </div>
-            <div className={`transition-opacity duration-300 ${hoveredIcon === 4 || hoveredIcon === null ? 'opacity-100' : 'opacity-30'}`}>
-              <h3 className="font-serif font-bold text-xl mb-2 text-blue-800 tracking-wide">Resemblance</h3>
-              <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Perpaduan yang mewujudkan figur Ikastara yang <strong>kuat dalam prinsip</strong>, <em>jernih dalam berpikir</em>, dan <strong>tulus dalam bertindak</strong>, menjadikannya <em>terpercaya dan berpengaruh</em>.</p>
-            </div>
+          <div className="flex lg:hidden flex-col items-center justify-center w-full max-w-2xl mb-8 order-last mt-4 z-20 min-h-[80px] p-6 rounded-2xl bg-white/40 backdrop-blur-md shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-white/50 transition-all duration-300">
+            {hoveredIcon === 1 && (
+              <div className="text-center animate-fade-in-up">
+                <h3 className="font-serif font-bold text-xl mb-3 text-blue-900 tracking-wide">Biru Tua (Dominan)</h3>
+                <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>keteguhan, loyalitas, dan intelektualitas</strong>. Mencerminkan alumni SMA Taruna Nusantara yang <em>disiplin</em> dan <em>berpikir strategis</em>. Biru identik dengan <strong>kepercayaan dan profesionalisme</strong>.</p>
+              </div>
+            )}
+            {hoveredIcon === 2 && (
+              <div className="text-center animate-fade-in-up">
+                <h3 className="font-serif font-bold text-xl mb-3 text-gray-500 tracking-wide">Putih</h3>
+                <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Melambangkan <strong>ketulusan, kejujuran, dan integritas</strong> sebagai fondasi utama. Putih merepresentasikan <em>niat yang bersih</em> dalam menjaga silaturahmi, pengabdian, serta kontribusi kepada masyarakat.</p>
+              </div>
+            )}
+            {hoveredIcon === 3 && (
+              <div className="text-center animate-fade-in-up">
+                <h3 className="font-serif font-bold text-xl mb-3 text-blue-500 tracking-wide">Gradasi Biru</h3>
+                <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Menunjukkan <strong>dinamika dan perkembangan</strong>. Alumni terus <em>tumbuh</em> dengan berbagai pengalaman namun tetap kokoh dalam <strong>satu kesatuan nilai</strong>.</p>
+              </div>
+            )}
+            {hoveredIcon === 4 && (
+              <div className="text-center animate-fade-in-up">
+                <h3 className="font-serif font-bold text-xl mb-3 text-blue-800 tracking-wide">Resemblance</h3>
+                <p className="text-sm text-gray-700 leading-relaxed font-['Times_New_Roman',_Times,_serif]">Perpaduan yang mewujudkan figur Ikastara yang <strong>kuat dalam prinsip</strong>, <em>jernih dalam berpikir</em>, dan <strong>tulus dalam bertindak</strong>, menjadikannya <em>terpercaya dan berpengaruh</em>.</p>
+              </div>
+            )}
+            {hoveredIcon === null && (
+              <div className="text-center opacity-70">
+                <p className="text-sm text-gray-600 font-[Arial,sans-serif]">Klik lingkaran</p>
+              </div>
+            )}
           </div>
 
           {/* Desktop Left Text */}
@@ -344,13 +357,13 @@ export default function TentangPage() {
       </section>
 
       {/* Big Section 3 */}
-      <section className="defer-render relative z-20 bg-white pt-16 pb-32 min-h-[96vh] flex flex-col items-center justify-start overflow-hidden">
+      <section className="defer-render relative z-20 bg-white pt-16 pb-16 lg:pb-32 min-h-[70vh] lg:min-h-[96vh] flex flex-col items-center justify-start overflow-hidden">
         {/* Background Question Marks */}
         <div className="absolute inset-0 w-full h-full pointer-events-none z-0">
-          <span className="absolute top-[10%] md:top-16 left-[10%] md:left-[15%] text-black font-black text-[5rem] md:text-[10rem] rotate-[12deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
-          <span className="absolute top-[30%] md:top-[35%] right-[12%] md:right-[10%] text-black font-black text-[5rem] md:text-[10rem] -rotate-[18deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
-          <span className="absolute bottom-[30%] md:bottom-[40%] left-[12%] md:left-[8%] text-black font-black text-[5rem] md:text-[10rem] rotate-[22deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
-          <span className="absolute bottom-[10%] md:bottom-12 right-[15%] md:right-[20%] text-black font-black text-[5rem] md:text-[10rem] -rotate-[10deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
+          <span className="absolute top-[27%] md:top-16 left-[5%] md:left-[15%] text-black/80 font-black text-[4rem] md:text-[10rem] rotate-[12deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
+          <span className="absolute top-[28%] md:top-[35%] right-[12%] md:right-[10%] text-black/80 font-black text-[4rem] md:text-[10rem] -rotate-[18deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
+          <span className="hidden md:inline-block absolute bottom-[22%] md:bottom-[40%] left-[10%] md:left-[8%] text-black/80 font-black text-[4rem] md:text-[10rem] rotate-[22deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
+          <span className="hidden md:inline-block absolute bottom-[5%] md:bottom-12 right-[15%] md:right-[20%] text-black/80 font-black text-[4rem] md:text-[10rem] -rotate-[10deg] select-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.7)]" style={{ fontFamily: 'Arial, sans-serif' }}>?</span>
         </div>
 
         <h2 className="relative z-10 font-serif italic text-4xl lg:text-5xl text-neutral-900 mb-16 text-center">

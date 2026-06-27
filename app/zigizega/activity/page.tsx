@@ -3,6 +3,7 @@ import { isAdminAuthenticated } from "@/app/actions/auth";
 import { AdminHeader } from "@/components/admin/AdminHeader";
 import { TextPatternBackground } from "@/components/admin/TextPatternBackground";
 import { readActivityData } from "@/lib/activity-data";
+import { ActivityActions } from "@/components/admin/ActivityActions";
 
 export const dynamic = "force-dynamic";
 
@@ -15,15 +16,21 @@ export default async function ActivityPage() {
   const logs = await readActivityData();
 
   return (
-    <div className="min-h-screen bg-[#FDF9F1] font-[Arial,sans-serif] relative overflow-hidden">
-      <TextPatternBackground />
-      <AdminHeader />
-      <main className="mx-auto max-w-7xl p-6 sm:p-12 relative z-10">
-        <h1 className="mb-10 font-[Arial,sans-serif] text-4xl font-extrabold tracking-tight text-black sm:text-5xl text-center pt-8">
+    <div className="min-h-screen bg-[#FDF9F1] font-[Arial,sans-serif] relative overflow-hidden print:bg-white">
+      <div className="print:hidden">
+        <TextPatternBackground />
+      </div>
+      <div className="print:hidden">
+        <AdminHeader />
+      </div>
+      <main className="mx-auto max-w-7xl p-6 sm:p-12 relative z-10 print:p-0">
+        <h1 className="mb-10 font-[Arial,sans-serif] text-4xl font-extrabold tracking-tight text-black sm:text-5xl text-center pt-8 print:pt-0 print:mb-4">
           Activity Log
         </h1>
 
-        <div className="bg-white/80 border border-black/10 rounded-3xl p-6 sm:p-10 shadow-sm max-w-4xl mx-auto">
+        <div className="bg-white/80 border border-black/10 rounded-3xl p-6 sm:p-10 shadow-sm max-w-4xl mx-auto print:border-none print:shadow-none print:bg-transparent print:p-0">
+          <ActivityActions />
+          
           {logs.length === 0 ? (
             <p className="text-center text-black/50 font-medium">Belum ada aktivitas.</p>
           ) : (

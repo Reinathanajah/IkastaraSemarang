@@ -13,7 +13,7 @@ export function AdminHeader() {
     const updateTime = () => setTime(new Date().toLocaleString('id-ID', { 
       year: 'numeric', month: 'short', day: 'numeric', 
       hour: '2-digit', minute: '2-digit', second: '2-digit'
-    }));
+    }).replace(/\./g, ':'));
     updateTime();
     const interval = setInterval(updateTime, 1000);
     return () => clearInterval(interval);

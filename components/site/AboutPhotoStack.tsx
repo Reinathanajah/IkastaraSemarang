@@ -23,8 +23,8 @@ export default function AboutPhotoStack({
       onClick={() => setIsFlipped(!isFlipped)}
     >
       {/* Helper text on mobile */}
-      <div className="absolute -top-8 left-1/2 -translate-x-1/2 text-xs text-gray-400 opacity-100 md:opacity-0 transition-opacity whitespace-nowrap">
-        Tap to interact
+      <div className="absolute -top-6 left-1/2 -translate-x-1/2 text-[10px] text-gray-400 opacity-100 md:opacity-0 transition-opacity whitespace-nowrap">
+        Tap to changes
       </div>
 
       {/* Photo 2 */}

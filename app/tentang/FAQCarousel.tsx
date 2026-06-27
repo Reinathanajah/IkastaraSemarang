@@ -109,8 +109,8 @@ export default function FAQCarousel() {
         </p>
         
         <div 
-          className={`text-red-600 font-bold text-xl md:text-2xl lg:text-3xl drop-shadow-md -rotate-[8deg] translate-x-[15%] transition-opacity duration-1000 ease-in delay-300 ${isQuestionFinished ? 'opacity-100' : 'opacity-0'}`}
-          style={{ fontFamily: '"Times New Roman", Times, serif' }}
+          className={`text-red-600 font-bold text-lg md:text-2xl lg:text-3xl drop-shadow-sm -rotate-[4deg] md:-rotate-[6deg] translate-x-0 md:-translate-x-[10%] w-[95%] md:w-[70%] max-w-2xl text-center mt-6 bg-white/70 backdrop-blur-md p-5 sm:p-6 rounded-2xl shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-white/60 transition-opacity duration-1000 ease-in delay-300 ${isQuestionFinished ? 'opacity-100' : 'opacity-0'}`}
+          style={{ fontFamily: '"Times New Roman", Times, serif', lineHeight: '1.4' }}
         >
           {faq.answer}
         </div>

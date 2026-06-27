@@ -232,9 +232,9 @@ export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps
                   <AdminInput label="Event Date" name="eventDate" type="date" defaultValue={dateInputValue(editingCard.eventDate)} />
                   <div className="block">
                     <span className="mb-1 block text-sm font-bold text-black/70">Registration</span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                       <input type="date" name="registrationStart" defaultValue={dateInputValue(editingCard.registrationStart)} className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-black shadow-inner outline-none transition focus:border-black focus:bg-white" />
-                      <span className="font-bold text-black/50">-</span>
+                      <span className="hidden sm:inline font-bold text-black/50">-</span>
                       <input type="date" name="registrationEnd" defaultValue={dateInputValue(editingCard.registrationEnd)} className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-black shadow-inner outline-none transition focus:border-black focus:bg-white" />
                     </div>
                   </div>
@@ -380,9 +380,9 @@ export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps
               <AdminInput label="Event Date" name="eventDate" type="date" />
               <div className="block">
                 <span className="mb-1 block text-sm font-bold text-black/70">Registration</span>
-                <div className="flex items-center gap-2">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-2">
                   <input type="date" name="registrationStart" className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-black shadow-inner outline-none transition focus:border-black focus:bg-white" />
-                  <span className="font-bold text-black/50">-</span>
+                  <span className="hidden sm:inline font-bold text-black/50">-</span>
                   <input type="date" name="registrationEnd" className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-black shadow-inner outline-none transition focus:border-black focus:bg-white" />
                 </div>
               </div>

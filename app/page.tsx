@@ -48,7 +48,8 @@ export default async function HomePage() {
   const [eventsData, cashflowData] = await Promise.all([readEventsData(), readCashflowData()]);
 
   return (
-    <main className="pt-20">
+      <main className="pt-20">
+        <link rel="preload" as="image" href={heroBackground} />
         <HomeIntro />
         <section
           className="swipe-right-enter relative isolate min-h-[600px] lg:min-h-[calc(100vh-5rem)] overflow-hidden bg-white bg-cover bg-center bg-no-repeat"
@@ -75,6 +76,9 @@ export default async function HomePage() {
             <img
               src="/assets/images/local/aboutus_direct.webp"
               alt="Tentang Kami"
+              width={600}
+              height={800}
+              fetchPriority="high"
               decoding="async"
               className="h-[35vh] min-h-52 max-h-[440px] w-auto object-contain object-bottom relative z-10"
             />
@@ -205,7 +209,7 @@ export default async function HomePage() {
               alt="RP Kas"
               loading="lazy"
               decoding="async"
-              className="h-[230px] sm:h-[455px] md:h-[585px] object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-20 translate-x-[12%] md:translate-x-0"
+              className="h-[230px] sm:h-[455px] md:h-[585px] object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-20 translate-x-[12%] -translate-y-[90%] md:translate-x-0 md:-translate-y-[30%]"
             />
           </div>
         </div>
