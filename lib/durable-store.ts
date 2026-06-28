@@ -1,7 +1,8 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { get, put, del, list } from "@vercel/blob";
+import { get, put, del, list, head } from "@vercel/blob";
+import { unstable_noStore as noStore } from "next/cache";
 
 const isVercelRuntime = Boolean(process.env.VERCEL);
 
@@ -40,47 +41,62 @@ async function readBlobText(pathname: string) {
 }
 
 export async function readDurableJson<T>(pathname: string, localFile: string, fallback: T): Promise<T> {
+  noStore();
   if (hasBlobStorage()) {
     try {
+      // Find latest snapshot
       const listed = await list({ prefix: `${versionPrefix(pathname)}/`, limit: 1000 });
-      const latest = listed.blobs
+      const latestSnapshot = listed.blobs
         .filter((blob) => blob.pathname.endsWith(".json"))
         .sort((a, b) => b.uploadedAt.getTime() - a.uploadedAt.getTime())[0];
 
-      const text = latest ? await readBlobText(latest.pathname) : await readBlobText(pathname);
+      // Find direct file
+      let rawBlob;
+      try {
+        const headResult = await head(pathname);
+        rawBlob = headResult;
+      } catch (e) {
+        // Ignored, might not exist yet
+      }
+
+      let targetPathname = pathname;
+      if (latestSnapshot) {
+        if (!rawBlob || latestSnapshot.uploadedAt.getTime() > rawBlob.uploadedAt.getTime()) {
+          targetPathname = latestSnapshot.pathname;
+        }
+      }
+
+      const text = await readBlobText(targetPathname);
       if (text) {
         return JSON.parse(text) as T;
       }
     } catch (error) {
-      if (isVercelRuntime) {
-        throw error;
-      }
+      if (isVercelRuntime) throw error;
       console.warn(`Falling back to local ${pathname}:`, error);
     }
   }
-
   return readLocalJson(localFile, fallback);
 }
 
 export async function writeDurableJson<T>(pathname: string, localFile: string, data: T) {
   if (hasBlobStorage()) {
-    await put(versionedJsonPath(pathname), `${JSON.stringify(data, null, 2)}\n`, {
+    // Write directly to the main path (Strong Consistency)
+    await put(pathname, `${JSON.stringify(data, null, 2)}\n`, {
       access: "private",
+      allowOverwrite: true,
       contentType: "application/json",
-      cacheControlMaxAge: 60
+      cacheControlMaxAge: 0
     });
 
+    // Cleanup old snapshots
     try {
       const listed = await list({ prefix: `${versionPrefix(pathname)}/`, limit: 1000 });
       const sorted = listed.blobs
-        .filter((blob) => blob.pathname.endsWith(".json"))
-        .sort((a, b) => b.uploadedAt.getTime() - a.uploadedAt.getTime());
+        .filter((blob) => blob.pathname.endsWith(".json"));
       
-      if (sorted.length > 3) {
-        const toDelete = sorted.slice(3).map((b) => b.url);
-        if (toDelete.length > 0) {
-          await del(toDelete);
-        }
+      const toDelete = sorted.map((b) => b.url);
+      if (toDelete.length > 0) {
+        await del(toDelete);
       }
     } catch (error) {
       console.warn("Failed to cleanup old blobs:", error);
