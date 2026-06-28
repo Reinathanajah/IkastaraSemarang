@@ -124,6 +124,8 @@ describe("hidden dashboard posture", () => {
     expect(packageJson.dependencies).toHaveProperty("@vercel/blob");
     expect(durableStore).toContain("readDurableJson");
     expect(durableStore).toContain("writeDurableJson");
+    expect(durableStore).toContain("versionedJsonPath");
+    expect(durableStore).not.toContain("allowOverwrite: true");
     expect(dashboardData).toContain("ikastara/data/events.json");
     expect(dashboardData).toContain("ikastara/data/cashflow.json");
     expect(dashboardActions).toContain("putPublicBlob");

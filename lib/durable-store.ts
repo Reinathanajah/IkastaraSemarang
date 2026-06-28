@@ -1,6 +1,7 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { get, put, del } from "@vercel/blob";
+import { get, put, del, list } from "@vercel/blob";
 
 const isVercelRuntime = Boolean(process.env.VERCEL);
 
@@ -24,14 +25,36 @@ async function writeLocalJson<T>(filePath: string, data: T) {
   await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
+function versionPrefix(pathname: string) {
+  return pathname.replace(/\.json$/i, "");
+}
+
+function versionedJsonPath(pathname: string) {
+  return `${versionPrefix(pathname)}/${Date.now()}-${randomUUID()}.json`;
+}
+
+async function readBlobText(pathname: string) {
+  const result = await get(pathname, { access: "private" });
+  if (result?.statusCode !== 200) return null;
+  return new Response(result.stream).text();
+}
+
 export async function readDurableJson<T>(pathname: string, localFile: string, fallback: T): Promise<T> {
   if (hasBlobStorage()) {
     try {
-      const result = await get(pathname, { access: "private" });
-      if (result?.statusCode === 200) {
-        return JSON.parse(await new Response(result.stream).text()) as T;
+      const listed = await list({ prefix: `${versionPrefix(pathname)}/`, limit: 1000 });
+      const latest = listed.blobs
+        .filter((blob) => blob.pathname.endsWith(".json"))
+        .sort((a, b) => b.uploadedAt.getTime() - a.uploadedAt.getTime())[0];
+
+      const text = latest ? await readBlobText(latest.pathname) : await readBlobText(pathname);
+      if (text) {
+        return JSON.parse(text) as T;
       }
     } catch (error) {
+      if (isVercelRuntime) {
+        throw error;
+      }
       console.warn(`Falling back to local ${pathname}:`, error);
     }
   }
@@ -41,9 +64,8 @@ export async function readDurableJson<T>(pathname: string, localFile: string, fa
 
 export async function writeDurableJson<T>(pathname: string, localFile: string, data: T) {
   if (hasBlobStorage()) {
-    await put(pathname, `${JSON.stringify(data, null, 2)}\n`, {
+    await put(versionedJsonPath(pathname), `${JSON.stringify(data, null, 2)}\n`, {
       access: "private",
-      allowOverwrite: true,
       contentType: "application/json",
       cacheControlMaxAge: 60
     });
