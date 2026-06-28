@@ -1,7 +1,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { randomUUID } from "node:crypto";
 import path from "node:path";
-import { get, put, del, list, head } from "@vercel/blob";
+import { put, del, list, head } from "@vercel/blob";
 import { unstable_noStore as noStore } from "next/cache";
 
 const isVercelRuntime = Boolean(process.env.VERCEL);
@@ -26,80 +25,71 @@ async function writeLocalJson<T>(filePath: string, data: T) {
   await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
-function versionPrefix(pathname: string) {
-  return pathname.replace(/\.json$/i, "");
-}
+/**
+ * Read JSON from Vercel Blob using the blob's public/private URL via fetch.
+ * We use `head()` to get the URL, then fetch() directly — this bypasses
+ * the Vercel Edge CDN cache entirely since we go origin-direct with auth headers.
+ */
+async function readBlobJson<T>(pathname: string): Promise<T | null> {
+  let blobUrl: string;
+  try {
+    const meta = await head(pathname);
+    blobUrl = meta.url;
+  } catch {
+    // Blob doesn't exist yet
+    return null;
+  }
 
-function versionedJsonPath(pathname: string) {
-  return `${versionPrefix(pathname)}/${Date.now()}-${randomUUID()}.json`;
-}
+  // Fetch with cache: 'no-store' to bypass ALL caches
+  const res = await fetch(blobUrl, {
+    headers: {
+      Authorization: `Bearer ${process.env.BLOB_READ_WRITE_TOKEN ?? ""}`,
+    },
+    cache: "no-store",
+  });
 
-async function readBlobText(pathname: string) {
-  const result = await get(pathname, { access: "private" });
-  if (result?.statusCode !== 200) return null;
-  return new Response(result.stream).text();
+  if (!res.ok) return null;
+  return res.json() as Promise<T>;
 }
 
 export async function readDurableJson<T>(pathname: string, localFile: string, fallback: T): Promise<T> {
+  // Tell Next.js Data Cache: do NOT cache this call at all
   noStore();
+
   if (hasBlobStorage()) {
     try {
-      // Find latest snapshot
-      const listed = await list({ prefix: `${versionPrefix(pathname)}/`, limit: 1000 });
-      const latestSnapshot = listed.blobs
-        .filter((blob) => blob.pathname.endsWith(".json"))
-        .sort((a, b) => b.uploadedAt.getTime() - a.uploadedAt.getTime())[0];
-
-      // Find direct file
-      let rawBlob;
-      try {
-        const headResult = await head(pathname);
-        rawBlob = headResult;
-      } catch (e) {
-        // Ignored, might not exist yet
-      }
-
-      let targetPathname = pathname;
-      if (latestSnapshot) {
-        if (!rawBlob || latestSnapshot.uploadedAt.getTime() > rawBlob.uploadedAt.getTime()) {
-          targetPathname = latestSnapshot.pathname;
-        }
-      }
-
-      const text = await readBlobText(targetPathname);
-      if (text) {
-        return JSON.parse(text) as T;
-      }
+      const data = await readBlobJson<T>(pathname);
+      if (data !== null) return data;
     } catch (error) {
       if (isVercelRuntime) throw error;
-      console.warn(`Falling back to local ${pathname}:`, error);
+      console.warn(`Blob read failed for ${pathname}, falling back to local:`, error);
     }
   }
+
   return readLocalJson(localFile, fallback);
 }
 
 export async function writeDurableJson<T>(pathname: string, localFile: string, data: T) {
   if (hasBlobStorage()) {
-    // Write directly to the main path (Strong Consistency)
-    await put(pathname, `${JSON.stringify(data, null, 2)}\n`, {
+    // Overwrite the single canonical file. cacheControlMaxAge minimum is 60s per Vercel docs,
+    // but we bypass the CDN cache on reads using direct auth-header fetches anyway.
+    await put(pathname, JSON.stringify(data, null, 2), {
       access: "private",
       allowOverwrite: true,
       contentType: "application/json",
-      cacheControlMaxAge: 0
+      cacheControlMaxAge: 60,
     });
 
-    // Cleanup old snapshots
+    // Cleanup any old snapshot-style files that previous versions left behind
     try {
-      const listed = await list({ prefix: `${versionPrefix(pathname)}/`, limit: 1000 });
-      const sorted = listed.blobs
-        .filter((blob) => blob.pathname.endsWith(".json"));
-      
-      const toDelete = sorted.map((b) => b.url);
+      const prefix = pathname.replace(/\.json$/i, "") + "/";
+      const listed = await list({ prefix, limit: 1000 });
+      const toDelete = listed.blobs.map((b) => b.url);
       if (toDelete.length > 0) {
         await del(toDelete);
       }
-    } catch (error) {
-      console.warn("Failed to cleanup old blobs:", error);
+    } catch (cleanupErr) {
+      console.warn("Blob snapshot cleanup failed (non-fatal):", cleanupErr);
     }
 
     if (!isVercelRuntime) {
@@ -109,7 +99,9 @@ export async function writeDurableJson<T>(pathname: string, localFile: string, d
   }
 
   if (isVercelRuntime) {
-    throw new Error("Durable storage is not configured. Add a Vercel Blob store and redeploy.");
+    throw new Error(
+      "Durable storage is not configured. Add a Vercel Blob store and redeploy."
+    );
   }
 
   await writeLocalJson(localFile, data);
@@ -123,7 +115,7 @@ export async function putPublicBlob(pathname: string, body: Buffer, contentType:
     addRandomSuffix: false,
     allowOverwrite: false,
     contentType,
-    cacheControlMaxAge: 60 * 60 * 24 * 365
+    cacheControlMaxAge: 60 * 60 * 24 * 365,
   });
 
   return blob.url;
