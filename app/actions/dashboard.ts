@@ -137,8 +137,7 @@ function cleanString(value: FormDataEntryValue | null) {
 }
 
 function refreshPublicPages() {
-  revalidatePath("/");
-  revalidatePath("/zigizega");
+  revalidatePath("/", "layout");
 }
 
 export async function addEventCard(formData: FormData) {

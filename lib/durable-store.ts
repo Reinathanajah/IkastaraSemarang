@@ -70,6 +70,22 @@ export async function writeDurableJson<T>(pathname: string, localFile: string, d
       cacheControlMaxAge: 60
     });
 
+    try {
+      const listed = await list({ prefix: `${versionPrefix(pathname)}/`, limit: 1000 });
+      const sorted = listed.blobs
+        .filter((blob) => blob.pathname.endsWith(".json"))
+        .sort((a, b) => b.uploadedAt.getTime() - a.uploadedAt.getTime());
+      
+      if (sorted.length > 3) {
+        const toDelete = sorted.slice(3).map((b) => b.url);
+        if (toDelete.length > 0) {
+          await del(toDelete);
+        }
+      }
+    } catch (error) {
+      console.warn("Failed to cleanup old blobs:", error);
+    }
+
     if (!isVercelRuntime) {
       await writeLocalJson(localFile, data);
     }
