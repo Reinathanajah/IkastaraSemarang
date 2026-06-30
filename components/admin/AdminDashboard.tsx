@@ -163,19 +163,25 @@ export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps
   const currentRealMonth = new Date().getMonth() + 1;
   const currentRealDate = new Date().getDate();
 
-  const [formYear, setFormYear] = useState(cashflowData.year);
-  const [formMonth, setFormMonth] = useState(cashflowData.month);
+  const [formYear, setFormYear] = useState(currentYear);
+  const [formMonth, setFormMonth] = useState(currentRealMonth);
   const [formDate, setFormDate] = useState(currentRealDate);
 
+  // For past years: all 12 months; for current year: Jan→current month
+  const maxMonth = formYear === currentYear ? currentRealMonth : 12;
+  const monthOptions = Array.from({ length: maxMonth }, (_, i) => i + 1);
+
+  // For current year+month: days 1→today; otherwise all days in month
   const daysInSelectedMonth = new Date(formYear, formMonth, 0).getDate();
-  // Show all days 1→today for current month; all days for future months
   const endDay = (formYear === currentYear && formMonth === currentRealMonth)
     ? currentRealDate
     : daysInSelectedMonth;
-  const validDays = Array.from({length: endDay}, (_, i) => i + 1);
+  const validDays = Array.from({ length: endDay }, (_, i) => i + 1);
+
+  // Year options: 2018 → current year
+  const yearOptions = Array.from({ length: currentYear - 2018 + 1 }, (_, i) => 2018 + i).reverse();
 
   const dayName = new Date(formYear, formMonth - 1, formDate).toLocaleDateString('en-US', { weekday: 'long' });
-  const monthOptions = Array.from({ length: 12 - cashflowData.month + 1 }, (_, i) => cashflowData.month + i);
 
   function runAction(action: (formData: FormData) => Promise<ActionResult>) {
     return (formData: FormData) => {
@@ -438,7 +444,28 @@ export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block">
                   <span className="mb-1 block text-sm font-bold text-black/70">Year</span>
-                  <input type="number" name="year" value={formYear} readOnly className="h-14 w-full rounded-2xl border border-black/15 bg-black/5 px-4 text-base text-black/50 outline-none" />
+                  <select
+                    name="year"
+                    value={formYear}
+                    onChange={e => {
+                      const newYear = Number(e.target.value);
+                      setFormYear(newYear);
+                      // Cap month to current month if switching to current year
+                      const newMaxMonth = newYear === currentYear ? currentRealMonth : 12;
+                      const clampedMonth = Math.min(formMonth, newMaxMonth);
+                      if (clampedMonth !== formMonth) setFormMonth(clampedMonth);
+                      // Cap date
+                      const newMonthDays = new Date(newYear, clampedMonth, 0).getDate();
+                      const newEnd = (newYear === currentYear && clampedMonth === currentRealMonth)
+                        ? currentRealDate : newMonthDays;
+                      if (formDate > newEnd) setFormDate(1);
+                    }}
+                    className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-center text-black shadow-inner outline-none transition focus:border-black focus:bg-white appearance-none bg-none cursor-pointer"
+                  >
+                    {yearOptions.map(y => (
+                      <option key={y} value={y}>{y}</option>
+                    ))}
+                  </select>
                 </label>
                 <label className="block">
                   <span className="mb-1 block text-sm font-bold text-black/70">Month</span>
@@ -448,7 +475,6 @@ export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps
                     onChange={e => {
                       const newMonth = Number(e.target.value);
                       setFormMonth(newMonth);
-                      // Reset date to 1 if current formDate is out of range for new month
                       const newMonthDays = new Date(formYear, newMonth, 0).getDate();
                       const newEnd = (formYear === currentYear && newMonth === currentRealMonth)
                         ? currentRealDate : newMonthDays;
