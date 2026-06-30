@@ -1,6 +1,6 @@
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
-import { head, put, del } from "@vercel/blob";
+import { get, put, del, list } from "@vercel/blob";
 import { unstable_noStore as noStore } from "next/cache";
 
 const isVercelRuntime = Boolean(process.env.VERCEL);
@@ -25,25 +25,49 @@ async function writeLocalJson<T>(filePath: string, data: T) {
   await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
+function versionPrefix(pathname: string) {
+  return pathname.replace(/\.json$/i, "");
+}
+
 /**
- * Read from blob storage using O(1) head() and fetch().
- * Appends a timestamp query to guarantee bypassing CDN/Next.js caches.
+ * Read from blob storage using extremely fast listing.
+ * We strictly maintain only 1 versioned file to avoid list() bloat.
  */
 async function readBlobJson<T>(pathname: string): Promise<T | null> {
+  const prefix = versionPrefix(pathname) + "/";
   try {
-    const meta = await head(pathname);
-    if (!meta || !meta.downloadUrl) return null;
+    // Fast list: only grab up to 5 items (should normally be 1)
+    const listed = await list({ prefix, limit: 5 });
+    if (listed.blobs.length > 0) {
+      // Find the newest
+      const newest = listed.blobs
+        .filter((b) => b.pathname.endsWith(".json"))
+        .sort((a, b) => b.uploadedAt.getTime() - a.uploadedAt.getTime())[0];
 
-    const url = new URL(meta.downloadUrl);
-    url.searchParams.set("t", Date.now().toString());
-
-    const res = await fetch(url.toString(), { cache: "no-store" });
-    if (!res.ok) return null;
-
-    return (await res.json()) as T;
+      if (newest) {
+        const result = await get(newest.pathname, { access: "private" });
+        if (result && result.statusCode === 200 && result.stream) {
+          const text = await new Response(result.stream).text();
+          if (text) return JSON.parse(text) as T;
+        }
+      }
+    }
   } catch {
-    return null;
+    // ignore list errors
   }
+
+  // Fallback to legacy path if no versioned file exists
+  try {
+    const result = await get(pathname, { access: "private" });
+    if (result && result.statusCode === 200 && result.stream) {
+      const text = await new Response(result.stream).text();
+      if (text) return JSON.parse(text) as T;
+    }
+  } catch {
+    // ignore
+  }
+
+  return null;
 }
 
 export async function readDurableJson<T>(
@@ -67,7 +91,8 @@ export async function readDurableJson<T>(
 }
 
 /**
- * Write to blob storage in O(1) time by overwriting the same path.
+ * Write to a UNIQUE path to bypass the 60s CDN cache on overwrites.
+ * Then immediately aggressively delete ALL older versions so list() stays O(1).
  */
 export async function writeDurableJson<T>(
   pathname: string,
@@ -75,12 +100,34 @@ export async function writeDurableJson<T>(
   data: T
 ) {
   if (hasBlobStorage()) {
-    await put(pathname, JSON.stringify(data, null, 2), {
+    const prefix = versionPrefix(pathname);
+    const newVersionPath = `${prefix}/${Date.now()}.json`;
+
+    // 1. Write the fresh new version
+    await put(newVersionPath, JSON.stringify(data, null, 2), {
       access: "private",
       addRandomSuffix: false,
-      allowOverwrite: true,
+      allowOverwrite: false,
       contentType: "application/json",
     });
+
+    // 2. Aggressively clean up older versions and legacy file
+    try {
+      // Small limit since we clean up every time; max 10 to catch stragglers
+      const listed = await list({ prefix: `${prefix}/`, limit: 10 });
+      const toDelete = listed.blobs
+        .filter((b) => b.pathname !== newVersionPath)
+        .map((b) => b.url);
+      
+      // Also delete the legacy file if it exists to keep things clean
+      toDelete.push(pathname);
+
+      if (toDelete.length > 0) {
+        await del(toDelete);
+      }
+    } catch (cleanupErr) {
+      console.warn("Blob cleanup error (non-fatal):", cleanupErr);
+    }
 
     if (!isVercelRuntime) {
       await writeLocalJson(localFile, data);
