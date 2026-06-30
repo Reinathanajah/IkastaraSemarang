@@ -168,11 +168,11 @@ export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps
   const [formDate, setFormDate] = useState(currentRealDate);
 
   const daysInSelectedMonth = new Date(formYear, formMonth, 0).getDate();
-  let startDay = 1;
-  if (formYear === currentYear && formMonth === currentRealMonth) {
-    startDay = currentRealDate;
-  }
-  const validDays = Array.from({length: daysInSelectedMonth - startDay + 1}, (_, i) => startDay + i);
+  // Show all days 1→today for current month; all days for future months
+  const endDay = (formYear === currentYear && formMonth === currentRealMonth)
+    ? currentRealDate
+    : daysInSelectedMonth;
+  const validDays = Array.from({length: endDay}, (_, i) => i + 1);
 
   const dayName = new Date(formYear, formMonth - 1, formDate).toLocaleDateString('en-US', { weekday: 'long' });
   const monthOptions = Array.from({ length: 12 - cashflowData.month + 1 }, (_, i) => cashflowData.month + i);
@@ -445,7 +445,15 @@ export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps
                   <select 
                     name="month" 
                     value={formMonth} 
-                    onChange={e => setFormMonth(Number(e.target.value))}
+                    onChange={e => {
+                      const newMonth = Number(e.target.value);
+                      setFormMonth(newMonth);
+                      // Reset date to 1 if current formDate is out of range for new month
+                      const newMonthDays = new Date(formYear, newMonth, 0).getDate();
+                      const newEnd = (formYear === currentYear && newMonth === currentRealMonth)
+                        ? currentRealDate : newMonthDays;
+                      if (formDate > newEnd) setFormDate(1);
+                    }}
                     className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-center text-black shadow-inner outline-none transition focus:border-black focus:bg-white appearance-none bg-none cursor-pointer"
                   >
                     {monthOptions.map(m => (
