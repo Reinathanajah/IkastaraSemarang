@@ -143,6 +143,7 @@ function DragDropInput({ name, label, accept, multiple = false }: { name: string
 type AdminDashboardProps = {
   eventsData: EventsData;
   cashflowData: CashflowData;
+  blobConfigured: boolean;
 };
 
 function dateInputValue(value?: string) {
@@ -152,7 +153,7 @@ function dateInputValue(value?: string) {
   return date.toISOString().slice(0, 10);
 }
 
-export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps) {
+export function AdminDashboard({ eventsData, cashflowData, blobConfigured }: AdminDashboardProps) {
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
@@ -211,6 +212,25 @@ export function AdminDashboard({ eventsData, cashflowData }: AdminDashboardProps
     <div className="min-h-screen bg-[#FDF9F1] font-[Arial,sans-serif] relative overflow-hidden">
       <TextPatternBackground />
       <AdminHeader />
+      {!blobConfigured && (
+        <div className="relative z-50 mx-4 mt-4 rounded-2xl border-2 border-red-500 bg-red-50 p-5 shadow-xl">
+          <div className="flex items-start gap-3">
+            <span className="text-2xl">🚨</span>
+            <div>
+              <p className="font-[Arial,sans-serif] text-base font-bold text-red-700">BLOB STORAGE NOT CONFIGURED — Data Will NOT Persist!</p>
+              <p className="mt-1 font-[Arial,sans-serif] text-sm text-red-600">Any changes you make will be lost on the next page load. To fix this:</p>
+              <ol className="mt-2 list-decimal pl-5 font-[Arial,sans-serif] text-sm text-red-600 space-y-1">
+                <li>Go to <strong>Vercel Dashboard → Storage → your Blob store</strong></li>
+                <li>Click the <strong>.env.local</strong> tab</li>
+                <li>Copy the <strong>BLOB_READ_WRITE_TOKEN</strong> value</li>
+                <li>Go to your <strong>Project → Settings → Environment Variables</strong></li>
+                <li>Add <strong>BLOB_READ_WRITE_TOKEN</strong> with that value for all environments</li>
+                <li><strong>Redeploy</strong> the project</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      )}
       <main className="mx-auto max-w-7xl p-6 sm:p-12 relative z-10">
         <h1 className="mb-12 font-[Arial,sans-serif] text-5xl font-extrabold tracking-tight text-black sm:text-6xl text-center pt-8">
           Management Dashboard
