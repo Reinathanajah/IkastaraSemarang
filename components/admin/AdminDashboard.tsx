@@ -3,7 +3,7 @@
 import { useState, useTransition, useRef, useEffect } from "react";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { addEventCard, updateEventCard, deleteEventCard, deleteEventImage, upsertCashflowTransaction, deleteCashflowTransaction } from "@/app/actions/dashboard";
+import { addEventCard, updateEventCard, deleteEventCard, deleteEventImage, upsertCashflowTransaction, deleteCashflowTransaction, updateCashflowMeta } from "@/app/actions/dashboard";
 import { logoutAdmin } from "@/app/actions/auth";
 import type { CashflowData, EventsData, EventCard } from "@/lib/types";
 import { AdminHeader } from "./AdminHeader";
@@ -459,6 +459,55 @@ export function AdminDashboard({ eventsData, cashflowData, blobConfigured }: Adm
             <p className="mt-4 font-[Arial,sans-serif] text-sm leading-6 text-black/60">
               Add or edit daily transaction entries for the Monthly Cash calendar.
             </p>
+
+            {/* Meta: displayed month/year/startingBalance */}
+            <form action={runAction(updateCashflowMeta)} className="mt-6 space-y-3 font-[Arial,sans-serif] border border-black/10 rounded-2xl p-4 bg-white/40">
+              <p className="text-xs font-bold text-black/50 uppercase tracking-widest">Homepage Calendar Settings</p>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <label className="block">
+                  <span className="mb-1 block text-xs font-bold text-black/60">Displayed Year</span>
+                  <select
+                    name="year"
+                    defaultValue={cashflowData.year}
+                    className="h-12 w-full rounded-2xl border border-black/15 bg-white/70 px-3 text-sm text-center text-black shadow-inner outline-none transition focus:border-black focus:bg-white appearance-none cursor-pointer"
+                  >
+                    {Array.from({ length: new Date().getFullYear() - 2018 + 1 }, (_, i) => 2018 + i).reverse().map(y => (
+                      <option key={y} value={y}>{y}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-bold text-black/60">Displayed Month</span>
+                  <select
+                    name="month"
+                    defaultValue={cashflowData.month}
+                    className="h-12 w-full rounded-2xl border border-black/15 bg-white/70 px-3 text-sm text-center text-black shadow-inner outline-none transition focus:border-black focus:bg-white appearance-none cursor-pointer"
+                  >
+                    {Array.from({ length: 12 }, (_, i) => i + 1).map(m => (
+                      <option key={m} value={m}>{new Date(2000, m - 1).toLocaleString('en-US', { month: 'long' })}</option>
+                    ))}
+                  </select>
+                </label>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-bold text-black/60">Starting Balance (Rp)</span>
+                  <input
+                    name="startingBalance"
+                    type="number"
+                    defaultValue={cashflowData.startingBalance}
+                    className="h-12 w-full rounded-2xl border border-black/15 bg-white/70 px-3 text-sm text-black shadow-inner outline-none transition focus:border-black focus:bg-white"
+                  />
+                </label>
+              </div>
+              <div className="flex justify-end">
+                <button
+                  type="submit"
+                  disabled={pending}
+                  className="font-[Arial,sans-serif] text-xs font-bold text-blue-600 bg-transparent hover:opacity-60 transition-opacity disabled:opacity-50 disabled:cursor-wait"
+                >
+                  {pending ? "Saving..." : "Update Calendar Settings"}
+                </button>
+              </div>
+            </form>
 
             <form action={runAction(upsertCashflowTransaction)} className="mt-8 space-y-4 font-[Arial,sans-serif]">
               <div className="grid gap-4 sm:grid-cols-2">

@@ -35,15 +35,7 @@ function TypewriterText({ text, delay = 0, className = "" }: { text: string; del
 }
 
 export function AditSection() {
-  const [isAdit1, setIsAdit1] = useState(true);
   const [isRevealed, setIsRevealed] = useState(false);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIsAdit1((prev) => !prev);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <section 
@@ -114,13 +106,13 @@ export function AditSection() {
       {/* Upper Layer Adit Image kept intact with bottom, moved down 25% */}
       <div className="absolute bottom-0 z-20 w-full flex justify-center pointer-events-none translate-y-[25%]">
         <img
-          src={isAdit1 ? "/assets/images/local/adit.webp" : "/assets/images/local/adit2.webp"}
+          src="/assets/images/local/adit2.webp"
           alt="Adit"
           width={1084}
           height={992}
           loading="lazy"
           decoding="async"
-          className="h-[400px] sm:h-[550px] md:h-[650px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300"
+          className="h-[400px] sm:h-[550px] md:h-[650px] object-contain drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
         />
       </div>
 

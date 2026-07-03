@@ -25,7 +25,7 @@ async function writeLocalJson<T>(filePath: string, data: T) {
   await writeFile(filePath, `${JSON.stringify(data, null, 2)}\n`, "utf8");
 }
 
-function versionPrefix(pathname: string) {
+function versionedJsonPath(pathname: string) {
   return pathname.replace(/\.json$/i, "");
 }
 
@@ -34,7 +34,7 @@ function versionPrefix(pathname: string) {
  * We strictly maintain only 1 versioned file to avoid list() bloat.
  */
 async function readBlobJson<T>(pathname: string): Promise<T | null> {
-  const prefix = versionPrefix(pathname) + "/";
+  const prefix = versionedJsonPath(pathname) + "/";
   try {
     // Fast list: only grab up to 5 items (should normally be 1)
     const listed = await list({ prefix, limit: 5 });
@@ -100,7 +100,7 @@ export async function writeDurableJson<T>(
   data: T
 ) {
   if (hasBlobStorage()) {
-    const prefix = versionPrefix(pathname);
+    const prefix = versionedJsonPath(pathname);
     const newVersionPath = `${prefix}/${Date.now()}.json`;
 
     // 1. Write the fresh new version

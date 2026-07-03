@@ -18,7 +18,8 @@ type HeatmapCalendarProps = {
 };
 
 const formatCurrency = (val: number) => {
-  return `Rp ${val.toLocaleString('id-ID')},00-`;
+  const abs = Math.abs(val);
+  return `Rp ${abs.toLocaleString('id-ID')}`;
 };
 
 const cashflowDateKey = (year: number, month: number, day: number) => {
@@ -72,25 +73,25 @@ export function HeatmapCalendar({
       setDisplayBalance(0);
     }
     setSelectedDateStr(`${MONTHS[month]} ${day}, ${year}`);
-    
-    if (year === targetYear && month === targetMonthIndex) {
-      let balance = startingBalance;
-      for (let i = 1; i <= day; i++) {
-        const transaction = transactions[cashflowDateKey(year, month + 1, i)] || transactions[String(i)];
-        if (transaction) {
-          balance += transaction.amount;
-        }
+
+    // Compute cumulative balance for the currently-viewed month.
+    // If viewing the target month, start from startingBalance.
+    // For any other month, accumulate from all transactions in that month.
+    const isTargetMonth = year === targetYear && month === targetMonthIndex;
+    let balance = isTargetMonth ? startingBalance : 0;
+
+    for (let i = 1; i <= day; i++) {
+      const transaction = transactions[cashflowDateKey(year, month + 1, i)];
+      if (transaction) {
+        balance += transaction.amount;
       }
-      setTargetBalance(balance);
-      
-      const selectedTransaction = transactions[cashflowDateKey(year, month + 1, day)] || transactions[String(day)];
-      if (selectedTransaction) {
-        setSelectedDayDesc(selectedTransaction.desc + ".");
-      } else {
-        setSelectedDayDesc("nothing happen.");
-      }
+    }
+    setTargetBalance(balance);
+
+    const selectedTransaction = transactions[cashflowDateKey(year, month + 1, day)];
+    if (selectedTransaction) {
+      setSelectedDayDesc(selectedTransaction.desc + ".");
     } else {
-      setTargetBalance(0);
       setSelectedDayDesc("nothing happen.");
     }
   };
@@ -136,11 +137,9 @@ export function HeatmapCalendar({
 
   // Update default balance when switching months without clicking a day
   useEffect(() => {
-    if (year === targetYear && month === targetMonthIndex) {
-      setTargetBalance(startingBalance);
-    } else {
-      setTargetBalance(0);
-    }
+    // Reset to startingBalance only when on the target month; 0 for other months
+    setTargetBalance(year === targetYear && month === targetMonthIndex ? startingBalance : 0);
+    setDisplayBalance(year === targetYear && month === targetMonthIndex ? startingBalance : 0);
     setSelectedDateStr(null);
     setSelectedDayDesc("");
   }, [month, year, startingBalance, targetMonthIndex, targetYear]);
@@ -209,9 +208,10 @@ export function HeatmapCalendar({
         <div className="grid grid-cols-7 gap-1.5 sm:gap-4 flex-grow content-start">
           {gridCells.map((cell, idx) => {
             let bgColorClass = "bg-neutral-400/40"; // Default grey
-            
-            if (cell !== null && year === targetYear && month === targetMonthIndex) {
-              const transaction = transactions[cashflowDateKey(year, month + 1, cell)] || transactions[String(cell)];
+
+            // Show transaction colors for ANY month that has data, not just targetMonth.
+            if (cell !== null) {
+              const transaction = transactions[cashflowDateKey(year, month + 1, cell)];
               if (transaction) {
                 if (transaction.amount > 0) bgColorClass = "bg-green-500/80 shadow-[0_0_10px_rgba(34,197,94,0.5)]";
                 else if (transaction.amount < 0) bgColorClass = "bg-red-500/80 shadow-[0_0_10px_rgba(239,68,68,0.5)]";

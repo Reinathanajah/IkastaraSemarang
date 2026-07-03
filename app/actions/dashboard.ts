@@ -367,6 +367,11 @@ export async function upsertCashflowTransaction(formData: FormData) {
   }
   
   data.transactions[dateKey] = { amount, desc };
+
+  // Keep data.year and data.month in sync with the transaction being added/edited
+  // so the homepage calendar always shows the correct month.
+  data.year = year;
+  data.month = month;
   
   const dateObj = new Date(year, month - 1, date);
   const formattedDate = dateObj.toLocaleString('en-US', { day: '2-digit', month: 'short' });
@@ -389,6 +394,43 @@ export async function upsertCashflowTransaction(formData: FormData) {
     ok: true,
     message: ""
   };
+}
+
+export async function updateCashflowMeta(formData: FormData) {
+  const admin = await requireAdmin();
+  if (!admin.ok) return admin;
+
+  const year = Number(formData.get("year"));
+  const month = Number(formData.get("month"));
+  const startingBalance = Number(formData.get("startingBalance"));
+
+  if (
+    !Number.isInteger(year) || year < 2018 || year > 2100 ||
+    !Number.isInteger(month) || month < 1 || month > 12 ||
+    !Number.isFinite(startingBalance)
+  ) {
+    return { ok: false, message: "Data meta tidak valid." };
+  }
+
+  const data = await readCashflowData();
+  data.year = year;
+  data.month = month;
+  data.startingBalance = startingBalance;
+
+  try {
+    await writeCashflowData(data);
+    await logActivity({
+      type: "cash",
+      entityName: `${year}-${String(month).padStart(2, "0")}`,
+      action: "diperbarui",
+      details: `Saldo awal: Rp ${startingBalance.toLocaleString("id-ID")}`
+    });
+  } catch (error) {
+    return persistenceError(error);
+  }
+
+  refreshPublicPages();
+  return { ok: true, message: "Meta kas diperbarui." };
 }
 
 export async function deleteCashflowTransaction(formData: FormData) {
