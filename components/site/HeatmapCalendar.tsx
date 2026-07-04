@@ -158,122 +158,127 @@ export function HeatmapCalendar({
   return (
     <div className="relative z-10 w-full flex-1 px-4 sm:px-6 md:px-10 flex flex-row items-end justify-between pb-6 md:pb-10 gap-4">
       
-      {/* Left half: calendar column — shrink-0 prevents Rp image from squishing it */}
-      <div className="w-1/2 shrink-0 flex flex-col items-stretch z-30 self-end pb-4 gap-4">
+      {/* Left half: calendar column */}
+      <div className="w-1/2 shrink-0 flex flex-col items-center md:items-start z-30 self-end pb-4 md:pl-8 lg:pl-16">
+        
+        {/* Inner wrapper to shrink the calendar to 60% of the column width */}
+        <div className="w-full max-w-[240px] sm:max-w-[300px] md:max-w-[360px] flex flex-col gap-3 sm:gap-4">
           
-        {/* Balance / date header */}
-        <div className="w-full flex flex-col items-start justify-center">
-          {selectedDateStr && (
-            <div className="text-white/80 text-xs sm:text-sm font-medium mb-0.5">
-              {selectedDateStr}
-            </div>
-          )}
-          <div 
-            className={`text-2xl sm:text-3xl md:text-4xl tracking-tight tabular-nums transition-colors duration-150 drop-shadow-lg font-bold ${
-              !selectedDateStr ? 'text-white/60 font-medium' :
-              colorState === 'green' ? 'text-green-400' : 
-              colorState === 'red' ? 'text-red-400' : 
-              'text-white'
-            }`}
-            style={{ fontFamily: '"Inter", "SF Pro Display", -apple-system, sans-serif' }}
-          >
-            {selectedDateStr ? formatCurrency(Math.round(displayBalance)) : "Select the Date"}
-          </div>
-          <div className="w-full h-px bg-white/20 mt-2" />
-        </div>
-
-        {/* Calendar Box — fills full width of left column */}
-        <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl sm:rounded-3xl p-3 sm:p-5 md:p-6 flex flex-col shadow-2xl">
-          
-          {/* Month/Year Header */}
-          <div className="flex items-center justify-between mb-3 sm:mb-5 text-white">
-            <button 
-              onClick={prevMonth} 
-              className="text-xl sm:text-2xl font-light hover:text-yellow-400 transition px-1"
-              aria-label="Previous Month"
-            >
-              &lt;
-            </button>
-            <div 
-              className="text-base sm:text-xl md:text-2xl tracking-wide font-bold"
-              style={{ fontFamily: 'Arial, sans-serif' }}
-            >
-              {MONTHS[month]} {year}
-            </div>
-            <button 
-              onClick={nextMonth} 
-              className="text-xl sm:text-2xl font-light hover:text-yellow-400 transition px-1"
-              aria-label="Next Month"
-            >
-              &gt;
-            </button>
-          </div>
-
-          {/* Day-of-week labels */}
-          <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-1 sm:mb-3">
-            {DAYS.map((day, idx) => (
-              <div key={idx} className="text-center text-[10px] sm:text-sm font-semibold text-white/60">
-                {day}
+          {/* Balance / date header */}
+          <div className="w-full flex flex-col items-start justify-center">
+            {selectedDateStr && (
+              <div className="text-white/80 text-[10px] sm:text-xs font-medium mb-0.5">
+                {selectedDateStr}
               </div>
-            ))}
+            )}
+            <div 
+              className={`text-xl sm:text-2xl md:text-3xl tracking-tight tabular-nums transition-colors duration-150 drop-shadow-lg font-bold ${
+                !selectedDateStr ? 'text-white/60 font-medium' :
+                colorState === 'green' ? 'text-green-400' : 
+                colorState === 'red' ? 'text-red-400' : 
+                'text-white'
+              }`}
+              style={{ fontFamily: '"Inter", "SF Pro Display", -apple-system, sans-serif' }}
+            >
+              {selectedDateStr ? formatCurrency(Math.round(displayBalance)) : "Select the Date"}
+            </div>
+            <div className="w-full h-px bg-white/20 mt-1 sm:mt-2" />
           </div>
 
-          {/* Calendar Grid */}
-          <div className="grid grid-cols-7 gap-1 sm:gap-2 md:gap-3 content-start">
-            {gridCells.map((cell, idx) => {
-              let bgColorClass = "bg-white/20";
-
-              if (cell !== null) {
-                const transaction = transactions[cashflowDateKey(year, month + 1, cell)];
-                if (transaction) {
-                  if (transaction.amount > 0) bgColorClass = "bg-green-500/80 shadow-[0_0_10px_rgba(34,197,94,0.5)]";
-                  else if (transaction.amount < 0) bgColorClass = "bg-red-500/80 shadow-[0_0_10px_rgba(239,68,68,0.5)]";
-                }
-              }
-
-              return (
-                <div key={idx} className="aspect-square flex items-center justify-center">
-                  {cell !== null && (
-                    <div 
-                      onClick={() => handleDayClick(cell)}
-                      className={`w-full h-full rounded-lg sm:rounded-xl border border-white/10 transition-transform duration-200 hover:scale-110 cursor-pointer ${bgColorClass}`}
-                      title={`Day ${cell}`}
-                    />
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-        </div>
-
-        {/* Description Box */}
-        <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3 sm:p-4 shadow-2xl flex flex-col items-center justify-center min-h-[70px]">
-          {selectedDayDesc ? (
-            <>
+          {/* Calendar Box */}
+          <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 flex flex-col shadow-2xl">
+            
+            {/* Month/Year Header */}
+            <div className="flex items-center justify-between mb-2 sm:mb-4 text-white">
+              <button 
+                onClick={prevMonth} 
+                className="text-lg sm:text-xl font-light hover:text-yellow-400 transition px-1"
+                aria-label="Previous Month"
+              >
+                &lt;
+              </button>
               <div 
-                className="text-center text-white/80 text-xs sm:text-sm mb-1 leading-relaxed italic"
+                className="text-sm sm:text-lg md:text-xl tracking-wide font-bold"
                 style={{ fontFamily: 'Arial, sans-serif' }}
               >
-                {selectedDayDesc}
+                {MONTHS[month]} {year}
               </div>
-              {selectedTx && (
-                <div 
-                  className={`text-center text-sm sm:text-base font-bold tracking-wide mt-0.5 ${
-                    selectedTx.amount < 0 ? 'text-orange-400' : 'text-green-400'
-                  }`}
-                >
-                  {selectedTx.amount < 0 
-                    ? `- Rp ${Math.abs(selectedTx.amount).toLocaleString('id-ID')}` 
-                    : `+ Rp ${selectedTx.amount.toLocaleString('id-ID')}`}
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="text-center text-white/40 text-xs sm:text-sm italic">
-              Select a date to see details
+              <button 
+                onClick={nextMonth} 
+                className="text-lg sm:text-xl font-light hover:text-yellow-400 transition px-1"
+                aria-label="Next Month"
+              >
+                &gt;
+              </button>
             </div>
-          )}
+
+            {/* Day-of-week labels */}
+            <div className="grid grid-cols-7 gap-1 sm:gap-1.5 mb-1 sm:mb-2">
+              {DAYS.map((day, idx) => (
+                <div key={idx} className="text-center text-[9px] sm:text-xs font-semibold text-white/60">
+                  {day}
+                </div>
+              ))}
+            </div>
+
+            {/* Calendar Grid */}
+            <div className="grid grid-cols-7 gap-1 sm:gap-1.5 md:gap-2 content-start">
+              {gridCells.map((cell, idx) => {
+                let bgColorClass = "bg-white/20";
+
+                if (cell !== null) {
+                  const transaction = transactions[cashflowDateKey(year, month + 1, cell)];
+                  if (transaction) {
+                    if (transaction.amount > 0) bgColorClass = "bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.5)]";
+                    else if (transaction.amount < 0) bgColorClass = "bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.5)]";
+                  }
+                }
+
+                return (
+                  <div key={idx} className="aspect-square flex items-center justify-center">
+                    {cell !== null && (
+                      <div 
+                        onClick={() => handleDayClick(cell)}
+                        className={`w-full h-full rounded-md sm:rounded-lg border border-white/10 transition-transform duration-200 hover:scale-110 cursor-pointer ${bgColorClass}`}
+                        title={`Day ${cell}`}
+                      />
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+          </div>
+
+          {/* Description Box */}
+          <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-2xl flex flex-col items-center justify-center min-h-[60px]">
+            {selectedDayDesc ? (
+              <>
+                <div 
+                  className="text-center text-white/80 text-[10px] sm:text-xs mb-0.5 leading-relaxed italic"
+                  style={{ fontFamily: 'Arial, sans-serif' }}
+                >
+                  {selectedDayDesc}
+                </div>
+                {selectedTx && (
+                  <div 
+                    className={`text-center text-xs sm:text-sm font-bold tracking-wide mt-0.5 ${
+                      selectedTx.amount < 0 ? 'text-orange-400' : 'text-green-400'
+                    }`}
+                  >
+                    {selectedTx.amount < 0 
+                      ? `- Rp ${Math.abs(selectedTx.amount).toLocaleString('id-ID')}` 
+                      : `+ Rp ${selectedTx.amount.toLocaleString('id-ID')}`}
+                  </div>
+                )}
+              </>
+            ) : (
+              <div className="text-center text-white/40 text-[10px] sm:text-xs italic">
+                Select a date to see details
+              </div>
+            )}
+          </div>
+          
         </div>
       </div>
 
