@@ -156,138 +156,130 @@ export function HeatmapCalendar({
   }, [month, year, startingBalance, targetMonthIndex, targetYear, transactions]);
 
   return (
-    <div className="relative z-10 w-full max-w-7xl px-3 sm:px-5 mx-auto flex flex-col md:flex-row items-center md:items-end justify-between flex-grow pb-10 md:pb-0 h-auto gap-8 md:gap-0">
+    <div className="relative z-10 w-full px-3 sm:px-6 md:px-10 mx-auto flex flex-col md:flex-row items-start justify-between flex-grow pb-10 md:pb-0 h-auto gap-8 md:gap-6">
       
-      {/* Left half side (Heatmap Calendar + Description Box) */}
-      <div className="w-full md:w-1/2 flex justify-center md:justify-start items-center relative h-full">
-        <div className="w-full max-w-sm sm:max-w-lg md:max-w-xl flex flex-col items-center justify-start z-30 md:pl-4">
+      {/* Left half: big calendar fills the whole left column */}
+      <div className="w-full md:w-1/2 flex flex-col items-stretch z-30 h-full">
           
-          {/* Top Section (Line, Select Date, Balance) */}
-          <div className="w-full mb-4 sm:mb-8 flex flex-col items-center justify-center min-h-[58px] sm:min-h-[70px]">
-            {selectedDateStr && (
-              <div className="text-white/80 text-xs sm:text-sm font-medium mb-1">
-                {selectedDateStr}
-              </div>
-            )}
-            <div 
-              className={`text-xl sm:text-4xl tracking-tight tabular-nums transition-colors duration-150 drop-shadow-lg ${
-                !selectedDateStr ? 'text-white/80 font-medium' :
-                colorState === 'green' ? 'text-green-400 font-bold' : 
-                colorState === 'red' ? 'text-red-400 font-bold' : 
-                'text-white font-bold'
-              }`}
-              style={{ fontFamily: '"Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
+        {/* Balance / date header */}
+        <div className="w-full mb-4 sm:mb-6 flex flex-col items-start justify-center min-h-[58px] sm:min-h-[80px]">
+          {selectedDateStr && (
+            <div className="text-white/80 text-sm sm:text-base font-medium mb-1">
+              {selectedDateStr}
+            </div>
+          )}
+          <div 
+            className={`text-3xl sm:text-5xl md:text-6xl tracking-tight tabular-nums transition-colors duration-150 drop-shadow-lg ${
+              !selectedDateStr ? 'text-white/80 font-medium' :
+              colorState === 'green' ? 'text-green-400 font-bold' : 
+              colorState === 'red' ? 'text-red-400 font-bold' : 
+              'text-white font-bold'
+            }`}
+            style={{ fontFamily: '"Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' }}
+          >
+            {selectedDateStr ? formatCurrency(Math.round(displayBalance)) : "Select the Date"}
+          </div>
+          <div className="w-full h-px bg-white/20 mt-4" />
+        </div>
+
+        {/* Calendar Box — fills all available width */}
+        <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl sm:rounded-3xl p-4 sm:p-8 md:p-10 flex flex-col shadow-2xl">
+          
+          {/* Month/Year Header */}
+          <div className="flex items-center justify-between mb-4 sm:mb-8 text-white">
+            <button 
+              onClick={prevMonth} 
+              className="text-2xl sm:text-3xl font-light hover:text-yellow-400 transition px-2"
+              aria-label="Previous Month"
             >
-              {selectedDateStr ? formatCurrency(Math.round(displayBalance)) : "Select the Date"}
+              &lt;
+            </button>
+            <div 
+              className="text-xl sm:text-3xl tracking-wide"
+              style={{ fontFamily: 'Arial, sans-serif', fontWeight: 'bold' }}
+            >
+              {MONTHS[month]} {year}
             </div>
-            <div className="w-full h-px bg-white/20 mt-4" />
+            <button 
+              onClick={nextMonth} 
+              className="text-2xl sm:text-3xl font-light hover:text-yellow-400 transition px-2"
+              aria-label="Next Month"
+            >
+              &gt;
+            </button>
           </div>
 
-          {/* Calendar Box */}
-          <div className="w-full h-fit bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl sm:rounded-3xl p-5 sm:p-10 flex flex-col shadow-2xl relative z-30">
-            
-            {/* Header */}
-            <div className="flex items-center justify-between mb-4 sm:mb-8 text-white">
-              <button 
-                onClick={prevMonth} 
-                className="text-xl sm:text-2xl font-light hover:text-yellow-400 transition"
-                aria-label="Previous Month"
-              >
-                &lt;
-              </button>
-              <div 
-                className="text-sm sm:text-2xl tracking-wide"
-                style={{ fontFamily: 'Arial, sans-serif', fontWeight: 'bold' }}
-              >
-                {MONTHS[month]} {year}
+          {/* Day-of-week labels */}
+          <div className="grid grid-cols-7 gap-2 sm:gap-4 mb-2 sm:mb-4">
+            {DAYS.map((day, idx) => (
+              <div key={idx} className="text-center text-xs sm:text-base font-semibold text-white/60">
+                {day}
               </div>
-              <button 
-                onClick={nextMonth} 
-                className="text-xl sm:text-2xl font-light hover:text-yellow-400 transition"
-                aria-label="Next Month"
-              >
-                &gt;
-              </button>
-            </div>
+            ))}
+          </div>
 
-            {/* Days of week header */}
-            <div className="grid grid-cols-7 gap-1.5 sm:gap-3 mb-3 sm:mb-6">
-              {DAYS.map((day, idx) => (
-                <div key={idx} className="text-center text-xs font-semibold text-white/60">
-                  {day}
-                </div>
-              ))}
-            </div>
+          {/* Calendar Grid — big cells, big gaps */}
+          <div className="grid grid-cols-7 gap-2 sm:gap-4 md:gap-5 flex-grow content-start">
+            {gridCells.map((cell, idx) => {
+              let bgColorClass = "bg-white/20";
 
-            {/* Calendar Grid */}
-            <div className="grid grid-cols-7 gap-1.5 sm:gap-4 flex-grow content-start">
-              {gridCells.map((cell, idx) => {
-                let bgColorClass = "bg-neutral-400/40"; // Default grey
-
-                // Show transaction colors for ANY month that has data, not just targetMonth.
-                if (cell !== null) {
-                  const transaction = transactions[cashflowDateKey(year, month + 1, cell)];
-                  if (transaction) {
-                    if (transaction.amount > 0) bgColorClass = "bg-green-500/80 shadow-[0_0_10px_rgba(34,197,94,0.5)]";
-                    else if (transaction.amount < 0) bgColorClass = "bg-red-500/80 shadow-[0_0_10px_rgba(239,68,68,0.5)]";
-                  }
+              if (cell !== null) {
+                const transaction = transactions[cashflowDateKey(year, month + 1, cell)];
+                if (transaction) {
+                  if (transaction.amount > 0) bgColorClass = "bg-green-500/80 shadow-[0_0_12px_rgba(34,197,94,0.6)]";
+                  else if (transaction.amount < 0) bgColorClass = "bg-red-500/80 shadow-[0_0_12px_rgba(239,68,68,0.6)]";
                 }
+              }
 
-                return (
-                  <div key={idx} className="aspect-square flex items-center justify-center">
-                    {cell !== null && (
-                      <div 
-                        onClick={() => handleDayClick(cell)}
-                        className={`w-full h-full rounded-md sm:rounded-lg border border-white/10 transition-transform duration-200 hover:scale-110 cursor-pointer ${bgColorClass}`}
-                        title={`Day ${cell}`}
-                      />
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-
-          </div>
-
-          {/* Description Box — below the calendar on the left column */}
-          <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col items-center justify-center min-h-[80px] mt-4 z-30">
-            {selectedDayDesc ? (
-              <>
-                <div 
-                  className="text-center text-white/80 text-sm sm:text-base mb-1 leading-relaxed"
-                  style={{ fontFamily: 'Arial, sans-serif', fontStyle: 'italic', fontWeight: 'normal' }}
-                >
-                  {selectedDayDesc}
+              return (
+                <div key={idx} className="aspect-square flex items-center justify-center">
+                  {cell !== null && (
+                    <div 
+                      onClick={() => handleDayClick(cell)}
+                      className={`w-full h-full rounded-xl sm:rounded-2xl border border-white/10 transition-transform duration-200 hover:scale-110 cursor-pointer ${bgColorClass}`}
+                      title={`Day ${cell}`}
+                    />
+                  )}
                 </div>
-                {selectedTx && (
-                  <div 
-                    className={`text-center text-sm sm:text-lg font-bold tracking-wide mt-1 ${
-                      selectedTx.amount < 0 ? 'text-orange-400' : 'text-green-400'
-                    }`}
-                    style={{ fontFamily: 'Arial, sans-serif' }}
-                  >
-                    {selectedTx.amount < 0 
-                      ? `- Rp ${Math.abs(selectedTx.amount).toLocaleString('id-ID')}` 
-                      : `+ Rp ${selectedTx.amount.toLocaleString('id-ID')}`}
-                  </div>
-                )}
-              </>
-            ) : (
-              <div 
-                className="text-center text-white/40 text-sm sm:text-base italic"
-                style={{ fontFamily: 'Arial, sans-serif' }}
-              >
-                Select a date to see details
-              </div>
-            )}
+              );
+            })}
           </div>
+
+        </div>
+
+        {/* Description Box — below calendar, same full width */}
+        <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col items-center justify-center min-h-[80px] mt-4">
+          {selectedDayDesc ? (
+            <>
+              <div 
+                className="text-center text-white/80 text-sm sm:text-base mb-1 leading-relaxed"
+                style={{ fontFamily: 'Arial, sans-serif', fontStyle: 'italic' }}
+              >
+                {selectedDayDesc}
+              </div>
+              {selectedTx && (
+                <div 
+                  className={`text-center text-base sm:text-xl font-bold tracking-wide mt-1 ${
+                    selectedTx.amount < 0 ? 'text-orange-400' : 'text-green-400'
+                  }`}
+                >
+                  {selectedTx.amount < 0 
+                    ? `- Rp ${Math.abs(selectedTx.amount).toLocaleString('id-ID')}` 
+                    : `+ Rp ${selectedTx.amount.toLocaleString('id-ID')}`}
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="text-center text-white/40 text-sm sm:text-base italic">
+              Select a date to see details
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Right half side: Rupiah image + stardust only */}
+      {/* Right half: Rupiah image + stardust */}
       <div className="w-full md:w-1/2 flex flex-col items-center justify-end relative h-full min-h-[320px] md:min-h-[500px]">
         <StarDust count={15} className="absolute -inset-10 pointer-events-none z-10" />
-        
         <img
           src="/assets/images/kas/rpkas.webp"
           alt="RP Kas"
