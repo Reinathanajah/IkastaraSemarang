@@ -1,31 +1,31 @@
 {
   "year": 2026,
   "month": 6,
-  "startingBalance": 500000,
+  "startingBalance": 0,
   "transactions": {
-    "3": {
+    "2026-06-03": {
       "amount": -50000,
       "desc": "Pembayaran biaya kebersihan sekretariat"
     },
-    "7": {
+    "2026-06-07": {
       "amount": 150000,
       "desc": "Penerimaan iuran kas bulanan dari anggota"
     },
-    "12": {
+    "2026-06-12": {
       "amount": -25000,
       "desc": "Pembelian perlengkapan ATK"
     },
-    "22": {
+    "2026-06-15": {
+      "amount": -100000,
+      "desc": "Biaya konsumsi rapat rutin bulanan"
+    },
+    "2026-06-22": {
       "amount": 300000,
       "desc": "Sumbangan donatur untuk kas Ikastara"
     },
-    "28": {
+    "2026-06-28": {
       "amount": -75000,
       "desc": "Pengeluaran operasional mendadak"
-    },
-    "2026-06-15": {
-      "amount": -100000,
-      "desc": "Biaya konsumsi rapat rutin bulanan yaa"
     }
   }
 }

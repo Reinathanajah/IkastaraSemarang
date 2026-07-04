@@ -8,7 +8,7 @@ import { StarDust } from "@/components/site/StarDust";
 import { HeatmapCalendar } from "@/components/site/HeatmapCalendar";
 import { MonthlyCashBackground } from "@/components/site/MonthlyCashBackground";
 import { EventCardPile } from "@/components/site/EventCardPile";
-import { readCashflowData, readEventsData } from "@/lib/dashboard-data";
+import { readCashflowData, readEventsData, latestTransactionYearMonth } from "@/lib/dashboard-data";
 
 const heroBackground = "/assets/images/local/bg-homepage-1-lite.webp";
 
@@ -46,6 +46,7 @@ const collageRepeats = 4;
 
 export default async function HomePage() {
   const [eventsData, cashflowData] = await Promise.all([readEventsData(), readCashflowData()]);
+  const calendarYearMonth = latestTransactionYearMonth(cashflowData);
 
   return (
       <main className="pt-20">
@@ -192,9 +193,9 @@ export default async function HomePage() {
           <div className="w-[56%] md:w-1/2 flex justify-start items-center relative h-full">
             <div className="translate-x-[2%] md:translate-x-[20%] w-full max-w-[18rem] sm:max-w-md flex justify-start z-30">
               <HeatmapCalendar
-                year={cashflowData.year}
-                month={cashflowData.month}
-                startingBalance={cashflowData.startingBalance}
+                year={calendarYearMonth.year}
+                month={calendarYearMonth.month}
+                startingBalance={0}
                 transactions={cashflowData.transactions}
               />
             </div>

@@ -28,14 +28,14 @@ const fallbackEvents: EventsData = {
 const fallbackCashflow: CashflowData = {
   year: 2026,
   month: 6,
-  startingBalance: 500000,
+  startingBalance: 0,
   transactions: {
-    "3": { amount: -50000, desc: "Pembayaran biaya kebersihan sekretariat" },
-    "7": { amount: 150000, desc: "Penerimaan iuran kas bulanan dari anggota" },
-    "12": { amount: -25000, desc: "Pembelian perlengkapan ATK" },
-    "15": { amount: -100000, desc: "Biaya konsumsi rapat rutin bulanan" },
-    "22": { amount: 300000, desc: "Sumbangan donatur untuk kas Ikastara" },
-    "28": { amount: -75000, desc: "Pengeluaran operasional mendadak" }
+    "2026-06-03": { amount: -50000, desc: "Pembayaran biaya kebersihan sekretariat" },
+    "2026-06-07": { amount: 150000, desc: "Penerimaan iuran kas bulanan dari anggota" },
+    "2026-06-12": { amount: -25000, desc: "Pembelian perlengkapan ATK" },
+    "2026-06-15": { amount: -100000, desc: "Biaya konsumsi rapat rutin bulanan" },
+    "2026-06-22": { amount: 300000, desc: "Sumbangan donatur untuk kas Ikastara" },
+    "2026-06-28": { amount: -75000, desc: "Pengeluaran operasional mendadak" }
   }
 };
 
@@ -126,13 +126,32 @@ export function normalizeCashflowData(data: CashflowData): CashflowData {
   return {
     year: Number(data.year || 2026),
     month: Number(data.month || 6),
-    startingBalance: Number(data.startingBalance || 0),
+    startingBalance: 0,
     transactions
   };
 }
 
 export function cashflowDateKey(year: number, month: number, day: number) {
   return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+}
+
+/**
+ * Derive the calendar's default displayed month from the most recent transaction.
+ * Falls back to stored year/month if no transactions exist.
+ */
+export function latestTransactionYearMonth(
+  data: CashflowData
+): { year: number; month: number } {
+  const keys = Object.keys(data.transactions || {});
+  if (keys.length === 0) return { year: data.year, month: data.month };
+
+  // All keys are YYYY-MM-DD after normalization
+  const sorted = keys.filter(k => /^\d{4}-\d{2}-\d{2}$/.test(k)).sort();
+  if (sorted.length === 0) return { year: data.year, month: data.month };
+
+  const latest = sorted[sorted.length - 1];
+  const [y, m] = latest.split("-").map(Number);
+  return { year: y, month: m };
 }
 
 export function normalizeCashflowKey(key: string, fallbackYear: number, fallbackMonth: number) {
