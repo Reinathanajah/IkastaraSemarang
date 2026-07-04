@@ -24,7 +24,7 @@ export function HeroSectionLogo() {
         height={600}
         fetchPriority="high"
         decoding="async"
-        className="h-auto w-[55%] sm:w-[50%] md:w-[30vw] max-w-[28rem] object-contain"
+        className="h-auto w-[40%] sm:w-[35%] md:w-[22vw] max-w-[18rem] object-contain"
       />
     </div>
   );

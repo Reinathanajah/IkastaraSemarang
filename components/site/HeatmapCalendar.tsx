@@ -19,7 +19,7 @@ type HeatmapCalendarProps = {
 
 const formatCurrency = (val: number) => {
   const abs = Math.abs(val);
-  return `Rp ${abs.toLocaleString('id-ID')}`;
+  return val < 0 ? `Rp -${abs.toLocaleString('id-ID')}` : `Rp ${abs.toLocaleString('id-ID')}`;
 };
 
 const cashflowDateKey = (year: number, month: number, day: number) => {
@@ -261,7 +261,9 @@ export function HeatmapCalendar({
             }`}
             style={{ fontFamily: 'Arial, sans-serif' }}
           >
-            {selectedTx.amount < 0 ? `- ${formatCurrency(selectedTx.amount)}` : `+ ${formatCurrency(selectedTx.amount)}`}
+            {selectedTx.amount < 0 
+              ? `- Rp ${Math.abs(selectedTx.amount).toLocaleString('id-ID')}` 
+              : `+ Rp ${selectedTx.amount.toLocaleString('id-ID')}`}
           </div>
         )}
       </div>
