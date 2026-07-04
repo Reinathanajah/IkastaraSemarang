@@ -159,7 +159,7 @@ export function HeatmapCalendar({
     <div className="relative z-10 w-full flex-1 px-4 sm:px-6 md:px-10 flex flex-row items-end justify-between pb-6 md:pb-10 gap-4">
       
       {/* Left half: calendar column */}
-      <div className="w-1/2 shrink-0 flex flex-col items-center md:items-start z-30 self-end pb-4 md:pl-8 lg:pl-16">
+      <div className="w-1/2 shrink-0 flex flex-col items-center md:items-center z-30 self-end pb-4 md:pl-16 lg:pl-32 xl:pl-48">
         
         {/* Inner wrapper to shrink the calendar to 60% of the column width */}
         <div className="w-full max-w-[240px] sm:max-w-[300px] md:max-w-[360px] flex flex-col gap-3 sm:gap-4">
