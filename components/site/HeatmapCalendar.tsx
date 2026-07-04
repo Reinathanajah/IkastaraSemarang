@@ -160,10 +160,10 @@ export function HeatmapCalendar({
       
       {/* Left half side (Heatmap Calendar + Description Box) */}
       <div className="w-full md:w-1/2 flex justify-center md:justify-start items-center relative h-full">
-        <div className="w-full max-w-[18rem] sm:max-w-md flex flex-col items-center justify-start z-30 md:translate-x-[20%]">
+        <div className="w-full max-w-sm sm:max-w-lg md:max-w-xl flex flex-col items-center justify-start z-30 md:pl-4">
           
           {/* Top Section (Line, Select Date, Balance) */}
-          <div className="w-full max-w-md mb-4 sm:mb-8 flex flex-col items-center justify-center min-h-[58px] sm:min-h-[70px]">
+          <div className="w-full mb-4 sm:mb-8 flex flex-col items-center justify-center min-h-[58px] sm:min-h-[70px]">
             {selectedDateStr && (
               <div className="text-white/80 text-xs sm:text-sm font-medium mb-1">
                 {selectedDateStr}
@@ -184,7 +184,7 @@ export function HeatmapCalendar({
           </div>
 
           {/* Calendar Box */}
-          <div className="w-full max-w-md h-fit bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl sm:rounded-3xl p-3 sm:p-10 flex flex-col shadow-2xl relative z-30">
+          <div className="w-full h-fit bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl sm:rounded-3xl p-5 sm:p-10 flex flex-col shadow-2xl relative z-30">
             
             {/* Header */}
             <div className="flex items-center justify-between mb-4 sm:mb-8 text-white">
@@ -250,7 +250,7 @@ export function HeatmapCalendar({
           </div>
 
           {/* Description Box — below the calendar on the left column */}
-          <div className="w-full max-w-md bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col items-center justify-center min-h-[80px] mt-4 z-30">
+          <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4 sm:p-5 shadow-2xl flex flex-col items-center justify-center min-h-[80px] mt-4 z-30">
             {selectedDayDesc ? (
               <>
                 <div 
