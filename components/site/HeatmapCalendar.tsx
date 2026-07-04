@@ -38,6 +38,7 @@ export function HeatmapCalendar({
   // Animation state
   const [selectedDateStr, setSelectedDateStr] = useState<string | null>(null);
   const [selectedDayDesc, setSelectedDayDesc] = useState<string>("");
+  const [selectedTx, setSelectedTx] = useState<CashflowTransaction | null>(null);
   const [targetBalance, setTargetBalance] = useState(startingBalance);
   const [displayBalance, setDisplayBalance] = useState(startingBalance);
   const [colorState, setColorState] = useState<'white' | 'green' | 'red'>('white');
@@ -74,25 +75,25 @@ export function HeatmapCalendar({
     }
     setSelectedDateStr(`${MONTHS[month]} ${day}, ${year}`);
 
-    // Compute cumulative balance for the currently-viewed month.
-    // If viewing the target month, start from startingBalance.
-    // For any other month, accumulate from all transactions in that month.
-    const isTargetMonth = year === targetYear && month === targetMonthIndex;
-    let balance = isTargetMonth ? startingBalance : 0;
+    // Compute cumulative balance up to the clicked date.
+    // Sums all transactions chronologically up to the clicked date key.
+    const clickedDateKey = cashflowDateKey(year, month + 1, day);
+    let balance = startingBalance;
 
-    for (let i = 1; i <= day; i++) {
-      const transaction = transactions[cashflowDateKey(year, month + 1, i)];
-      if (transaction) {
-        balance += transaction.amount;
+    for (const [dateKey, tx] of Object.entries(transactions)) {
+      if (dateKey <= clickedDateKey) {
+        balance += tx.amount;
       }
     }
     setTargetBalance(balance);
 
-    const selectedTransaction = transactions[cashflowDateKey(year, month + 1, day)];
+    const selectedTransaction = transactions[clickedDateKey];
     if (selectedTransaction) {
       setSelectedDayDesc(selectedTransaction.desc + ".");
+      setSelectedTx(selectedTransaction);
     } else {
       setSelectedDayDesc("nothing happen.");
+      setSelectedTx(null);
     }
   };
 
@@ -137,12 +138,21 @@ export function HeatmapCalendar({
 
   // Update default balance when switching months without clicking a day
   useEffect(() => {
-    // Reset to startingBalance only when on the target month; 0 for other months
-    setTargetBalance(year === targetYear && month === targetMonthIndex ? startingBalance : 0);
-    setDisplayBalance(year === targetYear && month === targetMonthIndex ? startingBalance : 0);
+    // Compute current cumulative balance at the start of the displayed month (up to day 1, or simply day 0 of this month)
+    const firstDayKey = cashflowDateKey(year, month + 1, 1);
+    let balance = startingBalance;
+    for (const [dateKey, tx] of Object.entries(transactions)) {
+      if (dateKey < firstDayKey) {
+        balance += tx.amount;
+      }
+    }
+
+    setTargetBalance(balance);
+    setDisplayBalance(balance);
     setSelectedDateStr(null);
     setSelectedDayDesc("");
-  }, [month, year, startingBalance, targetMonthIndex, targetYear]);
+    setSelectedTx(null);
+  }, [month, year, startingBalance, targetMonthIndex, targetYear, transactions]);
 
   return (
     <div className="w-full flex flex-col items-center">
@@ -235,13 +245,23 @@ export function HeatmapCalendar({
       </div>
 
       {/* Transaction Description */}
-      <div className="w-full max-w-md mt-4 sm:mt-8 flex justify-center min-h-[40px]">
+      <div className="w-full max-w-md mt-4 sm:mt-8 flex flex-col items-center justify-center min-h-[60px]">
         {selectedDayDesc && (
           <div 
             className="text-center text-white/80 text-sm sm:text-xl"
             style={{ fontFamily: 'Arial, sans-serif', fontStyle: 'italic', fontWeight: 'normal' }}
           >
             {selectedDayDesc}
+          </div>
+        )}
+        {selectedTx && (
+          <div 
+            className={`text-center text-sm sm:text-lg font-bold tracking-wide mt-1 ${
+              selectedTx.amount < 0 ? 'text-orange-400' : 'text-green-400'
+            }`}
+            style={{ fontFamily: 'Arial, sans-serif' }}
+          >
+            {selectedTx.amount < 0 ? `- ${formatCurrency(selectedTx.amount)}` : `+ ${formatCurrency(selectedTx.amount)}`}
           </div>
         )}
       </div>
