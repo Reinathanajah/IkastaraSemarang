@@ -173,7 +173,7 @@ export default async function HomePage() {
       </section>
 
       {/* Monthly Cash Section */}
-      <section className="defer-render w-full min-h-[620px] sm:min-h-[720px] md:min-h-[760px] lg:min-h-0 lg:aspect-[5/3] bg-[#1a234a] relative overflow-hidden flex flex-col items-center justify-start pt-14 sm:pt-24 md:pt-32">
+      <section className="defer-render w-full h-[820px] sm:h-[920px] md:h-[960px] lg:h-auto lg:aspect-[5/3] bg-[#1a234a] relative overflow-hidden flex flex-col items-center justify-start pt-10 sm:pt-16 md:pt-20">
         <MonthlyCashBackground />
         {/* Glow Effects */}
         <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none">
@@ -187,33 +187,12 @@ export default async function HomePage() {
           Monthly Cash
         </h2>
 
-        {/* Content Container */}
-        <div className="relative z-10 w-full max-w-7xl px-3 sm:px-5 mx-auto flex flex-row items-end justify-between flex-grow pb-10 md:pb-0 h-[460px] sm:h-[520px] md:h-auto">
-          {/* Left half side (Heatmap Calendar) */}
-          <div className="w-[56%] md:w-1/2 flex justify-start items-center relative h-full">
-            <div className="translate-x-[2%] md:translate-x-[20%] w-full max-w-[18rem] sm:max-w-md flex justify-start z-30">
-              <HeatmapCalendar
-                year={calendarYearMonth.year}
-                month={calendarYearMonth.month}
-                startingBalance={0}
-                transactions={cashflowData.transactions}
-              />
-            </div>
-          </div>
-
-          {/* Right half side: Image and Floating Elements */}
-          <div className="w-[44%] md:w-1/2 flex justify-end items-end relative h-full">
-            <StarDust count={15} className="absolute -inset-10 pointer-events-none z-10" />
-            
-            <img
-              src="/assets/images/kas/rpkas.webp"
-              alt="RP Kas"
-              loading="lazy"
-              decoding="async"
-              className="h-[230px] sm:h-[455px] md:h-[585px] object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-20 translate-x-[12%] -translate-y-[90%] md:translate-x-0 md:-translate-y-[30%]"
-            />
-          </div>
-        </div>
+        <HeatmapCalendar
+          year={calendarYearMonth.year}
+          month={calendarYearMonth.month}
+          startingBalance={0}
+          transactions={cashflowData.transactions}
+        />
       </section>
     </main>
   );
