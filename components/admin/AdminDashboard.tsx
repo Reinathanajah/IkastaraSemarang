@@ -202,9 +202,7 @@ export function AdminDashboard({ eventsData, cashflowData, blobConfigured }: Adm
   const sortedTransactions = Object.entries(cashflowData.transactions).sort((a, b) => a[0].localeCompare(b[0]));
   
   const totalMoney = Object.values(cashflowData.transactions).reduce((sum, t) => sum + t.amount, 0);
-  const latestTx = sortedTransactions.length > 0 ? sortedTransactions[sortedTransactions.length - 1][1] : null;
-  const isLatestNegative = latestTx ? latestTx.amount < 0 : false;
-  const totalMoneyColor = isLatestNegative ? "text-orange-500" : "text-green-600";
+  const totalMoneyColor = totalMoney < 0 ? "text-red-500" : "text-green-600";
 
   const editingCard = editingCardIndex !== null ? eventsData.cards[editingCardIndex] : null;
 
