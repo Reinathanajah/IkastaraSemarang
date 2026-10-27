@@ -74,7 +74,7 @@ export function AboutHero() {
 
             {/* Vintage Quote */}
             <h2
-              className={`relative mt-8 text-neutral-800 text-3xl sm:text-4xl md:text-5xl italic tracking-widest drop-shadow-sm transition-opacity duration-[3000ms] ease-in-out delay-500 ${showImage ? 'opacity-100' : 'opacity-0'}`}
+              className={`relative mt-8 text-black text-3xl sm:text-4xl md:text-5xl italic tracking-widest drop-shadow-sm transition-opacity duration-[3000ms] ease-in-out delay-500 ${showImage ? 'opacity-100' : 'opacity-0'}`}
               style={{ fontFamily: '"Baskerville", "Playfair Display", "Didot", "Times New Roman", serif' }}
             >
               "Asah, Asih, Asuh"

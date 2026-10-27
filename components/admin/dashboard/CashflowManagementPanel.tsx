@@ -96,7 +96,7 @@ export function CashflowManagementPanel({ cashflowData, pending, totalMoney, tot
               <div className="space-y-4">
                 <div className="flex justify-between items-center px-1">
                   <span className="block text-sm font-bold text-black/70">Date</span>
-                  <div className="flex items-center text-sm font-bold text-black/50 bg-black/5 px-3 py-1 rounded-full pointer-events-none">
+                  <div className="flex items-center text-sm font-bold text-black/70 bg-black/5 px-3 py-1 rounded-full pointer-events-none">
                     {dayName}
                   </div>
                 </div>
@@ -184,7 +184,7 @@ export function CashflowManagementPanel({ cashflowData, pending, totalMoney, tot
                         <span className="font-[Arial,sans-serif] font-bold text-red-600 text-2xl mt-1">{dateNum}</span>
                       </div>
                       <div>
-                        <p className={`font-[Arial,sans-serif] text-base ${transaction.amount >= 0 ? 'text-green-600' : 'text-orange-500'}`}>
+                        <p className={`font-[Arial,sans-serif] text-base ${transaction.amount >= 0 ? 'text-green-700' : 'text-orange-700'}`}>
                           {transaction.amount >= 0 ? '+' : ''}{transaction.amount.toLocaleString("id-ID")}
                         </p>
                         <p className="mt-1 font-[Arial,sans-serif] text-black/60 leading-snug">{transaction.desc}</p>

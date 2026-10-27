@@ -76,7 +76,7 @@ export function IconDefinitionSection() {
             )}
             {hoveredIcon === null && (
               <div className="text-center opacity-70">
-                <p className="text-sm text-gray-600 font-[Arial,sans-serif]">Klik lingkaran</p>
+                <p className="text-sm text-gray-900 font-[Arial,sans-serif]">Klik lingkaran</p>
               </div>
             )}
           </div>

@@ -1,64 +1,72 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
+
+type PatternItem = {
+  x: number;
+  y: number;
+  rotation: number;
+  bold: boolean;
+  italic: boolean;
+  underline: boolean;
+};
+
+function createPattern() {
+  const items: PatternItem[] = [];
+
+  for (let row = 0; row < 10; row += 1) {
+    for (let column = 0; column < 10; column += 1) {
+      items.push({
+        x: (column / 10) * 100 + (Math.random() - 0.5) * 4,
+        y: (row / 10) * 100 + (Math.random() - 0.5) * 4,
+        rotation: (Math.random() - 0.5) * 10,
+        bold: Math.random() > 0.5,
+        italic: Math.random() > 0.5,
+        underline: Math.random() > 0.5,
+      });
+    }
+  }
+
+  return items;
+}
 
 export function TextPatternBackground() {
-  const [items, setItems] = useState<any[]>([]);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
-    const newItems = [];
-    // Create a grid of words
-    const rows = 10;
-    const cols = 10;
-    
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        // Randomly skip some to make it feel more organic, or keep it uniform
-        const isBold = Math.random() > 0.5;
-        const isItalic = Math.random() > 0.5;
-        const isUnderline = Math.random() > 0.5;
-        
-        let className = "font-['Times_New_Roman',Times,serif] text-xs sm:text-sm md:text-2xl text-black/10 select-none whitespace-nowrap absolute ";
-        if (isBold) className += "font-bold ";
-        if (isItalic) className += "italic ";
-        if (isUnderline) className += "underline underline-offset-4 ";
-        
-        // Jitter the positions slightly so it's not a rigid grid
-        const jitterX = (Math.random() - 0.5) * 4;
-        const jitterY = (Math.random() - 0.5) * 4;
-        
-        const top = (r / rows) * 100 + jitterY;
-        const left = (c / cols) * 100 + jitterX;
+    const container = containerRef.current;
+    const image = imageRef.current;
+    if (!container || !image) return;
 
-        newItems.push({
-          id: `${r}-${c}`,
-          className,
-          top: `${top}%`,
-          left: `${left}%`,
-          // Slight rotation jitter
-          rotation: (Math.random() - 0.5) * 10
-        });
-      }
-    }
-    setItems(newItems);
+    const items = createPattern();
+    const renderPattern = () => {
+      const width = Math.max(container.clientWidth, 1);
+      const height = Math.max(container.clientHeight, 1);
+      const fontSize = window.innerWidth >= 768 ? 24 : window.innerWidth >= 640 ? 14 : 12;
+      const labels = items.map((item) => {
+        const x = (item.x / 100) * width;
+        const y = (item.y / 100) * height;
+        const decoration = item.underline ? " text-decoration=\"underline\"" : "";
+
+        return `<text x="${x}" y="${y}" transform="rotate(${item.rotation} ${x} ${y})" text-anchor="middle" dominant-baseline="middle" font-family="Times New Roman, Times, serif" font-size="${fontSize}px" font-weight="${item.bold ? "bold" : "normal"}" font-style="${item.italic ? "italic" : "normal"}" fill="#000000" fill-opacity="0.1"${decoration}>ikastara</text>`;
+      }).join("");
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">${labels}</svg>`;
+      image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    };
+
+    renderPattern();
+    const observer = new ResizeObserver(renderPattern);
+    observer.observe(container);
+
+    return () => observer.disconnect();
   }, []);
 
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-      <div className="relative w-full h-full">
-        {items.map((item) => (
-          <span
-            key={item.id}
-            className={item.className}
-            style={{
-              top: item.top,
-              left: item.left,
-              transform: `translate(-50%, -50%) rotate(${item.rotation}deg)`,
-            }}
-          >
-            ikastara
-          </span>
-        ))}
+    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div ref={containerRef} className="relative w-full h-full">
+        <img ref={imageRef} alt="" draggable={false} className="absolute inset-0 h-full w-full" />
       </div>
     </div>
   );

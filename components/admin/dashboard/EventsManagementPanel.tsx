@@ -30,9 +30,9 @@ export function EventsManagementPanel({ eventsData, pending, runAction, onEditCa
               <div className="block">
                 <span className="mb-1 block text-sm font-bold text-black/70">Registration</span>
                 <div className="flex flex-col sm:flex-row sm:items-center gap-2">
-                  <input type="date" name="registrationStart" className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-black shadow-inner outline-none transition focus:border-black focus:bg-white" />
+                  <input type="date" name="registrationStart" aria-label="Registration start date" className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-black shadow-inner outline-none transition focus:border-black focus:bg-white" />
                   <span className="hidden sm:inline font-bold text-black/50">-</span>
-                  <input type="date" name="registrationEnd" className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-black shadow-inner outline-none transition focus:border-black focus:bg-white" />
+                  <input type="date" name="registrationEnd" aria-label="Registration end date" className="h-14 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-base text-black shadow-inner outline-none transition focus:border-black focus:bg-white" />
                 </div>
               </div>
               <label className="block">

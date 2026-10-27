@@ -120,7 +120,7 @@ export function DragDropInput({ name, label, accept, multiple = false }: { name:
         ) : (
           <div className="text-center pointer-events-none">
             <p className="font-bold text-sm text-black/60">Click or drag files here</p>
-            <p className="text-xs text-black/40 mt-1">Accepts <i className="italic">{accept.replace(/image\//g, '').replace(/,/g, ', ')}</i></p>
+            <p className="text-xs text-black/60 mt-1">Accepts <i className="italic">{accept.replace(/image\//g, '').replace(/,/g, ', ')}</i></p>
           </div>
         )}
       </div>

@@ -31,13 +31,13 @@ export function AdminHeader() {
       <div className="flex items-center gap-8">
         <a
           href="/zigizega"
-          className={`font-[Arial,sans-serif] text-base font-bold transition-colors ${pathname === '/zigizega' ? 'text-black' : 'text-black/50 hover:text-black/80'}`}
+          className={`font-[Arial,sans-serif] text-base font-bold transition-colors ${pathname === '/zigizega' ? 'text-black' : 'text-black/60 hover:text-black/80'}`}
         >
           Dashboard
         </a>
         <a
           href="/zigizega/activity"
-          className={`font-[Arial,sans-serif] text-base font-bold transition-colors ${pathname === '/zigizega/activity' ? 'text-black' : 'text-black/50 hover:text-black/80'}`}
+          className={`font-[Arial,sans-serif] text-base font-bold transition-colors ${pathname === '/zigizega/activity' ? 'text-black' : 'text-black/60 hover:text-black/80'}`}
         >
           Activity
         </a>

@@ -273,7 +273,7 @@ export function HeatmapCalendar({
                 )}
               </>
             ) : (
-              <div className="text-center text-white/40 text-[10px] sm:text-xs italic">
+              <div className="text-center text-white/70 text-[10px] sm:text-xs italic">
                 Select a date to see details
               </div>
             )}
