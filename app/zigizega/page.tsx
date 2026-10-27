@@ -14,5 +14,5 @@ export default async function ZigizegaPage() {
   }
 
   const [eventsData, cashflowData] = await Promise.all([readEventsData(), readCashflowData()]);
-  return <AdminDashboard eventsData={eventsData} cashflowData={cashflowData} blobConfigured={hasBlobStorage()} />;
+  return <AdminDashboard eventsData={eventsData} cashflowData={cashflowData} blobConfigured={hasBlobStorage()} initialDate={new Date().toISOString().slice(0, 10)} />;
 }

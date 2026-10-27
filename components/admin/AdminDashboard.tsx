@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import type { CashflowData, EventsData } from "@/lib/types";
 import type { ActionResult } from "./dashboard/types";
@@ -16,22 +16,49 @@ type AdminDashboardProps = {
   eventsData: EventsData;
   cashflowData: CashflowData;
   blobConfigured: boolean;
+  initialDate: string;
 };
 
-export function AdminDashboard({ eventsData, cashflowData, blobConfigured }: AdminDashboardProps) {
+function parseDateParts(value: string) {
+  const [year, month, day] = value.split("-").map(Number);
+  return { year, month, day };
+}
+
+export function AdminDashboard({ eventsData, cashflowData, blobConfigured, initialDate }: AdminDashboardProps) {
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
   const [editingCardIndex, setEditingCardIndex] = useState<number | null>(null);
   const [editingCashflowDay, setEditingCashflowDay] = useState<string | null>(null);
 
-  const currentYear = new Date().getFullYear();
-  const currentRealMonth = new Date().getMonth() + 1;
-  const currentRealDate = new Date().getDate();
+  const [today, setToday] = useState(() => parseDateParts(initialDate));
+  const currentYear = today.year;
+  const currentRealMonth = today.month;
+  const currentRealDate = today.day;
 
   const [formYear, setFormYear] = useState(currentYear);
   const [formMonth, setFormMonth] = useState(currentRealMonth);
   const [formDate, setFormDate] = useState(currentRealDate);
+
+  useEffect(() => {
+    const now = new Date();
+    const localDate = {
+      year: now.getFullYear(),
+      month: now.getMonth() + 1,
+      day: now.getDate(),
+    };
+
+    if (
+      localDate.year !== currentYear ||
+      localDate.month !== currentRealMonth ||
+      localDate.day !== currentRealDate
+    ) {
+      setToday(localDate);
+      setFormYear(localDate.year);
+      setFormMonth(localDate.month);
+      setFormDate(localDate.day);
+    }
+  }, [initialDate, currentYear, currentRealMonth, currentRealDate]);
 
   // For past years: all 12 months; for current year: Jan→current month
   const maxMonth = formYear === currentYear ? currentRealMonth : 12;
