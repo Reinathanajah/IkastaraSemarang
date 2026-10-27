@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function TypewriterName({ text }: { text: string }) {
   const [displayed, setDisplayed] = useState("");
@@ -59,6 +59,13 @@ const PENGURUS: {
 export function PhotoPile() {
   const [cards, setCards] = useState(PENGURUS);
   const [animatingId, setAnimatingId] = useState<string | null>(null);
+  const rotationTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => () => {
+    if (rotationTimeout.current) {
+      clearTimeout(rotationTimeout.current);
+    }
+  }, []);
 
   const handleNext = () => {
     if (animatingId) return; // Prevent clicking while animating
@@ -67,7 +74,7 @@ export function PhotoPile() {
     setAnimatingId(topCard.id);
 
     // After animation out (700ms), shift array and clear animating state
-    setTimeout(() => {
+    rotationTimeout.current = setTimeout(() => {
       setCards((prev) => {
         const newCards = [...prev];
         const first = newCards.shift();
@@ -75,6 +82,7 @@ export function PhotoPile() {
         return newCards;
       });
       setAnimatingId(null);
+      rotationTimeout.current = null;
     }, 700);
   };
 
