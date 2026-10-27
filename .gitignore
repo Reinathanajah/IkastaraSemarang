@@ -15,6 +15,10 @@ build/
 coverage/
 .nyc_output/
 
+# Local audit and guidance notes (Markdown)
+**/*[Aa][Uu][Dd][Ii][Tt]*.md
+**/*[Gg][Uu][Ii][Dd][Aa][Nn][Cc][Ee]*.md
+
 # Local environment and secrets
 .env
 .env.*
