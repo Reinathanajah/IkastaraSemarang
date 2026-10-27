@@ -94,15 +94,18 @@ Open:
 http://localhost:3000
 ```
 
-For local dashboard testing, create `.env` from `.env.example`:
+For local dashboard testing, create `.env.local` from `.env.example` and set
+`ADMIN_PASSWORD`. Connect both Blob stores to the Vercel project using OIDC,
+then pull the Development environment into `.env.local` with the Vercel CLI:
 
 ```bash
-ADMIN_PASSWORD=your-local-password
-BLOB_READ_WRITE_TOKEN=optional-for-local-blob-testing
+npx vercel env pull .env.local --environment=development
 ```
 
-Without `BLOB_READ_WRITE_TOKEN`, local development falls back to `data/*.json`
-and `public/uploads`. On Vercel, add Blob before relying on dashboard CRUD.
+The private store backs `data/*.json`; the public store backs uploaded images.
+Without local Blob credentials, development falls back to `data/*.json` and
+`public/uploads`. On Vercel, both stores must be connected before relying on
+dashboard CRUD and image uploads.
 
 ## Scripts
 
@@ -178,10 +181,16 @@ Recommended Vercel setup:
 - Node.js Version: `24.x`
 - Environment Variables:
   - `ADMIN_PASSWORD`
-  - `BLOB_READ_WRITE_TOKEN`
+  - `BLOB_STORE_ID` (private dashboard data store)
+  - `BLOB_PUBLIC_STORE_ID` (public image uploads store)
 
-Create a Vercel Blob store from the project dashboard, connect it to this
-project, then redeploy so `BLOB_READ_WRITE_TOKEN` is available to the runtime.
+Connect a **Private** Blob store to the project with the `BLOB` environment
+prefix, then connect a separate **Public** Blob store with the `BLOB_PUBLIC`
+prefix. Use OIDC for both connections and redeploy. The private store handles
+dashboard JSON; the public store serves uploaded images. Local development can
+use `npx vercel env pull .env.local --environment=development` to retrieve the
+store IDs and short-lived OIDC credential. Keep read-write tokens as optional,
+store-specific local fallbacks only.
 The dashboard stores JSON at:
 
 ```text
