@@ -58,3 +58,5 @@ desktop.ini
 # Local Codex/agent workspace state
 .codex/
 .agents/
+.env*
+.vercel
