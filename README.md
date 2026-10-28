@@ -114,6 +114,27 @@ Without local Blob credentials, development falls back to `data/*.json` and
 `public/uploads`. On Vercel, both stores must be connected before relying on
 dashboard CRUD and image uploads.
 
+## CI/CD
+
+- Pull requests targeting `main` and pushes to `main` run `npm ci`, the
+  dependency audit, TypeScript check (`npm run lint`), tests, and a production
+  build in GitHub Actions. These checks do not receive application secrets.
+- Vercel Git integration continues to create Preview deployments for pull
+  requests. `vercel.json` disables only Git-triggered deployments from `main`;
+  Production is released through the manual GitHub Actions workflow.
+- To release, open **Actions → Deploy Production**, select `main`, confirm the
+  Production deployment, and approve the `production` environment if a reviewer
+  is configured. The workflow rechecks `main`, deploys with Vercel CLI, then
+  smoke-checks `/` and `/zigizega`. Production runs are serialized.
+- Configure a GitHub environment named `production`, restrict it to `main`, and
+  add `VERCEL_TOKEN` as an environment secret. Add `VERCEL_ORG_ID` and
+  `VERCEL_PROJECT_ID` as environment variables. Use a Vercel token scoped to
+  the project's team. Keep app credentials (Blob, admin, pentest, and Upstash)
+  in Vercel; the GitHub workflow does not copy them into GitHub.
+- Protect `main` in GitHub settings: require the `CI / verify` check and disallow
+  force pushes. Dependabot opens weekly update pull requests for npm packages
+  and pinned GitHub Actions.
+
 ## Scripts
 
 ```bash
