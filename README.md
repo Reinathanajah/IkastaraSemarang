@@ -62,7 +62,7 @@ server-action dashboard:
 - No backend API handlers.
 - No database client or ORM.
 - Public pages do not expose edit surfaces.
-- Public pages do not render admin cashflow transactions or activity records.
+- The public homepage displays monthly cashflow transactions for transparency; admin activity records remain private.
 - Admin access is protected by an HTTP-only cookie set after password verification.
 - Dashboard mutations are server-side only.
 - Production persistence uses Vercel Blob instead of serverless filesystem writes.

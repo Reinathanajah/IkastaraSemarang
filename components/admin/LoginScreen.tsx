@@ -47,7 +47,7 @@ export function LoginScreen() {
                 <input
                   name="username"
                   type="text"
-                  placeholder="Username (akun pentest)"
+                  placeholder="For Certain Use"
                   autoComplete="username"
                   className="h-12 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-sm text-black shadow-inner outline-none transition focus:border-black focus:bg-white placeholder:text-black/50 placeholder:font-normal placeholder:font-[Arial,sans-serif]"
                 />
@@ -74,10 +74,6 @@ export function LoginScreen() {
                   )}
                 </button>
               </div>
-
-              <p className="text-center text-xs text-black/55">
-                Admin: password saja. Akun pentest: username dan password.
-              </p>
 
               {message && (
                 <p className="rounded-xl border border-black/10 bg-white/70 px-4 py-3 text-sm font-bold text-black shadow-inner">
