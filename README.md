@@ -62,6 +62,7 @@ server-action dashboard:
 - No backend API handlers.
 - No database client or ORM.
 - Public pages do not expose edit surfaces.
+- Public pages do not render admin cashflow transactions or activity records.
 - Admin access is protected by an HTTP-only cookie set after password verification.
 - Dashboard mutations are server-side only.
 - Production persistence uses Vercel Blob instead of serverless filesystem writes.
@@ -71,7 +72,11 @@ server-action dashboard:
 - Production scripts require a per-request CSP nonce; production CSP excludes `unsafe-inline` and `unsafe-eval` for scripts.
 - Per-request CSP nonces require application pages to render dynamically instead of being served from the build-time HTML cache.
 - Development CSP allows inline scripts and `unsafe-eval` for React/Next development tooling.
-- Admin Server Actions verify the session before mutations; login failures are temporarily limited per warm server instance.
+- Admin Server Actions verify the session before mutations. Login attempts are
+  limited to five per source IP in a fifteen-minute window. Set
+  `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for a shared
+  production limit across Vercel serverless instances; without them, the
+  best-effort fallback is limited to each warm instance.
 
 Regression tests guard against accidentally reintroducing API/database surfaces,
 oversized assets, or broken dashboard posture.
@@ -185,6 +190,7 @@ Recommended Vercel setup:
   - `ADMIN_PASSWORD`
   - `BLOB_STORE_ID` (private dashboard data store)
   - `BLOB_PUBLIC_STORE_ID` (public image uploads store)
+  - `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (shared login rate limit)
 
 Connect a **Private** Blob store to the project with the `BLOB` environment
 prefix, then connect a separate **Public** Blob store with the `BLOB_PUBLIC`

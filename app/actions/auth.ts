@@ -9,12 +9,11 @@ const pentestCookieName = "zigizega_pentest";
 const sessionMaxAge = 60 * 60 * 12;
 const pentestSessionMaxAge = 60 * 60 * 4;
 const loginWindowMs = 15 * 60 * 1000;
-const maxLoginFailures = 5;
+const maxLoginAttempts = 5;
 const maxTrackedLoginClients = 10_000;
 
-type LoginAttemptWindow = { failures: number; expiresAt: number };
-// This limits repeated attempts on a warm server instance without persisting client IPs.
-// Production traffic spanning multiple instances should also use the deployment WAF limit.
+type LoginAttemptWindow = { attempts: number; expiresAt: number };
+// Used in local development and as a best-effort fallback if Redis is unavailable.
 const loginAttempts = new Map<string, LoginAttemptWindow>();
 
 function getAdminPassword() {
@@ -71,7 +70,11 @@ async function isSessionValid(
 }
 
 export async function isAdminAuthenticated() {
-  return isSessionValid(cookieName, getAdminPassword(), "admin", sessionMaxAge);
+  const adminSessionValid = await isSessionValid(cookieName, getAdminPassword(), "admin", sessionMaxAge);
+  if (!adminSessionValid) return false;
+
+  // If both role cookies ever coexist, choose the least-privileged role.
+  return !(await isPentestAuthenticated());
 }
 
 export async function isPentestAuthenticated() {
@@ -81,6 +84,48 @@ export async function isPentestAuthenticated() {
 function loginClientKey(requestHeaders: Headers) {
   const candidate = requestHeaders.get("x-real-ip") || requestHeaders.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "";
   return isIP(candidate) ? candidate : "unknown";
+}
+
+async function checkDistributedLoginLimit(clientKey: string) {
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) return null;
+
+  const endpoint = new URL(url);
+  if (endpoint.protocol !== "https:") throw new Error("Login rate limit endpoint must use HTTPS");
+
+  const identifier = createHmac("sha256", token).update(clientKey).digest("hex");
+  const script = [
+    "local count = redis.call('INCR', KEYS[1])",
+    "if count == 1 then redis.call('PEXPIRE', KEYS[1], ARGV[1]) end",
+    "if count > tonumber(ARGV[2]) then return 0 end",
+    "return 1"
+  ].join("; ");
+  const response = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify([
+      "EVAL",
+      script,
+      1,
+      `ikastara:login:${identifier}`,
+      loginWindowMs,
+      maxLoginAttempts
+    ]),
+    signal: AbortSignal.timeout(1_500),
+    redirect: "error",
+    cache: "no-store"
+  });
+
+  if (!response.ok) throw new Error("Distributed login rate limit request failed");
+  const result = await response.json() as { result?: unknown };
+  if (result.result !== 0 && result.result !== 1) {
+    throw new Error("Unexpected distributed login rate limit response");
+  }
+  return result.result === 1;
 }
 
 function activeLoginAttemptWindow(clientKey: string, now: number) {
@@ -98,17 +143,30 @@ function activeLoginAttemptWindow(clientKey: string, now: number) {
     }
   }
 
-  const next = { failures: 0, expiresAt: now + loginWindowMs };
+  const next = { attempts: 0, expiresAt: now + loginWindowMs };
   loginAttempts.set(clientKey, next);
   return next;
+}
+
+async function isLoginAttemptAllowed(clientKey: string, now: number) {
+  try {
+    const distributedResult = await checkDistributedLoginLimit(clientKey);
+    if (distributedResult !== null) return distributedResult;
+  } catch {
+    // Keep login protected during a Redis outage; in-memory fallback is per worker only.
+  }
+
+  const attemptWindow = activeLoginAttemptWindow(clientKey, now);
+  if (attemptWindow.attempts >= maxLoginAttempts) return false;
+  attemptWindow.attempts += 1;
+  return true;
 }
 
 export async function loginAdmin(formData: FormData) {
   const requestHeaders = await headers();
   const clientKey = loginClientKey(requestHeaders);
   const now = Date.now();
-  const attemptWindow = activeLoginAttemptWindow(clientKey, now);
-  if (attemptWindow.failures >= maxLoginFailures) {
+  if (!(await isLoginAttemptAllowed(clientKey, now))) {
     return {
       ok: false,
       message: "Terlalu banyak percobaan login. Coba lagi 15 menit kemudian."
@@ -133,22 +191,28 @@ export async function loginAdmin(formData: FormData) {
   const isAdminLogin = Boolean(!username && expectedPassword && safeEqual(password, expectedPassword));
 
   if (!isPentestLogin && !isAdminLogin) {
-    attemptWindow.failures += 1;
     return {
       ok: false,
       message: "Kredensial tidak valid."
     };
   }
 
-  loginAttempts.delete(clientKey);
   const role = isPentestLogin ? "pentest" : "admin";
   const sessionPassword = isPentestLogin ? pentestPassword : expectedPassword;
   const sessionCookieName = isPentestLogin ? pentestCookieName : cookieName;
+  const otherSessionCookieName = isPentestLogin ? cookieName : pentestCookieName;
   const maxAge = isPentestLogin ? pentestSessionMaxAge : sessionMaxAge;
   const expiresAt = Math.floor(Date.now() / 1000) + maxAge;
   const payload = `${expiresAt}.${randomBytes(32).toString("hex")}`;
   const token = `${payload}.${sessionSignature(payload, sessionPassword, role)}`;
   const cookieStore = await cookies();
+  cookieStore.set(otherSessionCookieName, "", {
+    httpOnly: true,
+    sameSite: "strict",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: 0,
+    path: "/zigizega"
+  });
   cookieStore.set(sessionCookieName, token, {
     httpOnly: true,
     sameSite: "strict",

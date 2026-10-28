@@ -5,10 +5,9 @@ import { PhotoPile } from "@/components/site/PhotoPile";
 import { AditSection } from "@/components/site/AditSection";
 import { GoldenDust } from "@/components/site/GoldenDust";
 import { StarDust } from "@/components/site/StarDust";
-import { HeatmapCalendar } from "@/components/site/HeatmapCalendar";
 import { MonthlyCashBackground } from "@/components/site/MonthlyCashBackground";
 import { EventCardPile } from "@/components/site/EventCardPile";
-import { readCashflowData, readEventsData, latestTransactionYearMonth } from "@/lib/dashboard-data";
+import { readEventsData } from "@/lib/dashboard-data";
 
 const heroBackground = "/assets/images/local/bg-homepage-1-lite.webp";
 
@@ -45,8 +44,7 @@ const collageRow3 = [
 const collageRepeats = 4;
 
 export default async function HomePage() {
-  const [eventsData, cashflowData] = await Promise.all([readEventsData(), readCashflowData()]);
-  const calendarYearMonth = latestTransactionYearMonth(cashflowData);
+  const eventsData = await readEventsData();
 
   return (
       <main className="pt-20">
@@ -187,12 +185,14 @@ export default async function HomePage() {
           Monthly Cash
         </h2>
 
-        <HeatmapCalendar
-          year={calendarYearMonth.year}
-          month={calendarYearMonth.month}
-          startingBalance={0}
-          transactions={cashflowData.transactions}
-        />
+        <div className="relative z-10 flex w-full flex-1 items-center justify-center px-5 pb-16 md:pb-24">
+          <div className="max-w-2xl rounded-2xl border border-white/20 bg-white/10 p-6 text-center text-white shadow-2xl backdrop-blur-md sm:p-10">
+            <h3 className="text-xl font-semibold sm:text-2xl">Cash information</h3>
+            <p className="mt-3 text-sm leading-6 text-white/75 sm:text-base">
+              Detail transaksi kas hanya tersedia melalui pengurus IKASTARA Semarang.
+            </p>
+          </div>
+        </div>
       </section>
     </main>
   );

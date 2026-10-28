@@ -40,6 +40,8 @@ describe("infographic-only security posture", () => {
     expect(page).not.toContain('dynamic = "force-dynamic"');
     expect(page).not.toContain("getFrontend");
     expect(page).not.toContain("@/lib/frontend-data");
+    expect(page).not.toContain("readCashflowData");
+    expect(page).not.toContain("HeatmapCalendar");
   });
 
   it("keeps security headers configured for every route", () => {
@@ -143,7 +145,12 @@ describe("hidden dashboard posture", () => {
     expect(auth).toContain("createHmac(\"sha256\"");
     expect(auth).toContain("randomBytes(32)");
     expect(auth).toContain("timingSafeEqual");
-    expect(auth).toContain("maxLoginFailures = 5");
+    expect(auth).toContain("maxLoginAttempts = 5");
+    expect(auth).toContain("UPSTASH_REDIS_REST_URL");
+    expect(auth).toContain("redis.call('PEXPIRE'");
+    expect(auth).toContain("Terlalu banyak percobaan login.");
+    expect(auth).toContain("otherSessionCookieName");
+    expect(auth).toContain("return !(await isPentestAuthenticated())");
     expect(activityActions).toContain("isAdminAuthenticated()");
   });
 
