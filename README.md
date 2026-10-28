@@ -129,8 +129,10 @@ dashboard CRUD and image uploads.
 - Configure a GitHub environment named `production`, restrict it to `main`, and
   add `VERCEL_TOKEN` as an environment secret. Add `VERCEL_ORG_ID` and
   `VERCEL_PROJECT_ID` as environment variables. Use a Vercel token scoped to
-  the project's team. Keep app credentials (Blob, admin, pentest, and Upstash)
-  in Vercel; the GitHub workflow does not copy them into GitHub.
+  the project's team. Retrieve the IDs locally with `npx vercel link` and read
+  `.vercel/project.json`; do not commit that file. Keep app credentials (Blob,
+  admin, pentest, and Upstash) in Vercel; the GitHub workflow does not copy
+  them into GitHub.
 - Protect `main` in GitHub settings: require the `CI / verify` check and disallow
   force pushes. Dependabot opens weekly update pull requests for npm packages
   and pinned GitHub Actions.
