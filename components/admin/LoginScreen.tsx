@@ -39,10 +39,19 @@ export function LoginScreen() {
         <div className="relative w-full max-w-[17rem]">
           <div className="relative z-10">
             <h1 className="font-[Arial,sans-serif] text-2xl font-bold tracking-normal text-black mb-6 text-center">
-              Admin Login
+              Admin / Test Login
             </h1>
 
             <form action={onSubmit} className="mt-4 space-y-5 font-[Arial,sans-serif]">
+              <div className="relative">
+                <input
+                  name="username"
+                  type="text"
+                  placeholder="Username (akun pentest)"
+                  autoComplete="username"
+                  className="h-12 w-full rounded-2xl border border-black/15 bg-white/70 px-4 text-sm text-black shadow-inner outline-none transition focus:border-black focus:bg-white placeholder:text-black/50 placeholder:font-normal placeholder:font-[Arial,sans-serif]"
+                />
+              </div>
               <div className="relative">
                 <input
                   name="password"
@@ -65,6 +74,10 @@ export function LoginScreen() {
                   )}
                 </button>
               </div>
+
+              <p className="text-center text-xs text-black/55">
+                Admin: password saja. Akun pentest: username dan password.
+              </p>
 
               {message && (
                 <p className="rounded-xl border border-black/10 bg-white/70 px-4 py-3 text-sm font-bold text-black shadow-inner">
