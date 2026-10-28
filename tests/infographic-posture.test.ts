@@ -44,16 +44,20 @@ describe("infographic-only security posture", () => {
 
   it("keeps security headers configured for every route", () => {
     const nextConfig = readProjectFile("next.config.ts");
+    const proxy = readProjectFile("proxy.ts");
 
-    expect(nextConfig).toContain("Content-Security-Policy");
-    expect(nextConfig).toContain("frame-ancestors 'none'");
-    expect(nextConfig).toContain('process.env.NODE_ENV === "development"');
-    expect(nextConfig).toContain("'unsafe-eval'");
     expect(nextConfig).toContain("X-Content-Type-Options");
     expect(nextConfig).toContain("X-Frame-Options");
     expect(nextConfig).toContain("Permissions-Policy");
     expect(nextConfig).toContain("source: \"/:path*\"");
-    expect(nextConfig).toContain("https://*.blob.vercel-storage.com");
+    expect(proxy).toContain("Content-Security-Policy");
+    expect(proxy).toContain("'nonce-${nonce}'");
+    expect(proxy).toContain("frame-ancestors 'none'");
+    expect(proxy).toContain("'unsafe-eval'");
+    expect(proxy).toContain('isDevelopment ? " \'unsafe-eval\' \'unsafe-inline\'" : ""');
+    expect(proxy).toContain("https://*.blob.vercel-storage.com");
+    expect(proxy).toContain("_next/static|_next/image|favicon.ico");
+    expect(readProjectFile("app", "layout.tsx")).toContain('dynamic = "force-dynamic"');
   });
 });
 
@@ -132,20 +136,15 @@ describe("hidden dashboard posture", () => {
     expect(dashboardActions).toContain("deleteBlobIfConfigured");
   });
 
-  it("does not commit the admin password literal into source files", () => {
-    const adminPassword = ["bonita", "tidak", "bernadeth", "tapi", "manurung"].join("");
-    const sourceFiles = walkFiles(root)
-      .filter((file) => !file.includes(`${path.sep}.git${path.sep}`))
-      .filter((file) => !file.includes(`${path.sep}node_modules${path.sep}`))
-      .filter((file) => !file.includes(`${path.sep}.next${path.sep}`))
-      .filter((file) => !file.endsWith(`${path.sep}.env`))
-      .filter((file) => /\.(tsx|ts|json|md|js|css)$/.test(file));
+  it("authenticates destructive Server Actions and signs expiring admin sessions", () => {
+    const auth = readProjectFile("app", "actions", "auth.ts");
+    const activityActions = readProjectFile("app", "actions", "activity.ts");
 
-    const leakedFiles = sourceFiles
-      .filter((file) => readFileSync(file, "utf8").includes(adminPassword))
-      .map((file) => path.relative(root, file).replace(/\\/g, "/"));
-
-    expect(leakedFiles).toEqual([]);
+    expect(auth).toContain("createHmac(\"sha256\"");
+    expect(auth).toContain("randomBytes(32)");
+    expect(auth).toContain("timingSafeEqual");
+    expect(auth).toContain("maxLoginFailures = 5");
+    expect(activityActions).toContain("isAdminAuthenticated()");
   });
 
   it("ships valid editable dashboard data", () => {

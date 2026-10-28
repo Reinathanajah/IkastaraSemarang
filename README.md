@@ -1,6 +1,6 @@
 # Ikastara Semarang
 
-Static-first infographic website for Ikastara Semarang, built with the Next.js
+Server-rendered infographic website for Ikastara Semarang, built with the Next.js
 App Router, local visual assets, and a hidden admin dashboard for editable event
 and cashflow data.
 
@@ -14,7 +14,7 @@ durable production persistence.
 - A dedicated `Tentang Kami` page with about, vision, mission, testimonial, and FAQ sections.
 - Local image-driven infographic sections for people, events, and monthly cash visuals.
 - Client-side interactions for animations, carousels, modal previews, and simple UI state.
-- Route-wide security headers configured in `next.config.ts`.
+- Route-wide security headers configured in `next.config.ts`, with a per-request nonce CSP in `proxy.ts`.
 - Hidden password-protected dashboard at `/zigizega`.
 - Durable event, cashflow, activity, and upload storage through Vercel Blob.
 
@@ -67,9 +67,11 @@ server-action dashboard:
 - Production persistence uses Vercel Blob instead of serverless filesystem writes.
 - External image loading is limited to Vercel Blob upload URLs.
 - No `dangerouslySetInnerHTML`, dynamic HTML writes, or dynamic code execution in application code.
-- Security headers are applied to every route.
-- Production CSP excludes `unsafe-eval`.
-- Development CSP allows `unsafe-eval` only because React/Next development tooling requires it for debugging.
+- Security headers are applied to application routes.
+- Production scripts require a per-request CSP nonce; production CSP excludes `unsafe-inline` and `unsafe-eval` for scripts.
+- Per-request CSP nonces require application pages to render dynamically instead of being served from the build-time HTML cache.
+- Development CSP allows inline scripts and `unsafe-eval` for React/Next development tooling.
+- Admin Server Actions verify the session before mutations; login failures are temporarily limited per warm server instance.
 
 Regression tests guard against accidentally reintroducing API/database surfaces,
 oversized assets, or broken dashboard posture.
