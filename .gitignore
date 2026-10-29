@@ -60,3 +60,8 @@ desktop.ini
 .agents/
 .env*
 .vercel
+
+# Python scripts
+*.py
+*.pyc
+__pycache__/
