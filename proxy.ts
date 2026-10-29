@@ -29,6 +29,8 @@ export function proxy(request: NextRequest) {
     request: { headers: requestHeaders }
   });
   response.headers.set("Content-Security-Policy", policy);
+  response.headers.set("Cross-Origin-Opener-Policy", "same-origin");
+  response.headers.set("Cross-Origin-Resource-Policy", "same-origin");
   return response;
 }
 

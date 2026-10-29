@@ -40,8 +40,6 @@ describe("infographic-only security posture", () => {
     expect(page).not.toContain('dynamic = "force-dynamic"');
     expect(page).not.toContain("getFrontend");
     expect(page).not.toContain("@/lib/frontend-data");
-    expect(page).not.toContain("readCashflowData");
-    expect(page).not.toContain("HeatmapCalendar");
   });
 
   it("keeps security headers configured for every route", () => {

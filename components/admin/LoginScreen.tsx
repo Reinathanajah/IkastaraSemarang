@@ -33,7 +33,7 @@ export function LoginScreen() {
       <section className="relative z-10 flex min-h-screen flex-col items-center justify-center px-5 py-10">
         {/* Loading Logo placed safely above the box in the flex flow */}
         <div className="mb-8 pointer-events-none">
-          <img src="/assets/images/local/loading.webp" alt="Loading Logo" className="w-64 md:w-80 opacity-80" />
+          <img src="/assets/images/local/loading.webp" alt="Loading Logo" width={320} height={247} className="w-64 md:w-80 opacity-80" />
         </div>
 
         <div className="relative w-full max-w-[17rem]">
@@ -64,7 +64,7 @@ export function LoginScreen() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-black/50 hover:text-black transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center text-black/50 hover:text-black transition-colors"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                 >
                   {showPassword ? (
