@@ -282,16 +282,46 @@ export function HeatmapCalendar({
         </div>
       </div>
 
-      {/* Right half: Rp image — min-w-0 so it can't force left column to shrink */}
-      <div className="w-1/2 min-w-0 overflow-hidden flex flex-col items-center justify-end relative h-full">
+      {/* Right half: Flying Money visuals — min-w-0 so it can't force left column to shrink */}
+      <div className="w-1/2 min-w-0 flex flex-col items-center justify-end relative h-full pb-4 sm:pb-6 md:pb-8">
         <StarDust count={15} className="absolute -inset-10 pointer-events-none z-10" />
-        <img
-          src="/assets/images/kas/rpkas.webp"
-          alt="RP Kas"
-          loading="lazy"
-          decoding="async"
-          className="w-full max-w-[400px] sm:max-w-[500px] md:max-w-none md:h-[480px] object-contain object-bottom drop-shadow-[0_20px_50px_rgba(0,0,0,0.5)] relative z-20 pointer-events-none"
-        />
+        <div className="relative z-20 w-full max-w-[176px] sm:max-w-[270px] md:max-w-[350px] lg:max-w-[440px] xl:max-w-[490px] mx-auto lg:ml-6 lg:mr-auto flex flex-col pointer-events-none select-none">
+          {/* Upper-left winged banknote (128deg warm gradient aura + -6.5deg tilt, 4.3s period) */}
+          <div className="relative self-start w-[88%] sm:w-[82%] md:w-[80%] lg:w-[335px] xl:w-[375px] animate-money-float-a">
+            <div
+              aria-hidden="true"
+              className="absolute inset-[10%] rounded-full blur-2xl opacity-55"
+              style={{ background: "linear-gradient(128deg, rgba(251,191,36,0.34) 0%, rgba(244,63,94,0.26) 55%, rgba(56,189,248,0.10) 100%)" }}
+            />
+            <img
+              src="/assets/images/kas/MoneywithWings1.webp"
+              alt="Flying Rupiah Banknote"
+              width={992}
+              height={523}
+              loading="lazy"
+              decoding="async"
+              className="relative z-10 w-full h-auto object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.48)]"
+            />
+          </div>
+
+          {/* Lower-right caped coin placed interleaved below (238deg crimson-silver gradient aura + +8deg tilt, 5.8s period) */}
+          <div className="relative self-end -mt-2 sm:-mt-4 md:-mt-6 lg:-mt-7 w-[80%] sm:w-[75%] md:w-[73%] lg:w-[295px] xl:w-[330px] animate-money-float-b">
+            <div
+              aria-hidden="true"
+              className="absolute inset-[12%] rounded-full blur-2xl opacity-55"
+              style={{ background: "linear-gradient(238deg, rgba(226,232,240,0.32) 0%, rgba(220,38,38,0.30) 58%, rgba(99,102,241,0.14) 100%)" }}
+            />
+            <img
+              src="/assets/images/kas/MoneywithWings2.webp"
+              alt="Flying Rupiah Coin"
+              width={992}
+              height={577}
+              loading="lazy"
+              decoding="async"
+              className="relative z-10 w-full h-auto object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.52)]"
+            />
+          </div>
+        </div>
       </div>
 
     </div>

@@ -39,7 +39,7 @@ export function LoginScreen() {
         <div className="relative w-full max-w-[17rem]">
           <div className="relative z-10">
             <h1 className="font-[Arial,sans-serif] text-2xl font-bold tracking-normal text-black mb-6 text-center">
-              Admin / Test Login
+              Login
             </h1>
 
             <form action={onSubmit} className="mt-4 space-y-5 font-[Arial,sans-serif]">
