@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import React, { memo, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 
@@ -9,37 +9,37 @@ const navItems = [
   { href: "/tentang" as const, label: "Tentang Kami", isBack: false }
 ];
 
-const CreativeText = () => {
-  const text = "IKASTARA SEMARANG";
-  const styles = [
-    { fontFamily: 'Georgia, serif', fontWeight: 'bold', fontStyle: 'italic' }, // I
-    { fontFamily: 'Arial, sans-serif', fontWeight: 'normal', fontStyle: 'normal' }, // K
-    { fontFamily: '"Courier New", monospace', fontWeight: 'bold', fontStyle: 'normal' }, // A
-    { fontFamily: '"Times New Roman", serif', fontWeight: 'normal', fontStyle: 'italic' }, // S
-    { fontFamily: 'Impact, sans-serif', fontWeight: 'normal', fontStyle: 'normal', transform: 'scale(1.1)' }, // T
-    { fontFamily: 'Verdana, sans-serif', fontWeight: 'bold', fontStyle: 'normal' }, // A
-    { fontFamily: '"Trebuchet MS", sans-serif', fontWeight: 'normal', fontStyle: 'italic' }, // R
-    { fontFamily: 'Georgia, serif', fontWeight: 'bold', fontStyle: 'normal' }, // A
-    {}, // space
-    { fontFamily: '"Arial Black", sans-serif', fontWeight: 'normal', fontStyle: 'normal' }, // S
-    { fontFamily: '"Courier New", monospace', fontWeight: 'normal', fontStyle: 'italic' }, // E
-    { fontFamily: '"Times New Roman", serif', fontWeight: 'bold', fontStyle: 'normal' }, // M
-    { fontFamily: 'Verdana, sans-serif', fontWeight: 'normal', fontStyle: 'normal' }, // A
-    { fontFamily: 'Georgia, serif', fontWeight: 'bold', fontStyle: 'italic' }, // R
-    { fontFamily: 'Impact, sans-serif', fontWeight: 'normal', fontStyle: 'normal', transform: 'scale(1.1)' }, // A
-    { fontFamily: 'Arial, sans-serif', fontWeight: 'bold', fontStyle: 'normal' }, // N
-    { fontFamily: '"Trebuchet MS", sans-serif', fontWeight: 'normal', fontStyle: 'italic' }, // G
-  ];
+const CREATIVE_TEXT = "IKASTARA SEMARANG";
+const CREATIVE_TEXT_STYLES = [
+  { fontFamily: 'Georgia, serif', fontWeight: 'bold', fontStyle: 'italic' }, // I
+  { fontFamily: 'Arial, sans-serif', fontWeight: 'normal', fontStyle: 'normal' }, // K
+  { fontFamily: '"Courier New", monospace', fontWeight: 'bold', fontStyle: 'normal' }, // A
+  { fontFamily: '"Times New Roman", serif', fontWeight: 'normal', fontStyle: 'italic' }, // S
+  { fontFamily: 'Impact, sans-serif', fontWeight: 'normal', fontStyle: 'normal', transform: 'scale(1.1)' }, // T
+  { fontFamily: 'Verdana, sans-serif', fontWeight: 'bold', fontStyle: 'normal' }, // A
+  { fontFamily: '"Trebuchet MS", sans-serif', fontWeight: 'normal', fontStyle: 'italic' }, // R
+  { fontFamily: 'Georgia, serif', fontWeight: 'bold', fontStyle: 'normal' }, // A
+  {}, // space
+  { fontFamily: '"Arial Black", sans-serif', fontWeight: 'normal', fontStyle: 'normal' }, // S
+  { fontFamily: '"Courier New", monospace', fontWeight: 'normal', fontStyle: 'italic' }, // E
+  { fontFamily: '"Times New Roman", serif', fontWeight: 'bold', fontStyle: 'normal' }, // M
+  { fontFamily: 'Verdana, sans-serif', fontWeight: 'normal', fontStyle: 'normal' }, // A
+  { fontFamily: 'Georgia, serif', fontWeight: 'bold', fontStyle: 'italic' }, // R
+  { fontFamily: 'Impact, sans-serif', fontWeight: 'normal', fontStyle: 'normal', transform: 'scale(1.1)' }, // A
+  { fontFamily: 'Arial, sans-serif', fontWeight: 'bold', fontStyle: 'normal' }, // N
+  { fontFamily: '"Trebuchet MS", sans-serif', fontWeight: 'normal', fontStyle: 'italic' }, // G
+] as const;
 
+const CreativeText = memo(function CreativeText() {
   return (
     <div className="pointer-events-none absolute left-20 right-16 top-1/2 flex -translate-y-1/2 items-center justify-center overflow-hidden sm:left-24 sm:right-24 lg:left-1/2 lg:right-auto lg:-translate-x-1/2">
       <span className="flex min-w-0 items-baseline justify-center gap-[0.08rem] whitespace-nowrap text-[0.68rem] text-neutral-800 tracking-wider sm:gap-1 sm:text-lg lg:gap-2 lg:text-2xl">
-        {text.split('').map((char, index) => (
+        {CREATIVE_TEXT.split('').map((char, index) => (
           <span
             key={index}
             aria-hidden={char === ' ' ? true : undefined}
             className={char === ' ' ? 'inline-block w-2 sm:w-5 lg:w-8' : undefined}
-            style={{ ...styles[index], display: 'inline-block' }}
+            style={{ ...CREATIVE_TEXT_STYLES[index], display: 'inline-block' }}
           >
             {char === ' ' ? '' : char}
           </span>
@@ -47,7 +47,7 @@ const CreativeText = () => {
       </span>
     </div>
   );
-};
+});
 
 export function SiteHeader() {
   const [animate, setAnimate] = useState(false);

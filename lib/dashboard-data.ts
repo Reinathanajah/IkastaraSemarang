@@ -175,16 +175,16 @@ export function normalizeCashflowKey(key: string, fallbackYear: number, fallback
   return null;
 }
 
-export async function readEventsData() {
-  return normalizeEventsData(await readDurableJson(eventsBlobPath, eventsFile, fallbackEvents));
+export async function readEventsData(options?: { dynamic?: boolean }) {
+  return normalizeEventsData(await readDurableJson(eventsBlobPath, eventsFile, fallbackEvents, options));
 }
 
 export async function writeEventsData(data: EventsData) {
   await writeDurableJson(eventsBlobPath, eventsFile, normalizeEventsData(data));
 }
 
-export async function readCashflowData() {
-  return normalizeCashflowData(await readDurableJson(cashflowBlobPath, cashflowFile, fallbackCashflow));
+export async function readCashflowData(options?: { dynamic?: boolean }) {
+  return normalizeCashflowData(await readDurableJson(cashflowBlobPath, cashflowFile, fallbackCashflow, options));
 }
 
 export async function writeCashflowData(data: CashflowData) {

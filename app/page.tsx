@@ -48,7 +48,7 @@ const collageRow3 = [
 const collageRepeats = 2;
 
 export default async function HomePage() {
-  const [eventsData, cashflowData] = await Promise.all([readEventsData(), readCashflowData()]);
+  const [eventsData, cashflowData] = await Promise.all([readEventsData({ dynamic: false }), readCashflowData({ dynamic: false })]);
   const calendarYearMonth = latestTransactionYearMonth(cashflowData);
 
   return (

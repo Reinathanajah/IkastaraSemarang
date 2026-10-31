@@ -106,9 +106,12 @@ async function readBlobJson<T>(pathname: string): Promise<T | null> {
 export async function readDurableJson<T>(
   pathname: string,
   localFile: string,
-  fallback: T
+  fallback: T,
+  options?: { dynamic?: boolean }
 ): Promise<T> {
-  noStore();
+  if (options?.dynamic !== false) {
+    noStore();
+  }
 
   if (hasBlobStorage()) {
     try {
