@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HeroSectionLogo } from "@/components/site/HeroSectionLogo";
 import { HeroTypewriter } from "@/components/site/HeroTypewriter";
 import { HomeIntro } from "@/components/site/HomeIntro";
@@ -9,6 +10,8 @@ import { HeatmapCalendar } from "@/components/site/HeatmapCalendar";
 import { MonthlyCashBackground } from "@/components/site/MonthlyCashBackground";
 import { EventCardPile } from "@/components/site/EventCardPile";
 import { latestTransactionYearMonth, readCashflowData, readEventsData } from "@/lib/dashboard-data";
+
+export const revalidate = 3600;
 
 const heroBackground = "/assets/images/local/bg-homepage-1-lite.webp";
 
@@ -42,7 +45,7 @@ const collageRow3 = [
   "/assets/images/pengurus/bonita1.webp",
   "/assets/images/pengurus/dinda1.webp",
 ];
-const collageRepeats = 4;
+const collageRepeats = 2;
 
 export default async function HomePage() {
   const [eventsData, cashflowData] = await Promise.all([readEventsData(), readCashflowData()]);
@@ -65,14 +68,14 @@ export default async function HomePage() {
         <div className="absolute left-1/2 bottom-0 z-10 w-full max-w-sm -translate-x-1/2 translate-y-[20%] flex flex-col items-center justify-end">
           <GoldenDust count={12} className="absolute -inset-4 sm:-inset-8 md:-inset-12 pointer-events-none z-0" />
           
-          <a
+          <Link
             href="/tentang"
             className="floating-about mb-3 relative z-10 block font-['Times_New_Roman',Times,serif] text-[2.4rem] font-bold leading-tight text-black transition duration-300 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#211957]"
           >
             About Us
-          </a>
+          </Link>
 
-          <a href="/tentang" className="relative z-10 block transition duration-300 hover:scale-[1.02]">
+          <Link href="/tentang" className="relative z-10 block transition duration-300 hover:scale-[1.02]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/images/local/aboutus_direct.webp"
@@ -83,7 +86,7 @@ export default async function HomePage() {
               decoding="async"
               className="h-[35vh] min-h-52 max-h-[440px] w-auto object-contain object-bottom relative z-10"
             />
-          </a>
+          </Link>
         </div>
       </section>
 

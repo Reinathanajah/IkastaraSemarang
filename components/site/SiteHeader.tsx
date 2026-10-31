@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 
 const navItems = [
-  { href: "/", label: "Back", isBack: true },
-  { href: "/tentang", label: "Tentang Kami" }
+  { href: "/" as const, label: "Back", isBack: true },
+  { href: "/tentang" as const, label: "Tentang Kami", isBack: false }
 ];
 
 const CreativeText = () => {
@@ -94,14 +95,14 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-7 lg:flex">
           {visibleNavItems.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               onClick={item.isBack ? () => sessionStorage.setItem("ikastara-semarang-home-intro-state", "1") : undefined}
               className="relative text-base font-medium text-neutral-700 transition hover:text-[#211957] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#211957]"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -116,14 +117,14 @@ export function SiteHeader() {
           </summary>
           <div className="absolute right-0 mt-3 w-64 rounded-md border border-neutral-200 bg-white p-3 shadow-xl">
             {visibleNavItems.map((item) => (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 onClick={item.isBack ? () => sessionStorage.setItem("ikastara-semarang-home-intro-state", "1") : undefined}
                 className="block rounded px-3 py-3 text-sm font-semibold text-neutral-700 hover:bg-[#f5f4fb] hover:text-[#211957]"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </details>

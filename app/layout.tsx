@@ -3,9 +3,6 @@ import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import "./globals.css";
 
-// Per-request CSP nonces must be generated while rendering the HTML response.
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Ikastara Semarang",
   description: "Website resmi Ikastara Semarang",
@@ -23,9 +20,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="id">
-      <head>
-        <link rel="preload" as="image" href="/assets/images/local/bg-homepage-1-lite.webp" fetchPriority="high" />
-      </head>
       <body>
         <SiteHeader />
         {children}
