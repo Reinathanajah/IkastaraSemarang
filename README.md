@@ -19,8 +19,10 @@ Built with an infographic-first architecture, the platform avoids arbitrary clie
 Demonstration of the entry preloader, historical overview, organizational hierarchy, recent initiatives, and public financial transparency records across the primary interface.
 
 <div align="center">
-  <video src="docs/assets/demos/ikastara-landing.mp4" width="100%" controls playsinline></video>
-  <p><em>Desktop landing experience walkthrough</em></p>
+  <a href="docs/assets/demos/ikastara-landing.mp4">
+    <img src="docs/assets/demos/ikastara-landing.gif" width="100%" alt="Desktop Landing Experience Walkthrough" />
+  </a>
+  <p><em>Desktop landing experience walkthrough &mdash; <a href="docs/assets/demos/ikastara-landing.mp4">▶ Watch Full Quality MP4</a></em></p>
 </div>
 
 ### About Us and Community FAQ
@@ -28,8 +30,10 @@ Demonstration of the entry preloader, historical overview, organizational hierar
 Demonstration of the dedicated Tentang Kami page, showcasing the regional vision, mission statements, alumni reflections, and interactive FAQ accordions.
 
 <div align="center">
-  <video src="docs/assets/demos/ikastara-about.mp4" width="100%" controls playsinline></video>
-  <p><em>Tentang Kami page and community accordions walkthrough</em></p>
+  <a href="docs/assets/demos/ikastara-about.mp4">
+    <img src="docs/assets/demos/ikastara-about.gif" width="100%" alt="Tentang Kami Page and Community Accordions Walkthrough" />
+  </a>
+  <p><em>Tentang Kami page and community accordions walkthrough &mdash; <a href="docs/assets/demos/ikastara-about.mp4">▶ Watch Full Quality MP4</a></em></p>
 </div>
 
 ### Mobile Viewport Architecture
@@ -37,8 +41,10 @@ Demonstration of the dedicated Tentang Kami page, showcasing the regional vision
 Demonstration of the responsive mobile interface, vertical infographic transformations, and touch-optimized layout elements.
 
 <div align="center">
-  <video src="docs/assets/demos/ikastara-mobile.mp4" width="60%" controls playsinline></video>
-  <p><em>Mobile responsive layout walkthrough</em></p>
+  <a href="docs/assets/demos/ikastara-mobile.mp4">
+    <img src="docs/assets/demos/ikastara-mobile.gif" width="60%" alt="Mobile Responsive Layout Walkthrough" />
+  </a>
+  <p><em>Mobile responsive layout walkthrough &mdash; <a href="docs/assets/demos/ikastara-mobile.mp4">▶ Watch Full Quality MP4</a></em></p>
 </div>
 
 ## Technical Stack
