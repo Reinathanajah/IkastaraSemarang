@@ -8,9 +8,19 @@ import { FAQSection } from "@/components/site/about/FAQSection";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Tentang Kami | Ikastara Semarang",
+  title: "Tentang Kami",
   description: "Mengenal lebih dekat Ikastara Semarang, ikatan alumni SMA Taruna Nusantara pengurus daerah Semarang.",
-  alternates: { canonical: "/tentang" }
+  alternates: { canonical: "/tentang" },
+  openGraph: {
+    title: "Tentang Kami | Ikastara Semarang",
+    description: "Mengenal lebih dekat Ikastara Semarang, ikatan alumni SMA Taruna Nusantara pengurus daerah Semarang.",
+    url: "/tentang",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Tentang Kami | Ikastara Semarang",
+    description: "Mengenal lebih dekat Ikastara Semarang, ikatan alumni SMA Taruna Nusantara pengurus daerah Semarang.",
+  },
 };
 
 export default function TentangPage() {
