@@ -11,7 +11,6 @@ import { MonthlyCashBackground } from "@/components/site/MonthlyCashBackground";
 import { EventCardPile } from "@/components/site/EventCardPile";
 import { latestTransactionYearMonth, readCashflowData, readEventsData } from "@/lib/dashboard-data";
 
-export const revalidate = 3600;
 
 const heroBackground = "/assets/images/local/bg-homepage-1-lite.webp";
 

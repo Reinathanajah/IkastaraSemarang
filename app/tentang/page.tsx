@@ -5,7 +5,6 @@ import { TestimonialsSection } from "@/components/site/about/TestimonialsSection
 import { IconDefinitionSection } from "@/components/site/about/IconDefinitionSection";
 import { FAQSection } from "@/components/site/about/FAQSection";
 
-export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Tentang Kami",

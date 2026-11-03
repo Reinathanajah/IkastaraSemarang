@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import "./globals.css";
+
+// Per-request CSP nonces must be generated while rendering the HTML response.
+export const dynamic = "force-dynamic";
 
 const siteUrl = "https://ikastarasmg.vercel.app";
 
@@ -40,7 +44,7 @@ const jsonLd = {
       "@id": `${siteUrl}/#organization`,
       "name": "Ikastara Semarang",
       "url": siteUrl,
-      "logo": `${siteUrl}/assets/images/local/favicon.png`,
+      "logo": `${siteUrl}/assets/images/local/favicon.webp`,
       "description": "Ikatan Alumni SMA Taruna Nusantara Pengurus Daerah Semarang"
     },
     {
@@ -53,19 +57,24 @@ const jsonLd = {
   ]
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
+
   return (
     <html lang="id">
       <head>
+        <link rel="preload" as="image" href="/assets/images/local/bg-homepage-1-lite.webp" fetchPriority="high" />
         <script
+          nonce={nonce}
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         <script
+          nonce={nonce}
           dangerouslySetInnerHTML={{
             __html: "if(typeof window!=='undefined'){if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){for(var reg of r){reg.unregister();}});};if('caches' in window){caches.keys().then(function(k){for(var key of k){caches.delete(key);}});};}",
           }}
