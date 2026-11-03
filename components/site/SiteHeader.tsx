@@ -58,10 +58,16 @@ export function SiteHeader() {
   useEffect(() => {
     if (isAdminRoute) return;
 
-    const currentState = window.sessionStorage.getItem("ikastara-semarang-home-intro-state");
     const navEntry = window.performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
     const isReload = navEntry?.type === "reload";
 
+    if (isReload) {
+      try {
+        window.sessionStorage.removeItem("ikastara-semarang-home-intro-state");
+      } catch {}
+    }
+
+    const currentState = window.sessionStorage.getItem("ikastara-semarang-home-intro-state");
     if (currentState !== "1" || isReload) {
       setAnimate(true);
     }

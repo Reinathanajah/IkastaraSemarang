@@ -5,13 +5,13 @@ import { useEffect, useState } from "react";
 type IntroPhase = "start" | "reveal" | "exit";
 
 export function HomeIntro() {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [phase, setPhase] = useState<IntroPhase>("start");
 
   useEffect(() => {
-    // Trigger intro on client mount every time
-    setVisible(true);
-    setPhase("start");
+    try {
+      window.sessionStorage.removeItem("ikastara-semarang-home-intro-state");
+    } catch {}
 
     const revealTimer = window.setTimeout(() => setPhase("reveal"), 80);
     const exitTimer = window.setTimeout(() => setPhase("exit"), 1100);
@@ -39,6 +39,7 @@ export function HomeIntro() {
         src="/assets/images/local/loading.webp"
         alt="Ikastara Semarang"
         data-state={phase}
+        fetchPriority="high"
         decoding="async"
         className="h-auto w-[22rem] max-w-[45%] md:max-w-[30vw] object-contain transition-[opacity,filter,transform] duration-[1200ms] ease-out"
         style={{

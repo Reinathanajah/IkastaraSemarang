@@ -67,6 +67,7 @@ export default async function RootLayout({
   return (
     <html lang="id">
       <head>
+        <link rel="preload" as="image" href="/assets/images/local/loading.webp" fetchPriority="high" />
         <link rel="preload" as="image" href="/assets/images/local/bg-homepage-1-lite.webp" fetchPriority="high" />
         <script
           nonce={nonce}
