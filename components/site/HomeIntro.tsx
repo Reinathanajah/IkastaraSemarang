@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-const INTRO_STATE_KEY = "ikastara-semarang-home-intro-state";
 type IntroPhase = "start" | "reveal" | "exit";
 
 export function HomeIntro() {
@@ -10,28 +9,13 @@ export function HomeIntro() {
   const [phase, setPhase] = useState<IntroPhase>("start");
 
   useEffect(() => {
-    const navEntry = window.performance.getEntriesByType("navigation")[0] as
-      | PerformanceNavigationTiming
-      | undefined;
-    const isReload = navEntry?.type === "reload";
-
-    if (isReload) {
-      window.sessionStorage.removeItem(INTRO_STATE_KEY);
-    }
-
-    const currentState = window.sessionStorage.getItem(INTRO_STATE_KEY);
-
-    if (currentState === "1") {
-      return;
-    }
-
+    // Trigger intro on client mount every time
     setVisible(true);
     setPhase("start");
-    window.sessionStorage.setItem(INTRO_STATE_KEY, "1");
 
-    const revealTimer = window.setTimeout(() => setPhase("reveal"), 110);
+    const revealTimer = window.setTimeout(() => setPhase("reveal"), 80);
     const exitTimer = window.setTimeout(() => setPhase("exit"), 1100);
-    const hideTimer = window.setTimeout(() => setVisible(false), 1650);
+    const hideTimer = window.setTimeout(() => setVisible(false), 1700);
 
     return () => {
       window.clearTimeout(revealTimer);

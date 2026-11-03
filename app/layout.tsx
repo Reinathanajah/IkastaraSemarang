@@ -65,6 +65,11 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "if(typeof window!=='undefined'){if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(function(r){for(var reg of r){reg.unregister();}});};if('caches' in window){caches.keys().then(function(k){for(var key of k){caches.delete(key);}});};}",
+          }}
+        />
       </head>
       <body>
         <SiteHeader />

@@ -6,13 +6,14 @@ export function HeroSectionLogo() {
   const [entered, setEntered] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setEntered(true), 1800);
+    // Fade in logo at 1200ms as intro exits
+    const timer = window.setTimeout(() => setEntered(true), 1200);
     return () => window.clearTimeout(timer);
   }, []);
 
   return (
     <div
-      className={`pointer-events-none absolute left-0 w-full flex justify-center top-[28%] lg:top-[15%] z-10 transition-opacity duration-[1600ms] ease-out ${
+      className={`pointer-events-none absolute left-0 w-full flex justify-center top-[28%] lg:top-[15%] z-10 transition-opacity duration-[1400ms] ease-out ${
         entered ? "opacity-100" : "opacity-0"
       }`}
       aria-hidden="true"

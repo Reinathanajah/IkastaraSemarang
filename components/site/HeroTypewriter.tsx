@@ -21,8 +21,9 @@ export function HeroTypewriter() {
 
   useEffect(() => {
     setVisibleChars(0);
-    let interval: number | undefined;
+    let interval: any;
 
+    // Start typing right as intro preloader completes (1100ms)
     const startTimer = window.setTimeout(() => {
       interval = window.setInterval(() => {
         setVisibleChars((current) => {
@@ -30,11 +31,10 @@ export function HeroTypewriter() {
             window.clearInterval(interval);
             return current;
           }
-
           return current + 1;
         });
-      }, 46);
-    }, 610);
+      }, 40);
+    }, 1100);
 
     return () => {
       window.clearTimeout(startTimer);
@@ -55,7 +55,7 @@ export function HeroTypewriter() {
       <span aria-hidden="true" className="invisible">
         {renderQuote(quote.length)}
       </span>
-      <span className="absolute inset-0 block">
+      <span className="absolute inset-0 block text-neutral-950">
         {renderQuote(visibleChars)}
         {visibleChars < quote.length && (
           <span
