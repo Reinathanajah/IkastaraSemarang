@@ -402,7 +402,7 @@ export function EventCardPile({ cards }: EventCardPileProps) {
         <button
           onClick={() => setIsModalOpen(false)}
           aria-label="Close event details"
-          className="absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-white/80 hover:text-black bg-white/10 hover:bg-white rounded-full p-2 transition-all duration-300"
+          className="absolute top-6 right-6 md:top-10 md:right-10 z-[110] text-white/80 hover:text-white transition-opacity duration-200 cursor-pointer p-1"
         >
           <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>

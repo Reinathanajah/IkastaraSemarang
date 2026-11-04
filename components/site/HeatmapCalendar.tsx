@@ -228,7 +228,7 @@ export function HeatmapCalendar({
           </div>
 
           {/* Calendar Box */}
-          <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-xl sm:rounded-2xl p-3 sm:p-4 md:p-5 flex flex-col shadow-2xl">
+          <div className="w-full flex flex-col py-1">
             
             {/* Month/Year Header */}
             <div className="flex items-center justify-between mb-2 sm:mb-4 text-white">
@@ -293,7 +293,7 @@ export function HeatmapCalendar({
           </div>
 
           {/* Description Box */}
-          <div className="w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-2xl flex flex-col items-center justify-center min-h-[56px] sm:min-h-[60px]">
+          <div className="w-full flex flex-col items-center justify-center min-h-[44px] sm:min-h-[48px] py-1 text-center">
             {selectedDayDesc ? (
               <>
                 <div 
