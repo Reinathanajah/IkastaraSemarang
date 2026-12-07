@@ -12,35 +12,6 @@ Ikastara Semarang is the official digital communication and financial transparen
 
 Built with an infographic-first architecture, the platform avoids arbitrary client-exposed database APIs. Instead, it relies on server-rendered Next.js components backed by durable Vercel Blob persistence. This ensures that alumni can review regional activities and financial disbursements with transparency, strong security, and minimal latency.
 
-## Interactive System Walkthroughs
-
-### Desktop Landing Experience
-
-Demonstration of the entry preloader, historical overview, organizational hierarchy, recent initiatives, and public financial transparency records across the primary interface.
-
-<div align="center">
-  <img src="docs/assets/demos/ikastara-landing.gif" width="100%" alt="Desktop Landing Experience Walkthrough" />
-  <p><em>Desktop landing experience walkthrough</em></p>
-</div>
-
-### About Us and Community FAQ
-
-Demonstration of the dedicated Tentang Kami page, showcasing the regional vision, mission statements, alumni reflections, and interactive FAQ accordions.
-
-<div align="center">
-  <img src="docs/assets/demos/ikastara-about.gif" width="100%" alt="Tentang Kami Page and Community Accordions Walkthrough" />
-  <p><em>Tentang Kami page and community accordions walkthrough</em></p>
-</div>
-
-### Mobile Viewport Architecture
-
-Demonstration of the responsive mobile interface, vertical infographic transformations, and touch-optimized layout elements.
-
-<div align="center">
-  <img src="docs/assets/demos/ikastara-mobile.gif" width="60%" alt="Mobile Responsive Layout Walkthrough" />
-  <p><em>Mobile responsive layout walkthrough</em></p>
-</div>
-
 ## Technical Stack
 
 The platform is designed around strict security isolation, predictable rendering budgets, and complete server-rendered delivery.
