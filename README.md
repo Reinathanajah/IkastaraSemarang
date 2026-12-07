@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/assets/images/local/favicon.png" width="160" height="160" alt="Ikastara Semarang Logo" />
+  <img src="docs/assets/ikastara_stack_banner.png" width="760" alt="Ikastara Semarang and Technology Stack" />
 
   # Ikastara Semarang
 
